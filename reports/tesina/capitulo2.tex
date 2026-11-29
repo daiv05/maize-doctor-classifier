@@ -113,7 +113,7 @@ El sistema clasifica la hoja de ma\'iz en nueve categor\'ias mutuamente excluyen
 
 \section{Recopilaci\'on, Depuraci\'on y Auditor\'ia de Datos}
 
-El corpus final re\'une 33~429 im\'agenes de 11 fuentes p\'ublicas (Tabla~\ref{tab:fuentes_dataset}).
+El corpus final re\'une 33,429 im\'agenes de 11 fuentes p\'ublicas (Tabla~\ref{tab:fuentes_dataset}).
 
 \begin{table}[H]
 \caption{Fuentes de datos recopiladas, licencia declarada y distribuci\'on de muestras}
@@ -125,11 +125,11 @@ El corpus final re\'une 33~429 im\'agenes de 11 fuentes p\'ublicas (Tabla~\ref{t
 \toprule
 \textbf{Identificador de Fuente (\texttt{source\_id})} & \textbf{Licencia declarada} & \textbf{Muestras} & \textbf{Entorno} & \textbf{Clases aportadas} \\
 \midrule
-\texttt{maize-beans-tomatoes-africa} & Apache 2.0 y CC & 12~136 & Campo real & 4 clases. \\
-\texttt{maize-diseases} & CC BY-NC-SA 4.0 & 6~989 & Mixto & 3 clases. \\
-\texttt{multicrop-disease-maiz} & CC BY 4.0 & 5~816 & Mixto & 3 clases. \\
-\texttt{corn-leaf-roboflow} & CC BY 4.0 & 2~919 & Campo real & 6 clases. \\
-\texttt{cropdg-unified-multidomain} & CC BY-NC-SA 4.0 & 2~562 & Mixto & 3 clases. \\
+\texttt{maize-beans-tomatoes-africa} & Apache 2.0 y CC & 12,136 & Campo real & 4 clases. \\
+\texttt{maize-diseases} & CC BY-NC-SA 4.0 & 6,989 & Mixto & 3 clases. \\
+\texttt{multicrop-disease-maiz} & CC BY 4.0 & 5,816 & Mixto & 3 clases. \\
+\texttt{corn-leaf-roboflow} & CC BY 4.0 & 2,919 & Campo real & 6 clases. \\
+\texttt{cropdg-unified-multidomain} & CC BY-NC-SA 4.0 & 2,562 & Mixto & 3 clases. \\
 \texttt{maize-in-field-dataset} & CC BY-NC-SA 4.0 & 852 & Campo real & 3 clases. \\
 \texttt{maize-2-roboflow} & CC BY 4.0 & 846 & Campo real & 3 clases. \\
 \texttt{corn-leaf-diseases-}\allowbreak\texttt{classification-roboflow} & CC BY 4.0 & 480 & Mixto & 1 clase. \\
@@ -137,7 +137,7 @@ El corpus final re\'une 33~429 im\'agenes de 11 fuentes p\'ublicas (Tabla~\ref{t
 \texttt{maize-leaf-roboflow} & CC BY 4.0 & 331 & Campo real & 1 clase. \\
 \texttt{maize-deficiency-}\allowbreak\texttt{scanner-roboflow} & CC BY 4.0 & 158 & Campo real & 3 clases. \\
 \midrule
-\textbf{Total} & --- & \textbf{33~429} & --- & \textbf{9 clases agron\'omicas} \\
+\textbf{Total} & --- & \textbf{33,429} & --- & \textbf{9 clases agron\'omicas} \\
 \bottomrule
 \end{tabularx}
 \end{singlespace}
@@ -146,9 +146,9 @@ El corpus final re\'une 33~429 im\'agenes de 11 fuentes p\'ublicas (Tabla~\ref{t
 La licencia es la declarada por cada repositorio de origen.
 
 \subsection{An\'alisis Exploratorio}
-El corpus est\'a fuertemente desbalanceado. La clase sana tiene cerca de 8~700 im\'agenes y el tiz\'on foliar cerca de 6~800, mientras que la deficiencia de potasio tiene 621, una relaci\'on de 14.1:1 (Figura~\ref{fig:eda_distribuciones}). Las resoluciones tambi\'en var\'ian mucho y se agrupan en tres rangos: alrededor de 256 p\'ixeles en las im\'agenes de laboratorio, alrededor de 640 en las de Roboflow y las deficiencias nutricionales, y entre 3~000 y 5~000 en varias fuentes de campo. Todas se reducen a $224\times224$ antes de entrar al modelo, de modo que las fotograf\'ias grandes pierden parte del detalle fino de las lesiones.
+El corpus est\'a fuertemente desbalanceado. La clase sana tiene cerca de 8,700 im\'agenes y el tiz\'on foliar cerca de 6,800, mientras que la deficiencia de potasio tiene 621, una relaci\'on de 14.1:1 (Figura~\ref{fig:eda_distribuciones}). Las resoluciones tambi\'en var\'ian mucho y se agrupan en tres rangos: alrededor de 256 p\'ixeles en las im\'agenes de laboratorio, alrededor de 640 en las de Roboflow y las deficiencias nutricionales, y entre 3,000 y 5,000 en varias fuentes de campo. Todas se reducen a $224\times224$ antes de entrar al modelo, de modo que las fotograf\'ias grandes pierden parte del detalle fino de las lesiones.
 
-Solo tres clases tienen im\'agenes de laboratorio, tomadas sobre un fondo controlado: la roya com\'un (95\% de sus im\'agenes, 2~150 de 2~256), la mancha gris (27\%) y el tiz\'on foliar (13\%). Las otras seis clases son por completo de campo. En conjunto, el laboratorio aporta 3~551 im\'agenes, el 10.6\% del corpus. Esta composici\'on condiciona la evaluaci\'on del Cap\'itulo~4: la comparaci\'on entre laboratorio y campo solo puede hacerse en esas tres clases, y la roya, con apenas 106 im\'agenes de campo, es la clase con m\'as riesgo de fallar en campo.
+Solo tres clases tienen im\'agenes de laboratorio, tomadas sobre un fondo controlado: la roya com\'un (95\% de sus im\'agenes, 2,150 de 2,256), la mancha gris (27\%) y el tiz\'on foliar (13\%). Las otras seis clases son por completo de campo. En conjunto, el laboratorio aporta 3,551 im\'agenes, el 10.6\% del corpus. Esta composici\'on condiciona la evaluaci\'on del Cap\'itulo~4: la comparaci\'on entre laboratorio y campo solo puede hacerse en esas tres clases, y la roya, con apenas 106 im\'agenes de campo, es la clase con m\'as riesgo de fallar en campo.
 
 \begin{figure}[H]
 \centering
@@ -167,7 +167,7 @@ Solo tres clases tienen im\'agenes de laboratorio, tomadas sobre un fondo contro
 \label{fig:eda_distribuciones}
 \end{figure}
 
-Adem\'as, la procedencia (la fuente de donde proviene la imagen) y la etiqueta (a que clase pertenece) est\'an asociadas: varias fuentes aportan una sola clase, y una sola fuente, \texttt{maize-beans-tomatoes-africa}, aporta 12~136 im\'agenes, el 36.3\% del corpus (Figura~\ref{fig:eda_fuentes}). Con esa asociaci\'on, un modelo puede aprender rasgos propios de cada fuente, como el fondo o la c\'amara, adem\'as de la lesi\'on.
+Adem\'as, la procedencia (la fuente de donde proviene la imagen) y la etiqueta (a que clase pertenece) est\'an asociadas: varias fuentes aportan una sola clase, y una sola fuente, \texttt{maize-beans-tomatoes-africa}, aporta 12,136 im\'agenes, el 36.3\% del corpus (Figura~\ref{fig:eda_fuentes}). Con esa asociaci\'on, un modelo puede aprender rasgos propios de cada fuente, como el fondo o la c\'amara, adem\'as de la lesi\'on.
 
 \begin{figure}[H]
 \centering
@@ -179,10 +179,10 @@ Adem\'as, la procedencia (la fuente de donde proviene la imagen) y la etiqueta (
 \subsection{Auditor\'ia de Duplicados y Partici\'on}
 Para depurar las 11 fuentes p\'ublicas y garantizar cero fugas entre particiones, el corpus atraves\'o cuatro etapas secuenciales:
 \begin{enumerate}\setlength{\itemsep}{2pt}
-\item \textbf{Curaci\'on agron\'omica y de etiquetas:} se descartaron 52~360 im\'agenes pre-aumentadas de PlantVillage sin originales, 891 registros multietiqueta o indefinidos, 433 im\'agenes de \texttt{Nutrient\_Sufficiency} (la suficiencia nutricional no descarta pat\'ogenos) y 99 fotograf\'ias de roya del sur (\textit{Puccinia polysora}) asimiladas err\'oneamente a roya com\'un. En la fuente \path{corn-leaf-diseases-classification-roboflow}, ignorar la etiqueta envolvente \texttt{leaf} (presente en el 99.8\% de los registros) permiti\'o rescatar 500 im\'agenes de mancha gris en campo.
-\item \textbf{Deduplicaci\'on perceptual (pHash):} dado que los repositorios redistribuyen copias recomprimidas que el \textit{hash} de archivo no detecta, cada clase se depur\'o con pHash (umbral 0), eliminando 8~599 im\'agenes redundantes en la consolidaci\'on inicial y 61 adicionales en la ampliaci\'on.
+\item \textbf{Curaci\'on agron\'omica y de etiquetas:} se descartaron 52,360 im\'agenes pre-aumentadas de PlantVillage sin originales, 891 registros multietiqueta o indefinidos, 433 im\'agenes de \texttt{Nutrient\_Sufficiency} (la suficiencia nutricional no descarta pat\'ogenos) y 99 fotograf\'ias de roya del sur (\textit{Puccinia polysora}) asimiladas err\'oneamente a roya com\'un. En la fuente \path{corn-leaf-diseases-classification-roboflow}, ignorar la etiqueta envolvente \texttt{leaf} (presente en el 99.8\% de los registros) permiti\'o rescatar 500 im\'agenes de mancha gris en campo.
+\item \textbf{Deduplicaci\'on perceptual (pHash):} dado que los repositorios redistribuyen copias recomprimidas que el \textit{hash} de archivo no detecta, cada clase se depur\'o con pHash (umbral 0), eliminando 8,599 im\'agenes redundantes en la consolidaci\'on inicial y 61 adicionales en la ampliaci\'on.
 \item \textbf{Auditor\'ia criptogr\'afica doble (SHA-256):} cada imagen depurada se contrast\'o mediante dos huellas SHA-256 (archivo binario y p\'ixeles RGB tras corregir la orientaci\'on EXIF), excluyendo \'unicamente cuatro pares id\'enticos con etiquetas contradictorias y confirmando cero fugas exactas.
-\item \textbf{Partici\'on oficial estratificada (70/15/15):} las 33~429 im\'agenes verificadas se repartieron por clase y entorno en 23~400 de entrenamiento, 5~014 de validaci\'on y 5~015 de prueba bloqueada.
+\item \textbf{Partici\'on oficial estratificada (70/15/15):} las 33,429 im\'agenes verificadas se repartieron por clase y entorno en 23,400 de entrenamiento, 5,014 de validaci\'on y 5,015 de prueba bloqueada.
 \end{enumerate}
 
 \subsection{Trazabilidad de los Datos}
@@ -239,7 +239,7 @@ Siguiendo la formulaci\'on~\eqref{eq:softvoting_mt} del Cap\'itulo~2, el ensambl
 Para ejecutar el modelo oficial en tel\'efonos sin p\'erdida de precisi\'on, se aplic\'o cuantizaci\'on din\'amica post-entrenamiento Int8~\eqref{eq:cuant_mt} mediante \texttt{litert-torch} 0.9.4 y \texttt{torchao}. Durante la exportaci\'on se detect\'o que el n\'ucleo CPU integrado de TensorFlow Lite en Android (usado sin delegados para garantizar determinismo entre chips) no admite escalas por canal en la capa lineal final y corrompe los \textit{logits}, mientras que cuantizar toda la red por tensor degrada las convoluciones separables en profundidad. Como mitigaci\'on se aplic\'o una \textbf{cuantizaci\'on h\'ibrida} (cuerpo convolucional por canal y cabezal lineal por tensor), verificada autom\'aticamente entre motores antes de empaquetar el binario.
 
 \subsection{Detector de Anomal\'ias Fuera de Distribuci\'on (OOD)}
-Para evitar diagn\'osticos forzados ante capturas ajenas al ma\'iz, el modelo exportado expone dos salidas simult\'aneas: los 9 \textit{logits} y el vector de caracter\'isticas de la pen\'ultima capa ($1280$ dimensiones). Al calibrar la distancia RMD~\eqref{eq:rmd_mt}, invertir la covarianza en $1280$ dimensiones colapsaba por ruido espectral; por ello el vector se normaliza a norma unitaria y se proyecta mediante PCA a las $182$ componentes que explican el $99.01\%$ de la varianza de entrenamiento.
+Para evitar diagn\'osticos forzados ante capturas ajenas al ma\'iz, el modelo exportado expone dos salidas simult\'aneas: los 9 \textit{logits} y el vector de caracter\'isticas de la pen\'ultima capa ($1{,}280$ dimensiones). Al calibrar la distancia RMD~\eqref{eq:rmd_mt}, invertir la covarianza en $1{,}280$ dimensiones colapsaba por ruido espectral; por ello el vector se normaliza a norma unitaria y se proyecta mediante PCA a las $182$ componentes que explican el $99.01\%$ de la varianza de entrenamiento.
 
 El umbral de rechazo se fij\'o en el percentil 95 de validaci\'on ($\tau = 106.37$). En operaci\'on, la aplicaci\'on descarta la captura y muestra \guillemotleft Imagen no reconocida\guillemotright{} si se cumple cualquiera de tres condiciones: $\text{RMD} > 106.37$, probabilidad m\'axima inferior a $0.60$, o margen entre las dos clases principales menor a $0.15$.
 
@@ -355,7 +355,7 @@ API de sincronizaci\'on & Cuentas, recepci\'on idempotente de aportes y control 
 ]
 % Fase 1: Entrenamiento
 \node[phase, text=blue!65!black] (lbl1) at (6.48, 1.40) {Fase de entrenamiento y selecci\'on del modelo};
-\node[ml] (datos) at (0,0) {\textbf{Fuentes p\'ublicas}\\[2pt]33~429 im\'agenes\\11 repositorios};
+\node[ml] (datos) at (0,0) {\textbf{Fuentes p\'ublicas}\\[2pt]33,429 im\'agenes\\11 repositorios};
 \node[ml] (pipe) at (4.32,0) {\textbf{Curaci\'on de datos}\\[2pt]Auditor\'ia pHash y SHA\\Partici\'on 70/15/15};
 \node[ml] (optuna) at (8.64,0) {\textbf{Entrenamiento}\\[2pt]GPU A10G en Modal\\Optuna y calibraci\'on};
 \node[ml] (lite0) at (12.96,0) {\textbf{EfficientNet-Lite0}\\[2pt]Modelo de producci\'on\\Pesos ImageNet};

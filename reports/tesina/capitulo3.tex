@@ -72,7 +72,7 @@ La Figura~\ref{fig:flujo_diagnostico_movil} sintetiza el flujo de diagn\'ostico 
 ]
 \node[proc] (cap) {\textbf{1. Captura guiada}\\[2pt]Marco $260\times320$~dp\\o galer\'ia (EXIF GPS)};
 \node[proc, right=of cap] (pre) {\textbf{2. Preprocesado Skia}\\[2pt]Recorte $+15\%$, reducci\'on\\progresiva y \textit{antialias}};
-\node[inf, right=of pre] (inf) {\textbf{3. TFLite Int8 (C++)}\\[2pt]Tensor $3\times224\times224$\\9 logits + 1~280 rasgos};
+\node[inf, right=of pre] (inf) {\textbf{3. TFLite Int8 (C++)}\\[2pt]Tensor $3\times224\times224$\\9 logits + 1,280 rasgos};
 \node[dec, right=0.52cm of inf] (ood) {\textbf{\textquestiondown V\'alida?}\\\tiny RMD, $p_{\max}$,\\[-1pt]\tiny margen};
 
 \node[outno, below=0.92cm of pre, xshift=-0.2cm] (rej) {\textbf{Abstenci\'on segura:} muestra \guillemotleft Imagen no reconocida\guillemotright,\\no almacena en historial y solicita reencuadre.};
@@ -99,11 +99,11 @@ La Figura~\ref{fig:flujo_diagnostico_movil} sintetiza el flujo de diagn\'ostico 
 \toprule
 \textbf{Componente alojado} & \textbf{Tama\~no y formato} & \textbf{Funci\'on dentro del dispositivo} \\
 \midrule
-Modelo neuronal Int8 & Binario TFLite de 3.74~MB & Clasificaci\'on local en 9 clases (entrada $[1,3,224,224]$ y doble salida: 9 logits y 1~280 caracter\'isticas). \\
-Estad\'isticas OOD & 1.61~MB en Base64 (\texttt{float32}) & Proyecci\'on PCA ($1280\rightarrow182$), 9 centroides de clase, covarianzas invertidas y umbral $\tau=106.37$. \\
+Modelo neuronal Int8 & Binario TFLite de 3.74~MB & Clasificaci\'on local en 9 clases (entrada $[1,3,224,224]$ y doble salida: 9 logits y 1,280 caracter\'isticas). \\
+Estad\'isticas OOD & 1.61~MB en Base64 (\texttt{float32}) & Proyecci\'on PCA ($1{,}280\rightarrow182$), 9 centroides de clase, covarianzas invertidas y umbral $\tau=106.37$. \\
 Cat\'alogo agron\'omico & 22.8~KB integrados en paquete & Descripci\'on de s\'intomas, manejo recomendado y gu\'ia visual de severidad en tres niveles. \\
 Base de datos local & WatermelonDB sobre SQLite (3 tablas) & Almacenamiento reactivo del historial geolocalizado de escaneos, correcciones y aportes pendientes. \\
-Medios y b\'oveda & Almac\'en privado y Android KeyStore & Fotograf\'ias comprimidas a 1~024~px JPEG (calidad 0.8), credenciales SHA-256, tokens JWT y cach\'e clim\'atica. \\
+Medios y b\'oveda & Almac\'en privado y Android KeyStore & Fotograf\'ias comprimidas a 1,024~px JPEG (calidad 0.8), credenciales SHA-256, tokens JWT y cach\'e clim\'atica. \\
 \bottomrule
 \end{tabularx}
 \end{singlespace}
@@ -275,7 +275,7 @@ El modelo oficial seleccionado es EfficientNet-Lite0, ya que en las pruebas comp
 \midrule
 Macro $F_1 \ge 0.85$ en prueba & 0.9480 con una semilla y $0.9435 \pm 0.0052$ con tres semillas. & Cumple \\
 DIR $\ge 0.80$ entre laboratorio y campo & 0.9636 en Macro $F_1$ y 0.9956 en exactitud, sobre las tres clases con im\'agenes de laboratorio. & Cumple \\
-Solapamiento cero entre particiones & Ninguna de las 5~015 im\'agenes de prueba aparece en entrenamiento ni en validaci\'on. & Cumple \\
+Solapamiento cero entre particiones & Ninguna de las 5,015 im\'agenes de prueba aparece en entrenamiento ni en validaci\'on. & Cumple \\
 Modelo Int8 de 20~MB o menos & 3.74~MB. & Cumple \\
 Preprocesado e inferencia $\le 300$~ms & Medianas de 98~ms de preprocesado y 23~ms de inferencia en un Motorola edge 40 neo. & Cumple \\
 Funcionamiento sin conexi\'on & Clasificaci\'on local en el tel\'efono. & Cumple \\
@@ -335,7 +335,7 @@ Suavizado de etiquetas & 0.10 & 0.075 & --- \\
 Tambi\'en se evalu\'o un ensamble por votaci\'on suave de las tres arquitecturas (Tabla~\ref{tab:resultados_ensamble_c3} y Figura~\ref{fig:comparativa_ensamble_bar}), utilizando entrenamientos hist\'oricos dedicados para esta comparativa. El ensamble super\'o a cada modelo individual en la partici\'on estratificada (+0.83 pp en Macro $F_1$), alcanz\'o un recall macro de 95.06\% y detect\'o los 963 casos de necrosis letal y m\'as del 98\% de los de roya y tiz\'on (Figura~\ref{fig:matriz_ensamble}).
 
 \begin{table}[H]
-\caption{Ensamble frente a modelos individuales en la prueba (5~015 im\'agenes)}
+\caption{Ensamble frente a modelos individuales en la prueba (5,015 im\'agenes)}
 \label{tab:resultados_ensamble_c3}
 \centering
 \small
@@ -365,7 +365,7 @@ EfficientNet-B0 & 97.97\% & 0.9483 & 0.9589 & 0.9400 \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.66\linewidth]{images/ensemble/confusion_matrix_ensemble.png}
-\caption{Matriz de confusi\'on normalizada del ensamble sobre 5~015 im\'agenes de prueba.}
+\caption{Matriz de confusi\'on normalizada del ensamble sobre 5,015 im\'agenes de prueba.}
 \label{fig:matriz_ensamble}
 \end{figure}
 
@@ -382,16 +382,16 @@ El desglose por clase (Tabla~\ref{tab:desglose_clases}) evidencia tambi\'en el e
 \textbf{Clase} & \textbf{Im\'agenes} & \textbf{Lite0} & \textbf{B0} & \textbf{ShuffleNet} & \textbf{Ensamble} \\
 \midrule
 Necrosis letal & 963 & \textbf{0.9990} & 0.9984 & 0.9974 & \textbf{0.9990} \\
-Hoja sana & 1~311 & 0.9936 & 0.9954 & 0.9901 & \textbf{0.9958} \\
+Hoja sana & 1,311 & 0.9936 & 0.9954 & 0.9901 & \textbf{0.9958} \\
 Roya com\'un & 338 & 0.9866 & 0.9896 & 0.9867 & \textbf{0.9911} \\
 Gusano cogollero & 728 & 0.9814 & \textbf{0.9877} & 0.9815 & \textbf{0.9877} \\
-Tiz\'on foliar & 1~025 & 0.9797 & 0.9769 & 0.9728 & \textbf{0.9811} \\
+Tiz\'on foliar & 1,025 & 0.9797 & 0.9769 & 0.9728 & \textbf{0.9811} \\
 Mancha gris & 290 & \textbf{0.9451} & 0.9194 & 0.9120 & 0.9388 \\
 Deficiencia de f\'osforo & 140 & 0.9403 & 0.9527 & 0.9275 & \textbf{0.9632} \\
 Deficiencia de nitr\'ogeno & 127 & 0.8664 & 0.8939 & 0.8613 & \textbf{0.9057} \\
 Deficiencia de potasio & 93 & 0.8290 & 0.8208 & 0.7674 & \textbf{0.8475} \\
 \midrule
-\textbf{Promedio macro} & \textbf{5~015} & 0.9468 & 0.9483 & 0.9330 & \textbf{0.9567} \\
+\textbf{Promedio macro} & \textbf{5,015} & 0.9468 & 0.9483 & 0.9330 & \textbf{0.9567} \\
 \bottomrule
 \end{tabular}
 \end{singlespace}
@@ -454,7 +454,7 @@ En la evaluaci\'on LOSO (\textit{leave-one-source-out}), el modelo se entren\'o 
 \FloatBarrier
 \subsection{Fotograf\'ias de Campo Externas}\label{sec:campo_externo}
 
-La prueba m\'as cercana al uso real consisti\'o en evaluar el modelo oficial con 97 fotograf\'ias de campo ajenas al corpus, organizadas por clase (Tabla~\ref{tab:campo_externo}). El modelo acert\'o 41 de ellas (42\%) y el detector OOD rechaz\'o 49, confirmando la brecha observada en la validaci\'on por fuente. El desempe\~no result\'o desigual entre clases: mancha gris y gusano cogollero se reconocieron en las 10 fotograf\'ias de cada una, mientras que ninguna de las 10 de necrosis letal fue clasificada correctamente.
+La prueba m\'as cercana al uso real consisti\'o en evaluar el modelo oficial con 97 fotograf\'ias de campo ajenas al corpus, organizadas por clase (Tabla~\ref{tab:campo_externo}). El modelo acert\'o 41 de ellas (42\%), lo que confirma la brecha observada en la validaci\'on por fuente. El detector OOD rechaz\'o 49, entre ellas 37 de las 56 que el modelo habr\'ia clasificado mal y 12 que habr\'ia acertado. En las 48 aceptadas hubo 29 aciertos (60.4\%) y 19 errores, por lo que la abstenci\'on reduce los diagn\'osticos err\'oneos que llegan al productor sin eliminarlos. El desempe\~no result\'o desigual entre clases: mancha gris y gusano cogollero se reconocieron en las 10 fotograf\'ias de cada una, mientras que ninguna de las 10 de necrosis letal fue clasificada correctamente.
 
 \begin{table}[H]
 \caption{Aciertos del modelo oficial en fotograf\'ias de campo externas, por clase}
@@ -485,7 +485,7 @@ Hoja sana & 10 & 2 \\
 \FloatBarrier
 \subsection{Equidad entre Laboratorio y Campo}
 
-Sobre las tres clases que disponen de im\'agenes de laboratorio (roya com\'un, mancha gris y tiz\'on foliar; 533 im\'agenes de laboratorio y 1~120 de campo), el \textit{Disparate Impact Ratio} (DIR) alcanz\'o 0.9636 en Macro $F_1$ (0.9383 en laboratorio y 0.9041 en campo; 0.9956 en exactitud), superando el umbral de los cuatro quintos (0.80) (Figura~\ref{fig:fairness_panel}). Sin embargo, el desglose de falsos negativos (Tabla~\ref{tab:fnr_c3}) revela una asimetr\'ia oculta: la roya com\'un apenas falla en laboratorio (0.31\%, 1 de 322), pero falla en 5 de los 16 casos de campo (31.25\%), reflejando que el 95\% de sus im\'agenes provienen de laboratorio ($F_1$ de 0.998 frente a 0.77 en campo). La mancha gris muestra el patr\'on inverso (15.58\% en laboratorio frente a 5.16\% en campo).
+Sobre las tres clases que disponen de im\'agenes de laboratorio (roya com\'un, mancha gris y tiz\'on foliar; 533 im\'agenes de laboratorio y 1,120 de campo), el \textit{Disparate Impact Ratio} (DIR) alcanz\'o 0.9636 en Macro $F_1$ (0.9383 en laboratorio y 0.9041 en campo; 0.9956 en exactitud), superando el umbral de los cuatro quintos (0.80) (Figura~\ref{fig:fairness_panel}). Sin embargo, el desglose de falsos negativos (Tabla~\ref{tab:fnr_c3}) revela una asimetr\'ia oculta: la roya com\'un apenas falla en laboratorio (0.31\%, 1 de 322), pero falla en 5 de los 16 casos de campo (31.25\%), reflejando que el 95\% de sus im\'agenes provienen de laboratorio ($F_1$ de 0.998 frente a 0.77 en campo). La mancha gris muestra el patr\'on inverso (15.58\% en laboratorio frente a 5.16\% en campo).
 
 \begin{figure}[tbp]
 \centering
@@ -519,7 +519,7 @@ Tiz\'on foliar & 3.01\% & 133 & 1.01\% & 892 \\
 \FloatBarrier
 \subsection{Dependencia del Fondo}\label{sec:dependencia_fondo}
 
-Para cuantificar cu\'anto se apoya el modelo en la hoja o en el entorno, se ocultaron regiones de las 5~015 im\'agenes de prueba y se compar\'o la exactitud frente a un predictor nulo que siempre predice la clase mayoritaria (26.14\%) (Tabla~\ref{tab:ablacion_c3} y Figura~\ref{fig:ablacion_grafico}). Al ocultar el centro, el modelo conserva un 79.46\% de exactitud usando solo el borde (63.7\% del \'area), mientras que al ocultar la periferia la exactitud desciende a 42.25\%. Este hallazgo motiv\'o el recorte al marco gu\'ia en la aplicaci\'on m\'ovil para maximizar la proporci\'on de l\'amina foliar visible.
+Para cuantificar cu\'anto se apoya el modelo en la hoja o en el entorno, se ocultaron regiones de las 5,015 im\'agenes de prueba y se compar\'o la exactitud frente a un predictor nulo que siempre predice la clase mayoritaria (26.14\%) (Tabla~\ref{tab:ablacion_c3} y Figura~\ref{fig:ablacion_grafico}). Al ocultar el centro, el modelo conserva un 79.46\% de exactitud usando solo el borde (63.7\% del \'area), mientras que al ocultar la periferia la exactitud desciende a 42.25\%. Este hallazgo motiv\'o el recorte al marco gu\'ia en la aplicaci\'on m\'ovil para maximizar la proporci\'on de l\'amina foliar visible.
 
 \begin{table}[H]
 \caption{Exactitud al ocultar regiones de la imagen.}
@@ -566,7 +566,7 @@ En los ejemplos visuales, los mapas de \textit{Grad-CAM} \cite{selvaraju2017}, L
 \FloatBarrier
 \subsection{Desempe\~no en el Tel\'efono}
 
-Cuantizado a Int8 mediante cuantizaci\'on h\'ibrida, el modelo oficial pesa 3.74~MB, un 72.9\% menos que la versi\'on en coma flotante (13.79~MB), sin p\'erdida de precisi\'on: sobre las 5~015 im\'agenes de prueba obtuvo un Macro $F_1$ de 0.9489 y una exactitud de 97.87\% (frente a 0.9480 y 97.81\% del original), con un 99.74\% de coincidencia en las predicciones.
+Cuantizado a Int8 mediante cuantizaci\'on h\'ibrida, el modelo oficial pesa 3.74~MB, un 72.9\% menos que la versi\'on en coma flotante (13.79~MB), sin p\'erdida de precisi\'on: sobre las 5,015 im\'agenes de prueba obtuvo un Macro $F_1$ de 0.9489 y una exactitud de 97.87\% (frente a 0.9480 y 97.81\% del original), con un 99.74\% de coincidencia en las predicciones.
 
 Las mediciones en dispositivo se realizaron en un Motorola edge 40 neo (MediaTek Dimensity 7030, 8~GB de RAM, Android 15). El preprocesado tom\'o una mediana de 98~ms (p95 de 279~ms) y la inferencia 23~ms (Tabla~\ref{tab:latencias_movil_c3}), ambos muy por debajo de la meta de 300~ms; el cuello de botella no es la red neuronal sino el reescalado de la imagen, que consume cuatro veces m\'as tiempo que la inferencia. El flujo completo desde la captura hasta la presentaci\'on del resultado tom\'o 473~ms.
 
