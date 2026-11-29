@@ -46,7 +46,7 @@ En patologías críticas como la **necrosis letal del maíz (MLN)**, el ensamble
 
 ## Estrategia de despliegue en dos niveles
 
-La existencia de este ensamble abre una arquitectura muy práctica para el despliegue del sistema:
+El despliegue se plantea en dos niveles, de los cuales solo está implementado el primero:
 
 1. **Nivel local en el teléfono (Edge AI):** Para el trabajo diario en la parcela sin cobertura de red, la app ejecuta **`EfficientNet-Lite0` cuantizado a Int8** (3.74 MB), con inferencia de ~23 ms en el teléfono. El modelo desplegado es el oficial `20260921_204608`: su int8 obtiene Macro-F1 0.9489 sobre el test completo (PyTorch 0.9480).
-2. **Nivel en la nube (API para técnicos y extensión):** Cuando el productor cuenta con conexión o cuando técnicos agrícolas del CENTA/MAG consultan el sistema desde una computadora, el backend puede ejecutar el **ensamble completo**, con el 95.67 % de Macro F1 y el 98.3 % de exactitud medidos en el test de la etapa 2 (con el Lite0 `20260812_221429`, no con el oficial).
+2. **Nivel en la nube (trabajo futuro, no implementado):** Un backend para técnicos agrícolas del CENTA o del MAG podría ejecutar el **ensamble completo**, con el 95.67 % de Macro F1 y el 98.3 % de exactitud medidos en el test de la etapa 2 (con el Lite0 `20260812_221429`, no con el oficial).
