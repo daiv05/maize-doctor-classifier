@@ -52,7 +52,7 @@ Universidad de El Salvador, San Salvador, El Salvador}
 \maketitle
 
 \begin{abstract}
-En El Salvador, los pequeños productores de maíz suelen diagnosticar a simple vista las afecciones foliares en parcelas sin conectividad estable. Este artículo presenta el \textit{pipeline} de aprendizaje automático y la aplicación móvil \textit{offline-first} DoctorMaíz, diseñada para clasificar nueve condiciones de la hoja de maíz directamente en un teléfono Android. Se consolidó un corpus de 33\,429 imágenes de 11 repositorios públicos con depuración perceptual y auditoría doble SHA-256. El modelo elegido, EfficientNet-Lite0, alcanzó un \textit{Macro} \Fone{} de 0.9480 (97.81\% de exactitud) en prueba estratificada, pero cayó a 0.6026 en validación cruzada agrupada por fuente y conservó 79.46\% de exactitud con el centro oculto, evidenciando aprendizaje por atajos ligado al origen de los datos. Para operar con seguridad en campo, el modelo se exportó con cuantización híbrida Int8 (3.74\,MB, \textit{Macro} \Fone{} de 0.9489) acoplado a un detector fuera de distribución (OOD) por distancia de Mahalanobis relativa. Sobre 97 fotografías de campo externas, el detector OOD rechazó 49 imágenes y el modelo acertó 41 de los 48 diagnósticos emitidos (85.4\% de exactitud selectiva). La aplicación final ejecuta el diagnóstico en 121\,ms medianos con paridad total respecto al servidor e integra guía de severidad, mapa de cobertura, agroclima y ciencia ciudadana con privacidad cero-telemetría para construir un banco fotográfico local.
+En El Salvador, los pequeños productores de maíz suelen diagnosticar a simple vista las afecciones foliares en parcelas sin conectividad estable. Este artículo presenta el \textit{pipeline} de aprendizaje automático y la aplicación móvil \textit{offline-first} DoctorMaíz, diseñada para clasificar nueve condiciones de la hoja de maíz directamente en un teléfono Android. Se consolidó un corpus de 33,429 imágenes de 11 repositorios públicos con depuración perceptual y auditoría doble SHA-256. El modelo elegido, EfficientNet-Lite0, alcanzó un \textit{Macro} \Fone{} de 0.9480 (97.81\% de exactitud) en prueba estratificada. Un ensamble de tres redes obtuvo el mejor resultado en esa partición (0.9567), pero se descartó para el teléfono porque su ventaja fue inconsistente al retener una fuente y no justificaba triplicar el cómputo. En validación cruzada de cinco pliegues, el \textit{Macro} \Fone{} bajó de $0.9311\pm0.0099$ en la partición estratificada a $0.6026\pm0.1240$ (IC95) en la agrupada por fuente. El modelo también conservó 79.46\% de exactitud con el centro oculto, un indicio de aprendizaje por atajos ligado al origen de los datos. Para operar con seguridad en campo, el modelo se exportó con cuantización híbrida Int8 (3.74\,MB, \textit{Macro} \Fone{} de 0.9489) acoplado a un detector fuera de distribución (OOD) por distancia de Mahalanobis relativa. En 97 fotografías de campo externas, el detector OOD actuó como red de seguridad al rechazar 49, con lo que retuvo 37 de los 56 diagnósticos erróneos y elevó la exactitud de 42.3\% sobre el total a 60.4\% sobre las 48 aceptadas. La aplicación final ejecuta el diagnóstico en 121\,ms medianos con paridad total respecto al servidor e integra guía de severidad, mapa de cobertura, agroclima y ciencia ciudadana con privacidad cero-telemetría para construir un banco fotográfico local.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -69,7 +69,7 @@ En campo el diagnóstico suele hacerse a simple vista y resulta propenso a confu
 
 La pregunta central de esta investigación es si un teléfono Android de gama baja o media, operando sin conexión, puede clasificar nueve condiciones fitosanitarias de la hoja de maíz y abstenerse cuando la fotografía no permite un diagnóstico confiable. El trabajo aporta cuatro contribuciones integradas:
 \begin{enumerate}
-\item Un corpus público curado de 33\,429 imágenes (11 fuentes, 9 clases) con depuración perceptual, auditoría doble SHA-256 (archivo y píxeles) y trazabilidad por origen, junto con la documentación sistemática de los hallazgos y mitigaciones de cada etapa del pipeline.
+\item Un corpus público curado de 33,429 imágenes (11 fuentes, 9 clases) con depuración perceptual, auditoría doble SHA-256 (archivo y píxeles) y trazabilidad por origen, junto con la documentación sistemática de los hallazgos y mitigaciones de cada etapa del pipeline.
 \item Un protocolo de evaluación multinivel (partición estratificada, validación agrupada por fuente, LOSO, equidad entre entornos, ablación espacial, explicabilidad con líneas base nulas y fotografías de campo externas) que cuantifica el alcance real de la generalización y el efecto de la abstención OOD.
 \item Una cadena de optimización para el borde que combina cuantización híbrida PT2E Int8 (3.74\,MB), un detector OOD por distancia de Mahalanobis relativa en espacio PCA normalizado y remuestreo móvil equivalente byte a byte al de entrenamiento.
 \item La aplicación móvil \textit{offline-first} DoctorMaíz, que materializa la investigación al reunir inferencia local en 121\,ms, guía visual de severidad, historial geolocalizado, mapa de cobertura, monitoreo agroclimático y un módulo de ciencia ciudadana con sincronización diferida idempotente y privacidad cero-telemetría.
@@ -121,9 +121,9 @@ El clasificador distingue nueve condiciones: tres enfermedades fúngicas —roya
 \label{fig:clases}
 \end{figure}
 
-El corpus final reúne 33\,429 imágenes verificadas de 11 repositorios públicos (Tabla~\ref{tab:fuentes}), integradas con Python 3.11, \texttt{pandas}, \texttt{Pillow} y analizadores propios para anotaciones YOLO (cajas y polígonos). Durante la curación se aplicaron descartes estrictos para evitar ruido de etiquetas: se excluyeron 52\,360 imágenes pre-aumentadas de PlantVillage sin originales, 891 registros multietiqueta y clases indefinidas en S6, 433 imágenes de \texttt{Nutrient\_Sufficiency} en S7 (suficiencia nutricional no garantiza ausencia de patógenos), 99 muestras de roya del sur (\textit{Puccinia polysora}) mal asimiladas a roya común en S1, y ${\sim}77$ registros de áfidos (sustituidos por necrosis letal).
+El corpus final reúne 33,429 imágenes verificadas de 11 repositorios públicos (Tabla~\ref{tab:fuentes}), integradas con Python 3.11, \texttt{pandas}, \texttt{Pillow} y analizadores propios para anotaciones YOLO (cajas y polígonos). Durante la curación se aplicaron descartes estrictos para evitar ruido de etiquetas: se excluyeron 52,360 imágenes pre-aumentadas de PlantVillage sin originales, 891 registros multietiqueta y clases indefinidas en S6, 433 imágenes de \texttt{Nutrient\_Sufficiency} en S7 (suficiencia nutricional no garantiza ausencia de patógenos), 99 muestras de roya del sur (\textit{Puccinia polysora}) mal asimiladas a roya común en S1, y ${\sim}77$ registros de áfidos (sustituidos por necrosis letal).
 
-Un hallazgo clave de ingesta ocurrió en S8 (\path{corn-leaf-diseases-classification-roboflow}): la etiqueta YOLO \texttt{leaf} aparecía en 1\,001 de 1\,003 imágenes (99.8\%) delimitando la hoja completa. Una regla ingenua de etiqueta única habría descartado casi toda la fuente; ignorar \texttt{leaf} antes de filtrar casos multietiqueta permitió rescatar 500 imágenes de mancha gris en campo.
+Un hallazgo clave de ingesta ocurrió en S8 (\path{corn-leaf-diseases-classification-roboflow}): la etiqueta YOLO \texttt{leaf} aparecía en 1,001 de 1,003 imágenes (99.8\%) delimitando la hoja completa. Una regla ingenua de etiqueta única habría descartado casi toda la fuente; ignorar \texttt{leaf} antes de filtrar casos multietiqueta permitió rescatar 500 imágenes de mancha gris en campo.
 
 \begin{table}[!t]
 \caption{Fuentes públicas del corpus consolidado}
@@ -135,11 +135,11 @@ Un hallazgo clave de ingesta ocurrió en S8 (\path{corn-leaf-diseases-classifica
 \toprule
 & \textbf{Identificador} & \textbf{Licencia} & \textbf{Imág.} & \textbf{Entorno} \\
 \midrule
-S1 & \path{maize-beans-tomatoes-africa} & Apache 2.0, CC & 12\,136 & Campo \\
-S2 & \path{maize-diseases} & CC BY-NC-SA 4.0 & 6\,989 & Mixto \\
-S3 & \path{multicrop-disease-maiz} & CC BY 4.0 & 5\,816 & Mixto \\
-S4 & \path{corn-leaf-roboflow} & CC BY 4.0 & 2\,919 & Campo \\
-S5 & \path{cropdg-unified-multidomain} & CC BY-NC-SA 4.0 & 2\,562 & Mixto \\
+S1 & \path{maize-beans-tomatoes-africa} & Apache 2.0, CC & 12,136 & Campo \\
+S2 & \path{maize-diseases} & CC BY-NC-SA 4.0 & 6,989 & Mixto \\
+S3 & \path{multicrop-disease-maiz} & CC BY 4.0 & 5,816 & Mixto \\
+S4 & \path{corn-leaf-roboflow} & CC BY 4.0 & 2,919 & Campo \\
+S5 & \path{cropdg-unified-multidomain} & CC BY-NC-SA 4.0 & 2,562 & Mixto \\
 S6 & \path{maize-in-field-dataset} & CC BY-NC-SA 4.0 & 852 & Campo \\
 S7 & \path{maize-2-roboflow} & CC BY 4.0 & 846 & Campo \\
 S8 & \path{corn-leaf-diseases-classification-roboflow} & CC BY 4.0 & 480 & Mixto \\
@@ -147,12 +147,12 @@ S9 & \path{maize-nutrient-deficiency} & CC BY 4.0 & 340 & Campo \\
 S10 & \path{maize-leaf-roboflow} & CC BY 4.0 & 331 & Campo \\
 S11 & \path{maize-deficiency-scanner-roboflow} & CC BY 4.0 & 158 & Campo \\
 \midrule
-& \textbf{Total} & & \textbf{33\,429} & \\
+& \textbf{Total} & & \textbf{33,429} & \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-La matriz fuente$\times$clase (Tabla~\ref{tab:fuente_clase}) revela una fuerte asociación estructural: 65 de 99 celdas están vacías y la $V$ de Cramér alcanza 0.5030 ($\chi^2=67\,673.21$). Solo tres clases contienen imágenes de laboratorio (3\,551 en total, 10.6\%), el 95.3\% de la roya común proviene de laboratorio, S1 aporta el 36.3\% del corpus y ninguna fuente fue capturada en El Salvador ni en Centroamérica.
+La matriz fuente$\times$clase (Tabla~\ref{tab:fuente_clase}) revela una fuerte asociación estructural: 65 de 99 celdas están vacías y la $V$ de Cramér alcanza 0.5030 ($\chi^2=67{,}673.21$). Solo tres clases contienen imágenes de laboratorio (3,551 en total, 10.6\%), el 95.3\% de la roya común proviene de laboratorio, S1 aporta el 36.3\% del corpus y ninguna fuente fue capturada en El Salvador ni en Centroamérica.
 
 \begin{table}[!t]
 \caption{Distribución de imágenes por clase y fuente (S8--S11 agrupadas). La intensidad del color es proporcional al conteo}
@@ -164,28 +164,28 @@ La matriz fuente$\times$clase (Tabla~\ref{tab:fuente_clase}) revela una fuerte a
 \toprule
 \textbf{Clase} & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{S4} & \textbf{S5} & \textbf{S6} & \textbf{S7} & \textbf{S8--11} & \textbf{Total} & \textbf{Lab.} \\
 \midrule
-Sana & \hm{2310}{2310} & \hm{4741}{4741} & \hz & \hm{456}{456} & \hm{1161}{1161} & \hz & \hz & \hm{72}{72} & 8740 & 0\% \\
-Tizón & \hm{4223}{4223} & \hm{1056}{1056} & \hz & \hm{523}{523} & \hm{888}{888} & \hm{140}{140} & \hz & \hz & 6830 & 13.0\% \\
-Necrosis & \hm{3184}{3184} & \hz & \hm{3231}{3231} & \hz & \hz & \hz & \hz & \hz & 6415 & 0\% \\
-Cogollero & \hm{2419}{2419} & \hz & \hm{1627}{1627} & \hm{807}{807} & \hz & \hz & \hz & \hz & 4853 & 0\% \\
-Roya & \hz & \hm{1192}{1192} & \hm{958}{958} & \hz & \hz & \hm{106}{106} & \hz & \hz & 2256 & 95.3\% \\
-M. gris & \hz & \hz & \hz & \hz & \hm{513}{513} & \hm{606}{606} & \hz & \hm{811}{811} & 1930 & 26.6\% \\
+Sana & \hm{2310}{2,310} & \hm{4741}{4,741} & \hz & \hm{456}{456} & \hm{1161}{1,161} & \hz & \hz & \hm{72}{72} & 8,740 & 0\% \\
+Tizón & \hm{4223}{4,223} & \hm{1056}{1,056} & \hz & \hm{523}{523} & \hm{888}{888} & \hm{140}{140} & \hz & \hz & 6,830 & 13.0\% \\
+Necrosis & \hm{3184}{3,184} & \hz & \hm{3231}{3,231} & \hz & \hz & \hz & \hz & \hz & 6,415 & 0\% \\
+Cogollero & \hm{2419}{2,419} & \hz & \hm{1627}{1,627} & \hm{807}{807} & \hz & \hz & \hz & \hz & 4,853 & 0\% \\
+Roya & \hz & \hm{1192}{1,192} & \hm{958}{958} & \hz & \hz & \hm{106}{106} & \hz & \hz & 2,256 & 95.3\% \\
+M. gris & \hz & \hz & \hz & \hz & \hm{513}{513} & \hm{606}{606} & \hz & \hm{811}{811} & 1,930 & 26.6\% \\
 Def. P & \hz & \hz & \hz & \hm{499}{499} & \hz & \hz & \hm{291}{291} & \hm{148}{148} & 938 & 0\% \\
 Def. N & \hz & \hz & \hz & \hm{424}{424} & \hz & \hz & \hm{247}{247} & \hm{175}{175} & 846 & 0\% \\
 Def. K & \hz & \hz & \hz & \hm{210}{210} & \hz & \hz & \hm{308}{308} & \hm{103}{103} & 621 & 0\% \\
 \midrule
-\textbf{Total} & 12136 & 6989 & 5816 & 2919 & 2562 & 852 & 846 & 1309 & \textbf{33429} & 10.6\% \\
+\textbf{Total} & 12,136 & 6,989 & 5,816 & 2,919 & 2,562 & 852 & 846 & 1,309 & \textbf{33,429} & 10.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Limpieza, auditoría y partición}
-Dado que los repositorios públicos suelen redistribuir material repetido con distinta compresión, la deduplicación únicamente por \textit{hash} de archivo resultó insuficiente: en la ampliación con cuatro fuentes de Roboflow, 56 de 60 grupos duplicados eran copias recomprimidas que SHA-256 no detectaba. Se aplicó entonces un filtro perceptual con \texttt{imagededup} (pHash, umbral 0), eliminando 8\,599 imágenes redundantes en 8\,110 grupos en la consolidación inicial y 61 adicionales en la ampliación.
+Dado que los repositorios públicos suelen redistribuir material repetido con distinta compresión, la deduplicación únicamente por \textit{hash} de archivo resultó insuficiente: en la ampliación con cuatro fuentes de Roboflow, 56 de 60 grupos duplicados eran copias recomprimidas que SHA-256 no detectaba. Se aplicó entonces un filtro perceptual con \texttt{imagededup} (pHash, umbral 0), eliminando 8,599 imágenes redundantes en 8,110 grupos en la consolidación inicial y 61 adicionales en la ampliación.
 
-Posteriormente se ejecutó una auditoría de integridad con dos huellas SHA-256 por imagen: una sobre el archivo binario y otra sobre el mapa de píxeles RGB canónico tras corregir la orientación EXIF con \texttt{Pillow}. Solo se detectaron cuatro pares idénticos con etiquetas contradictorias (gusano cogollero frente a hoja sana en S1), cuyos ocho archivos fueron excluidos mediante una lista verificada por SHA-256. La auditoría final confirmó 0 de 5\,015 imágenes de prueba repetidas por archivo o píxel en entrenamiento o validación (limitación documentada: la materialización de particiones no ejecutó filtrado perceptual entre copias recortadas o secuenciales). La partición oficial 70/15/15, estratificada conjuntamente por clase y entorno, consta de 23\,400 imágenes de entrenamiento, 5\,014 de validación y 5\,015 de prueba.
+Posteriormente se ejecutó una auditoría de integridad con dos huellas SHA-256 por imagen: una sobre el archivo binario y otra sobre el mapa de píxeles RGB canónico tras corregir la orientación EXIF con \texttt{Pillow}. Solo se detectaron cuatro pares idénticos con etiquetas contradictorias (gusano cogollero frente a hoja sana en S1), cuyos ocho archivos fueron excluidos mediante una lista verificada por SHA-256. La auditoría final confirmó 0 de 5,015 imágenes de prueba repetidas por archivo o píxel en entrenamiento o validación (limitación documentada: la materialización de particiones no ejecutó filtrado perceptual entre copias recortadas o secuenciales). La partición oficial 70/15/15, estratificada conjuntamente por clase y entorno, consta de 23,400 imágenes de entrenamiento, 5,014 de validación y 5,015 de prueba.
 
 \subsection{EDA, preprocesado y técnicas descartadas}
-El análisis exploratorio (\texttt{OpenCV}, \texttt{pandas}) mostró resoluciones multimodales: 256\,px en laboratorio, 640\,px en S4 y hasta 5\,184\,px en campo, lo que implica una compresión de hasta ${\sim}13\times$ al escalar a $224\times224$. También reveló que el desenfoque medido por varianza del Laplaciano ($<100$) se concentraba en clases minoritarias (44.2\% en mancha gris, 40.8\% en deficiencia de K), pero se comprobó que ese umbral absoluto depende de la resolución y no debe utilizarse para descartar fotografías de campo.
+El análisis exploratorio (\texttt{OpenCV}, \texttt{pandas}) mostró resoluciones multimodales: 256\,px en laboratorio, 640\,px en S4 y hasta 5,184\,px en campo, lo que implica una compresión de hasta ${\sim}13\times$ al escalar a $224\times224$. También reveló que el desenfoque medido por varianza del Laplaciano ($<100$) se concentraba en clases minoritarias (44.2\% en mancha gris, 40.8\% en deficiencia de K), pero se comprobó que ese umbral absoluto depende de la resolución y no debe utilizarse para descartar fotografías de campo.
 
 Con \texttt{torchvision.transforms}, todas las imágenes se redimensionan a $224\times224$ y se normalizan con las estadísticas de ImageNet. El \textit{data augmentation} estándar aplica volteos horizontales y verticales, rotaciones de $\pm15^\circ$ y variación de brillo y contraste de $\pm10\%$, manteniendo fijo el tono para no distorsionar la clorosis. Para clases con desbalance $\ge 4\times$ respecto a hoja sana (deficiencias de N, P, K y mancha gris) se activa un \textit{data augmentation} reforzado con recorte aleatorio de escala $[0.7,1.0]$, rotaciones de $\pm30^\circ$, variación leve de tono ($\le0.05$) y desenfoque gaussiano.
 
@@ -196,7 +196,7 @@ Dos intervenciones de preprocesado se evaluaron y se descartaron por evidencia n
 \end{itemize}
 
 \subsection{Baselines, arquitecturas, HPO y reproducibilidad}
-Tras un barrido exploratorio de ocho redes ligeras, se establecieron tres líneas base sobre un perfil reducido (10\,020 imágenes, tope de 1\,500 por clase): EfficientNet-B0 (4.02\,M parámetros, Macro \Fone{} 0.9146), ShuffleNet-V2-x1.0 (1.26\,M, 0.9030) y EfficientNet-Lite0 (3.38\,M, 0.8951). El análisis de errores mostró un cuello de botella hiperlocalizado: la deficiencia de potasio ($F_1=0.49$ en Lite0) restaba 5.0 puntos al Macro \Fone{} global, y el 97\% de las confusiones nutricionales permanecía dentro del clúster N/P/K. En lugar de escalar la capacidad de la red, se incorporaron cuatro fuentes de campo adicionales (S7, S8, S10 y S11; $+1\,815$ imágenes netas), reduciendo el desbalance máximo de $32.9\times$ a $14.1\times$ y elevando el \Fone{} de potasio a 0.8242 ($+33.4$\,pp).
+Tras un barrido exploratorio de ocho redes ligeras, se establecieron tres líneas base sobre un perfil reducido (10,020 imágenes, tope de 1,500 por clase): EfficientNet-B0 (4.02\,M parámetros, Macro \Fone{} 0.9146), ShuffleNet-V2-x1.0 (1.26\,M, 0.9030) y EfficientNet-Lite0 (3.38\,M, 0.8951). El análisis de errores mostró un cuello de botella hiperlocalizado: la deficiencia de potasio ($F_1=0.49$ en Lite0) restaba 5.0 puntos al Macro \Fone{} global, y el 97\% de las confusiones nutricionales permanecía dentro del clúster N/P/K. En lugar de escalar la capacidad de la red, se incorporaron cuatro fuentes de campo adicionales (S7, S8, S10 y S11; $+1{,}815$ imágenes netas), reduciendo el desbalance máximo de $32.9\times$ a $14.1\times$ y elevando el \Fone{} de potasio a 0.8242 ($+33.4$\,pp).
 
 Para el entrenamiento oficial sobre el corpus completo se eligió EfficientNet-Lite0 preentrenada en ImageNet \cite{deng2009}, ya que sustituye la activación \textit{swish} por ReLU6 y elimina los bloques \textit{squeeze-and-excitation} \cite{hu2018}, facilitando la cuantización Int8. Se empleó PyTorch 2.12.1 y \texttt{timm} 1.0.29 sobre GPU NVIDIA A10G (24\,GB) en la plataforma Modal, con optimizador AdamW ($\text{lr}=10^{-4}$, $\text{wd}=10^{-4}$, lote de 32), calendario coseno tras tres épocas de calentamiento lineal, recorte de gradiente en 1.0 y parada temprana (paciencia de 8 épocas sobre Macro \Fone{} de validación, máximo 60). Para compensar el desbalance, la entropía cruzada incorpora pesos por clase
 \begin{equation}
@@ -231,9 +231,9 @@ con $C=9$, elegida para ponderar por igual a las clases minoritarias. El protoco
 con umbral aceptable $\ge0.80$; y (6) dependencia del fondo mediante ablación espacial (ocultando una caja central del 36.3\% del área o su anillo complementario del 63.7\%) y atribución cuantitativa Grad-CAM, LIME y KernelSHAP \cite{lundberg2017} sobre segmentación SLIC compartida.
 
 \subsection{Desempeño en prueba, estabilidad y calibración}
-En la partición de prueba (5\,015 imágenes), el modelo oficial EfficientNet-Lite0 obtuvo un Macro \Fone{} de 0.9480 y 97.81\% de exactitud (Tabla~\ref{tab:criterios}). Al agrupar las tres deficiencias nutricionales en una categoría única, el Macro \Fone{} asciende a 0.9784 (98.40\% de exactitud), confirmando que la principal confusión residual ocurre entre N, P y K. Con tres semillas (42, 123 y 2026), el Macro \Fone{} fue de $0.9435\pm0.0052$ (exactitud $97.62\%\pm0.27$\,pp), lo que fija un umbral práctico de ${\sim}0.01$ para distinguir mejoras reales del ruido de inicialización.
+En la partición de prueba (5,015 imágenes), el modelo oficial EfficientNet-Lite0 obtuvo un Macro \Fone{} de 0.9480 y 97.81\% de exactitud (Tabla~\ref{tab:criterios}). Al agrupar las tres deficiencias nutricionales en una categoría única, el Macro \Fone{} asciende a 0.9784 (98.40\% de exactitud), confirmando que la principal confusión residual ocurre entre N, P y K. Con tres semillas (42, 123 y 2026), el Macro \Fone{} fue de $0.9435\pm0.0052$ (exactitud $97.62\%\pm0.27$\,pp), lo que fija un umbral práctico de ${\sim}0.01$ para distinguir mejoras reales del ruido de inicialización.
 
-El análisis de calibración arrojó un error esperado de calibración (ECE) de 0.1397 y una puntuación Brier binaria de 0.0380, con confianza media de 0.8444 en los 4\,905 aciertos frente a 0.6872 en los 110 errores (15 errores con confianza $\ge0.90$). Esta subconfianza es consistente con el suavizado de etiquetas y los pesos por clase, y refuerza la necesidad de combinar la probabilidad \textit{softmax} con un detector OOD en producción.
+El análisis de calibración arrojó un error esperado de calibración (ECE) de 0.1397 y una puntuación Brier binaria de 0.0380, con confianza media de 0.8444 en los 4,905 aciertos frente a 0.6872 en los 110 errores (15 errores con confianza $\ge0.90$). Esta subconfianza es consistente con el suavizado de etiquetas y los pesos por clase, y refuerza la necesidad de combinar la probabilidad \textit{softmax} con un detector OOD en producción.
 
 \begin{table}[!t]
 \caption{Criterios de éxito predefinidos y resultado medido}
@@ -247,7 +247,7 @@ El análisis de calibración arrojó un error esperado de calibración (ECE) de 
 \midrule
 Macro \Fone{} $\geq0.85$ en prueba & 0.9480 (una semilla), $0.9435\pm0.0052$ (tres) & Cumple \\
 DIR $\geq0.80$ lab./campo & 0.9636 en Macro \Fone{}, 0.9956 en exactitud & Cumple \\
-Sin fuga entre particiones & 0 de 5\,015 imágenes de prueba en train o val. & Cumple \\
+Sin fuga entre particiones & 0 de 5,015 imágenes de prueba en train o val. & Cumple \\
 Modelo Int8 $\leq20$\,MB & 3.74\,MB & Cumple \\
 Preprocesado + inferencia $\leq300$\,ms & Medianas de 98\,ms y 23\,ms (${\sim}121$\,ms) & Cumple \\
 Operación sin conexión & Inferencia y OOD 100\% locales en Android & Cumple \\
@@ -256,12 +256,12 @@ Operación sin conexión & Inferencia y OOD 100\% locales en Android & Cumple \\
 \end{table}
 
 \subsection{Búsqueda de hiperparámetros y ensamble}
-Optuna ejecutó 25 configuraciones en 12.65 horas de GPU (8 completas, 15 podadas, 2 interrumpidas). El parámetro más influyente fue el calentamiento lineal (importancia \texttt{fANOVA} 0.523). La mejor configuración (lote 16, 1 época de calentamiento, sin pesos por clase, suavizado 0.075) superó a la inicial en validación por $+0.12$\,pp (0.9573 frente a 0.9561), pero cayó $-0.49$\,pp en prueba (0.9431 frente a 0.9480), por lo que no se promovió. Como hallazgo colateral, eliminar los pesos por clase redujo el ECE de prueba en $-57\%$ (de 0.1397 a 0.0600).
+Optuna ejecutó 25 configuraciones en 12.65 horas de GPU (8 completas, 15 podadas, 2 interrumpidas). El parámetro más influyente fue el calentamiento lineal (importancia \texttt{fANOVA} 0.523). La mejor configuración (lote 16, 1 época de calentamiento, sin pesos por clase, suavizado 0.075) superó a la inicial en validación por $+0.12$\,pp (0.9573 frente a 0.9561), pero cayó $-0.49$\,pp en prueba (0.9431 frente a 0.9480), por lo que no se promovió. Esta inversión no se puede atribuir a un hiperparámetro en particular, como el tamaño de lote o la ponderación de la pérdida. La ventaja en validación era menor que la variación entre semillas ($\pm0.52$\,pp) y la configuración ganadora se eligió como la mejor de 8 completas sobre esa misma partición, lo que favorece una estimación optimista. En prueba la diferencia tampoco fue concluyente (McNemar $p=0.15$ sobre los aciertos, IC95 por \textit{bootstrap} de $-1.49$ a $+0.49$\,pp en Macro \Fone{}) y cerca de dos tercios de la caída provinieron de las deficiencias de K ($n=93$) y N ($n=127$), las clases con menos imágenes. La configuración ganadora, que no usa pesos por clase y también cambia otros hiperparámetros, tuvo en prueba un ECE 57\% menor (0.0600 frente a 0.1397).
 
 En la partición estratificada (Tabla~\ref{tab:ensamble}), el ensamble de las tres redes superó al mejor modelo individual en $+0.84$\,pp de Macro \Fone{} (0.9567 frente a 0.9483). No obstante, al evaluarlo bajo LOSO reteniendo S3 (tres semillas), su ventaja frente a EfficientNet-B0 resultó inconsistente ($\Delta=+0.0045\pm0.0080$, negativo en una semilla) y duplicó el ECE (de 0.0446 a 0.0891). Triplicar el peso y cómputo en el teléfono no se justifica ante ese margen, por lo que el ensamble se descartó para el despliegue móvil.
 
 \begin{table}[!t]
-\caption{\Fone{} por clase y métricas globales en prueba (5\,015 imágenes)}
+\caption{\Fone{} por clase y métricas globales en prueba (5,015 imágenes)}
 \label{tab:ensamble}
 \centering
 \scriptsize
@@ -271,10 +271,10 @@ En la partición estratificada (Tabla~\ref{tab:ensamble}), el ensamble de las tr
 \textbf{Clase} & \textbf{$n$} & \textbf{Lite0} & \textbf{B0} & \textbf{ShuffleNet} & \textbf{Ensamble} \\
 \midrule
 Necrosis letal & 963 & \textbf{0.9990} & 0.9984 & 0.9974 & \textbf{0.9990} \\
-Hoja sana & 1\,311 & 0.9936 & 0.9954 & 0.9901 & \textbf{0.9958} \\
+Hoja sana & 1,311 & 0.9936 & 0.9954 & 0.9901 & \textbf{0.9958} \\
 Roya común & 338 & 0.9866 & 0.9896 & 0.9867 & \textbf{0.9911} \\
 Gusano cogollero & 728 & 0.9814 & \textbf{0.9877} & 0.9815 & \textbf{0.9877} \\
-Tizón foliar & 1\,025 & 0.9797 & 0.9769 & 0.9728 & \textbf{0.9811} \\
+Tizón foliar & 1,025 & 0.9797 & 0.9769 & 0.9728 & \textbf{0.9811} \\
 Mancha gris & 290 & \textbf{0.9451} & 0.9194 & 0.9120 & 0.9388 \\
 Deficiencia de P & 140 & 0.9403 & 0.9527 & 0.9275 & \textbf{0.9632} \\
 Deficiencia de N & 127 & 0.8664 & 0.8939 & 0.8613 & \textbf{0.9057} \\
@@ -291,7 +291,7 @@ Exactitud (\%) & & 97.91 & 97.97 & 97.31 & \textbf{98.29} \\
 \subsection{Generalización entre fuentes}
 La Tabla~\ref{tab:generalizacion} sintetiza la caída de desempeño al evaluar sobre fuentes nunca vistas. En validación cruzada de cinco pliegues, el Macro \Fone{} desciende de 0.9311 (estratificada) a 0.6026 (agrupada por fuente, 0.4359 contando clases ausentes como cero) y el intervalo de confianza se amplía de $\pm0.0099$ a $\pm0.1240$. En el banco \texttt{source\_grouped} (fuentes indivisibles), el Macro \Fone{} de prueba cae a 0.4007 (58.57\% de exactitud) pese a alcanzar 0.9664 en entrenamiento.
 
-En LOSO con tres semillas, retener S2 apenas alteró el desempeño (0.9933), pero retener S3 redujo la exactitud a 80.38\% (sensibilidad de necrosis letal entre 0.72 y 0.74 en Lite0 frente a 100\% en partición estratificada). Asimismo, en una campaña LOSO de 11 pliegues sobre 33\,268 imágenes, ni el balanceo de grupos de procedencia (0.5594) ni la sustitución aleatoria de fondos (0.5609) superaron a la línea base (0.5573, dispersión $\sigma\approx0.007$).
+En LOSO con tres semillas, retener S2 apenas alteró el desempeño (0.9933), pero retener S3 redujo la exactitud a 80.38\% (sensibilidad de necrosis letal entre 0.72 y 0.74 en Lite0 frente a 100\% en partición estratificada). Asimismo, en una campaña LOSO de 11 pliegues sobre 33,268 imágenes, ni el balanceo de grupos de procedencia (0.5594) ni la sustitución aleatoria de fondos (0.5609) superaron a la línea base (0.5573, dispersión $\sigma\approx0.007$).
 
 \begin{table}[!t]
 \caption{Evaluación de generalización entre fuentes}
@@ -320,7 +320,7 @@ Holdout \texttt{source\_grouped} & $0.4007$ & $58.57$\% & \\
 \subsection{Fotografías de campo externas y exactitud selectiva}
 En la evaluación más cercana al uso real, se reunieron 97 fotografías de campo externas al corpus (Tabla~\ref{tab:campo}) y se sometieron a la cadena de abstención de la aplicación. El detector OOD rechazó 49 imágenes (50.5\%) por alejarse de la distribución de entrenamiento, evitando diagnósticos poco fiables, y permitió que el clasificador emitiera diagnóstico sobre las 48 imágenes restantes (49.5\% de cobertura).
 
-Sobre el total de 97 fotografías, el modelo sumó 41 aciertos (42.3\%); sin embargo, al acotar el desempeño únicamente a los 48 diagnósticos efectivamente emitidos tras el filtro OOD, la exactitud selectiva asciende a 85.4\% (41/48). El comportamiento varía marcadamente por clase: mancha gris y gusano cogollero lograron 10/10 aciertos, mientras que roya común (2/18) y necrosis letal (0/10) reflejan la dependencia del dominio de laboratorio o de fuentes africanas específicas.
+Sin abstención, el modelo habría mostrado 56 diagnósticos erróneos sobre las 97 fotografías (41 aciertos, 42.3\%). El detector retuvo 37 de esos errores (66.1\%) y los diagnósticos erróneos emitidos bajaron a 19, de modo que la exactitud selectiva subió a 60.4\% (29/48). Esa es la red de seguridad que aporta la abstención: ante una imagen dudosa, la aplicación responde que no la reconoce. El costo fue rechazar 12 fotografías que se habrían acertado, y cerca de cuatro de cada diez diagnósticos emitidos siguieron siendo erróneos. El comportamiento varía marcadamente por clase: mancha gris y gusano cogollero lograron 10/10 aciertos, mientras que roya común (2/18) y necrosis letal (0/10) reflejan la dependencia del dominio de laboratorio o de fuentes africanas específicas.
 
 \begin{table}[!t]
 \caption{Resultados en 97 fotografías de campo externas (49 rechazadas por OOD; 48 diagnosticadas)}
@@ -341,14 +341,15 @@ Hoja sana & 10 & 2 \\
 Roya común & 18 & 2 \\
 Necrosis letal & 10 & 0 \\
 \midrule
-\textbf{Total sobre el lote (cobertura 100\%)} & \textbf{97} & \textbf{41 (42.3\%)} \\
-\textbf{Acotado a diagnósticos post-OOD (49.5\%)} & \textbf{48} & \textbf{41 (85.4\%)} \\
+\textbf{Total sin abstención (cobertura 100\%)} & \textbf{97} & \textbf{41 (42.3\%)} \\
+\textbf{Aceptadas por el detector (cobertura 49.5\%)} & \textbf{48} & \textbf{29 (60.4\%)} \\
+Rechazadas por el detector & 49 & 12 (24.5\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Equidad entre entornos, ablación espacial y explicabilidad}
-En las tres clases presentes en ambos entornos (533 imágenes de laboratorio y 1\,120 de campo en prueba), el DIR agregado resultó de 0.9636 en Macro \Fone{} y 0.9956 en exactitud. Sin embargo, el desglose por clase (Tabla~\ref{tab:fnr}) expone una ilusión de equidad: la tasa de falsos negativos (FNR) en roya común salta de 0.31\% en laboratorio a 31.25\% en campo ($F_1=0.7742$ frente a 0.9984), reflejando su fuerte predominio de laboratorio en la Tabla~\ref{tab:fuente_clase}.
+En las tres clases presentes en ambos entornos (533 imágenes de laboratorio y 1,120 de campo en prueba), el DIR agregado resultó de 0.9636 en Macro \Fone{} y 0.9956 en exactitud. Sin embargo, el desglose por clase (Tabla~\ref{tab:fnr}) expone una ilusión de equidad: la tasa de falsos negativos (FNR) en roya común salta de 0.31\% en laboratorio a 31.25\% en campo ($F_1=0.7742$ frente a 0.9984), reflejando su fuerte predominio de laboratorio en la Tabla~\ref{tab:fuente_clase}.
 
 \begin{table}[!t]
 \caption{Tasa de falsos negativos (FNR) por clase y entorno}
@@ -412,18 +413,18 @@ La ablación espacial (Fig.~\ref{fig:ablacion}) confirma el peso del fondo: con 
 \toprule
 \textbf{Etapa} & \textbf{Herramientas / Técnicas} & \textbf{Hallazgo principal} & \textbf{Mitigación aplicada} & \textbf{Efecto medido} \\
 \midrule
-Curación & Python 3.11, \texttt{pandas}, \texttt{Pillow}, parsers YOLO & Etiqueta \texttt{leaf} en 99.8\% de S8; desbalance inicial $32.9\times$; $V$ de Cramér 0.5030 & Ignorar \texttt{leaf}; descartar 52\,360 pre-aumentadas; ampliar con 4 fuentes Roboflow & Rescate de 500 GLS; desbalance baja a $14.1\times$; \Fone{} de K sube de 0.49 a 0.8242 \\
-Limpieza & \texttt{imagededup} (pHash), doble SHA-256 & 56/60 duplicados en ampliación eran recompresiones; 4 pares con etiquetas opuestas & pHash (umbral 0: 8\,599 eliminadas) + lista de exclusiones + auditoría por píxeles & 0/5\,015 (0.00\%) fugas exactas de archivo o píxel en prueba \\
+Curación & Python 3.11, \texttt{pandas}, \texttt{Pillow}, parsers YOLO & Etiqueta \texttt{leaf} en 99.8\% de S8; desbalance inicial $32.9\times$; $V$ de Cramér 0.5030 & Ignorar \texttt{leaf}; descartar 52,360 pre-aumentadas; ampliar con 4 fuentes Roboflow & Rescate de 500 GLS; desbalance baja a $14.1\times$; \Fone{} de K sube de 0.49 a 0.8242 \\
+Limpieza & \texttt{imagededup} (pHash), doble SHA-256 & 56/60 duplicados en ampliación eran recompresiones; 4 pares con etiquetas opuestas & pHash (umbral 0: 8,599 eliminadas) + lista de exclusiones + auditoría por píxeles & 0/5,015 (0.00\%) fugas exactas de archivo o píxel en prueba \\
 Preprocesado & \texttt{torchvision}, \texttt{OpenCV}, segmentador probado & CLAHE añade $+165\%$ latencia; segmentar fondo desploma Macro \Fone{} a 0.7191 & Descartar CLAHE y segmentador; tono fijo y \textit{data augmentation} reforzado ($\ge4\times$) & Conserva Macro \Fone{} 0.9480 sin sobrecarga ni recortes destructivos \\
 Entrenamiento y HPO & PyTorch 2.12, \texttt{timm} 1.0, Modal A10G, Optuna 4.9 & Ganador HPO mejora val. ($+0.12$\,pp) pero cae en prueba ($-0.49$\,pp); ECE 0.1397 & Bloqueo previo a prueba (1 evaluación); mantener base; verificación SHA-256 & Evita sobreajuste a val.; reproducción bit a bit; HPO baja ECE a 0.0600 \\
 Ensamble & Voto suave (Lite0 + B0 + ShuffleNet) & Bajo LOSO, ventaja sobre B0 cambia de signo ($+0.0045\pm0.0080$) y duplica ECE & Despliegue en dos niveles: solo Lite0 Int8 en móvil; ensamble opcional en servidor & 3.74\,MB frente a ${\sim}34$\,MB sin degradar calibración \\
-OOD y borde & SVD-PCA, RMD, \texttt{litert-torch} 0.9, \texttt{torchao} & Covarianza 1\,280D ruidosa; p99 inflado $9\times$; FC \textit{per-channel} falla sin XNNPACK & L2 + PCA 182D + RMD + p95 ($\tau=106.37$); PT2E híbrido (backbone \textit{per-channel}, FC \textit{per-tensor}) & 5/5 OOD sintéticas detectadas; 3.8\% falso rechazo; 99.74\% acuerdo Int8 vs. FP32 \\
+OOD y borde & SVD-PCA, RMD, \texttt{litert-torch} 0.9, \texttt{torchao} & Covarianza 1,280D ruidosa; p99 inflado $9\times$; FC \textit{per-channel} falla sin XNNPACK & L2 + PCA 182D + RMD + p95 ($\tau=106.37$); PT2E híbrido (backbone \textit{per-channel}, FC \textit{per-tensor}) & 5/5 OOD sintéticas detectadas; 3.8\% falso rechazo; 99.74\% acuerdo Int8 vs. FP32 \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \subsection{Detector fuera de distribución (Mahalanobis++)}
-El modelo exportado expone dos salidas simultáneas: los 9 logits y el vector de características de la penúltima capa $\phi(x)\in\mathbb{R}^{1280}$. Al calibrar el detector surgieron dos problemas técnicos: invertir la covarianza en las 1\,280 dimensiones originales colapsaba por ruido espectral, y el percentil 99 de validación se inflaba hasta nueve veces respecto al percentil 95 por valores atípicos.
+El modelo exportado expone dos salidas simultáneas: los 9 logits y el vector de características de la penúltima capa $\phi(x)\in\mathbb{R}^{1{,}280}$. Al calibrar el detector surgieron dos problemas técnicos: invertir la covarianza en las 1,280 dimensiones originales colapsaba por ruido espectral, y el percentil 99 de validación se inflaba hasta nueve veces respecto al percentil 95 por valores atípicos.
 
 Siguiendo a Mueller y Hein \cite{mueller2025}, $\phi(x)$ se normaliza a norma unitaria y se proyecta mediante SVD-PCA sobre las 182 componentes que explican el 99.01\% de la varianza de entrenamiento, obteniendo $z\in\mathbb{R}^{182}$. Se estiman los centroides por clase $\mu_k$, la covarianza compartida $\Sigma$ y una gaussiana de fondo $(\mu_0,\Sigma_0)$ regularizadas proporcionalmente a su traza, y se calcula la distancia de Mahalanobis relativa \cite{ren2021}:
 \begin{equation}
@@ -446,7 +447,7 @@ S_c=\frac{\max_i |W_{c,i}|}{127},\qquad q_{c,i}=\operatorname{clip}\!\left(\left
 
 Durante la exportación se detectó un fallo crítico: el núcleo CPU integrado de TFLite (usado en Android sin delegados) no admite escalas por canal en la capa totalmente conectada y altera silenciosamente los logits, mientras que cuantizar toda la red por tensor destruye las convoluciones separables en profundidad (el acuerdo top-1 cae a 0.30). La mitigación consistió en aplicar una \textit{cuantización híbrida} —backbone convolucional por canal y capa lineal final por tensor— verificada automáticamente por un validador estructural y \textit{cross-runtime} (\texttt{ai-edge-litert}).
 
-El modelo resultante ocupa 3.74\,MB (72.9\% menos que los 13.79\,MB en FP32), obtiene un Macro \Fone{} de 0.9489 y 97.87\% de exactitud en las 5\,015 imágenes de prueba, y coincide en el 99.74\% de las predicciones con PyTorch (Tabla~\ref{tab:movil}). La Tabla~\ref{tab:pipeline_resumen} sintetiza los hallazgos, mitigaciones y herramientas acumuladas a lo largo de todo el pipeline hasta este punto.
+El modelo resultante ocupa 3.74\,MB (72.9\% menos que los 13.79\,MB en FP32), obtiene un Macro \Fone{} de 0.9489 y 97.87\% de exactitud en las 5,015 imágenes de prueba, y coincide en el 99.74\% de las predicciones con PyTorch (Tabla~\ref{tab:movil}). La Tabla~\ref{tab:pipeline_resumen} sintetiza los hallazgos, mitigaciones y herramientas acumuladas a lo largo de todo el pipeline hasta este punto.
 
 \begin{table}[!t]
 \caption{Comparación del modelo oficial en coma flotante y en Int8}
@@ -459,8 +460,8 @@ El modelo resultante ocupa 3.74\,MB (72.9\% menos que los 13.79\,MB en FP32), ob
 & \textbf{FP32} & \textbf{Int8} \\
 \midrule
 Tamaño en disco & 13.79\,MB & 3.74\,MB \\
-Macro \Fone{} en prueba (5\,015) & 0.9480 & 0.9489 \\
-Exactitud en prueba (5\,015) & 97.81\% & 97.87\% \\
+Macro \Fone{} en prueba (5,015) & 0.9480 & 0.9489 \\
+Exactitud en prueba (5,015) & 97.81\% & 97.87\% \\
 Acuerdo FP32 vs. Int8 & \multicolumn{2}{c}{99.74\%} \\
 \bottomrule
 \end{tabular}
@@ -489,7 +490,7 @@ La API de aportes voluntarios está implementada en \textbf{FastAPI 0.115}, \tex
   lane/.style={font=\scriptsize\bfseries, text=okgray}
 ]
 \node[lane] (l1) at (0,0) {Pipeline ML (GPU en la nube)};
-\node[box, below=0.18cm of l1] (a1) {Corpus de 11 fuentes\\33\,429 imgs y pHash/SHA-256};
+\node[box, below=0.18cm of l1] (a1) {Corpus de 11 fuentes\\33,429 imgs y pHash/SHA-256};
 \node[box, below=0.30cm of a1] (a2) {Entrenamiento PyTorch/timm\\Optuna y evaluación LOSO};
 \node[box, below=0.30cm of a2] (a3) {PT2E Int8 híbrido (.tflite)\\y estadísticas OOD Base64};
 \node[box=okverm, below=0.52cm of a3] (c1) {API de aportes (opcional)\\FastAPI, JWT y MySQL 8.4};
@@ -499,7 +500,7 @@ La API de aportes voluntarios está implementada en \textbf{FastAPI 0.115}, \tex
 
 \node[lane] (l2) at (4.18,0) {App DoctorMaíz (100\% offline)};
 \node[box=okgreen, below=0.18cm of l2] (b1) {Marco guía 260$\times$320\,dp\\Skia + filtro Pillow};
-\node[box=okgreen, below=0.30cm of b1] (b2) {Inferencia Nitro TFLite CPU\\logits (9) + features (1\,280)};
+\node[box=okgreen, below=0.30cm of b1] (b2) {Inferencia Nitro TFLite CPU\\logits (9) + features (1,280)};
 \node[box=okgreen, below=0.30cm of b2] (b3) {OOD Mahalanobis++ (182D)\\y regla de abstención};
 \node[box=okgreen, below=0.30cm of b3] (b4) {Diagnóstico, severidad,\\WatermelonDB y mapa/clima};
 \draw[arr] (b1) -- (b2);
@@ -527,11 +528,11 @@ Para garantizar autonomía completa sin cobertura celular, el paquete APK aloja 
 \toprule
 \textbf{Componente} & \textbf{Especificación} & \textbf{Función en el dispositivo} \\
 \midrule
-Modelo Int8 & Modelo TFLite Int8 (3.74\,MB) & Clasificación en 9 clases y extracción de \textit{features} 1\,280D en CPU. \\
+Modelo Int8 & Modelo TFLite Int8 (3.74\,MB) & Clasificación en 9 clases y extracción de \textit{features} 1,280D en CPU. \\
 Estadísticas OOD & Parámetros PCA/RMD en Base64 (1.61\,MB) & Detección local fuera de distribución (Sección~\ref{sec:borde}). \\
 Conocimiento agronómico & Etiquetas, catálogo y guía (22.8\,KB) & Recomendaciones de manejo y guía visual de severidad. \\
 Base de datos local & WatermelonDB / SQLite (3 tablas) & Historial geolocalizado de escaneos, correcciones y aportes pendientes. \\
-Medios y bóveda & Sandbox local y Android KeyStore & Fotos a 1\,024\,px JPEG (0.8), sesión local, JWT y caché agroclimática. \\
+Medios y bóveda & Sandbox local y Android KeyStore & Fotos a 1,024\,px JPEG (0.8), sesión local, JWT y caché agroclimática. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -603,7 +604,7 @@ Esta investigación demuestra que es factible ejecutar un diagnóstico fitosanit
 
 El hallazgo científico principal, sin embargo, es la brecha entre la evaluación estratificada y la generalización a fuentes externas. Las pruebas agrupadas por fuente, LOSO, la ablación espacial y el desglose de roya común en campo coinciden en que parte del desempeño in-distribution proviene de correlaciones con el origen de los datos ($V$ de Cramér 0.5030). Ninguna intervención sobre el modelo o el preprocesado —búsqueda de hiperparámetros, ensamble, sustitución aleatoria de fondos ni segmentación automática del fondo— cerró dicha brecha, lo que confirma que la limitación es estructural de los repositorios públicos y requiere fotografía capturada en el entorno objetivo.
 
-En este contexto, la solución móvil DoctorMaíz aporta una respuesta práctica de doble alcance. Por un lado, la abstención OOD protege al agricultor al bloquear la mitad de las fotografías externas fuera de dominio y elevar la exactitud sobre los diagnósticos emitidos a 85.4\% (41/48). Por otro, integra el diagnóstico con herramientas útiles en parcela (severidad guiada, historial, mapa y agroclima) y habilita un módulo voluntario de aportes con privacidad cero-telemetría para conformar el primer conjunto fotográfico salvadoreño.
+En este contexto, la solución móvil DoctorMaíz aporta una respuesta práctica de doble alcance. Por un lado, la abstención OOD protege al agricultor al retener 37 de los 56 diagnósticos erróneos en las fotografías externas y elevar la exactitud sobre los diagnósticos emitidos de 42.3\% a 60.4\% (29/48), aunque esta cifra todavía no basta para confiar en el diagnóstico en parcela sin verificación. Por otro, integra el diagnóstico con herramientas útiles en parcela (severidad guiada, historial, mapa y agroclima) y habilita un módulo voluntario de aportes con privacidad cero-telemetría para conformar el primer conjunto fotográfico salvadoreño.
 
 Las principales limitaciones abiertas son la ausencia actual de imágenes locales en el entrenamiento, la subconfianza de las probabilidades \textit{softmax} (ECE 0.1397, abordable mediante escalado de temperatura), el tamaño reducido del lote externo ($n=97$) y el filtrado perceptual pendiente entre capturas secuenciales en particiones. Como trabajo futuro se propone validar la aplicación en campo junto con productores y técnicos del CENTA, reentrenar evaluando siempre con fuentes completas retenidas (LOSO) y ampliar la cobertura a nuevas enfermedades y cultivos regionales.
 
