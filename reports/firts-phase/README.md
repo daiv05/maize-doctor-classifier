@@ -12,11 +12,11 @@ registro histórico y **no debe actualizarse** cuando cambie el dataset.
 
 ## Contexto
 
-Las cifras de este material corresponden al corpus de la primera etapa: **31 622 imágenes**
-en 9 clases, con un desbalance máximo de **32.9x** (`healthy` 8 744 vs. `potassium_deficiency` 266).
+Las cifras de este material corresponden al corpus de la primera etapa: **31,622 imágenes**
+en 9 clases, con un desbalance máximo de **32.9x** (`healthy` 8,744 vs. `potassium_deficiency` 266).
 
 En **agosto de 2026**, posterior a esta entrega, el dataset se amplió con cuatro datasets
-Roboflow adicionales hasta **33 438 imágenes** y el desbalance máximo bajó a **14.1x**. Ese
+Roboflow adicionales hasta **33,438 imágenes** y el desbalance máximo bajó a **14.1x**. Ese
 trabajo **no se refleja aquí a propósito**: el notebook vivo
 ([`notebooks/01_eda.ipynb`](../../notebooks/01_eda.ipynb)) sí está actualizado con las cifras
 nuevas, y el detalle del procesamiento está en la documentación del proyecto
