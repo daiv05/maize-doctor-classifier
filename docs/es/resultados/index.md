@@ -39,13 +39,13 @@ La partición `seed_42` reparte las mismas fuentes entre train y prueba, por lo 
 | LOSO sin `maize-diseases` (3 semillas) | 0.993264 ± 0.000600 | Modelo entrenado sin esa fuente y evaluado en ella |
 | LOSO sin `multicrop-disease-maiz`, Lite0 (3 semillas) | 0.901906 ± 0.004422 | Macro-F1 sobre las 3 clases de la fuente; exactitud 0.804; `lethal_necrosis` es la clase más débil (F1 0.845) |
 | Benchmark source-grouped (`20260921_180112`) | 0.400665 | Fuentes completas retenidas; validación 0.266927 |
-| Fotos de campo externas al corpus (97) | 41 aciertos (42 %) | El detector OOD rechaza 49 |
+| Fotos de campo externas al corpus (97) | 41 aciertos (42 %) | Las reglas de rechazo detienen 56 |
 
 La brecha no es uniforme: depende de qué fuente se retiene y de qué clases aporta. Los protocolos y su lectura están en [Generalización entre fuentes](/es/resultados/generalizacion).
 
 ### Fotos de campo
 
-Se evaluó el modelo oficial (FP32, imagen completa) sobre 97 fotos propias, ajenas al corpus y no versionadas; una de ellas está en el corpus.
+Se evaluó el modelo oficial (FP32, imagen completa) sobre 97 fotos ajenas al corpus y no versionadas; una de ellas está en el corpus.
 
 | Carpeta | Fotos | Aciertos |
 |---|---:|---:|
@@ -66,14 +66,14 @@ Con el mismo preprocesado, el Lite0 de la etapa 2 acierta 39 de las mismas 97: e
 | Artefacto | Resultado |
 |---|---|
 | ONNX y TFLite FP32 | Paridad aprobada (máx. \|Δprob\| 3e-6 en ONNX y 4e-7 en TFLite) |
-| TFLite int8 `model_int8.tflite` | 3 743 728 B (72.9 % menos que el FP32 de 13.79 MB), SHA-256 `bb31467a…` |
+| TFLite int8 `model_int8.tflite`, tres salidas | 3 734 640 B (72.9 % menos que el FP32 de 13.79 MB), SHA-256 `6ad8e44f…` |
 | Prueba completa (5 015), int8 | Macro-F1 0.9489 y accuracy 97.87 % (PyTorch 0.9480 y 97.81 %); acuerdo 99.74 % |
 | Int8 por entorno | Laboratorio (n = 533) accuracy 96.81 %, Macro-F1 0.9420; campo (n = 4 482) accuracy 97.99 %, Macro-F1 0.9208 |
 | Paridad de muestra (30 imágenes) | No aprobada por una imagen límite (máx. \|Δprob\| 0.198 frente al umbral 0.15) |
 
 ### Detector fuera de dominio
 
-Distancia de Mahalanobis relativa sobre las características de la penúltima capa (`ood_stats.json`, esquema 4): PCA a 182 componentes (99.01 % de la varianza) y umbral 106.37, el percentil 95 de validación. Detecta 5 de 5 imágenes sintéticas (negro, blanco, gris, ruido y azul; RMD entre 539 y 955) y rechaza el 3.8 % de 500 imágenes de prueba. Método en [Detección OOD](/es/deep-learning/ood-detection).
+Distancia de Mahalanobis relativa sobre las características de la penúltima capa (`ood_stats.json`, esquema 4): PCA a 182 componentes (99.01 % de la varianza) y umbral 106.37, el percentil 95 de validación. Detecta 5 de 5 imágenes sintéticas (negro, blanco, gris, ruido y azul; RMD entre 539 y 955) y rechaza el 3.8 % de 500 imágenes de prueba. Se suma un filtro de hoja de maíz sobre las características del bloque 5 (`leaf_gate.json`): con las tres reglas se rechaza en promedio el 98.2 % de las imágenes ajenas reservadas, el 94.1 % de las categorías que el filtro no vio y el 5.1 % del test completo. Método en [Detección OOD](/es/deep-learning/ood-detection) y cifras en [Evaluación del detector OOD](/es/experimentos/ood-evaluacion).
 
 ### Teléfono
 

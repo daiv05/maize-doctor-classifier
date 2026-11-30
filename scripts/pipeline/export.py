@@ -24,7 +24,7 @@ from src.export.common import (
 )
 from src.export.data import build_test_loader, resolve_test_csv
 from src.models import list_models
-from src.models.feature_exposed import FeatureExposedModel
+from src.models.feature_exposed import FeatureExposedModel, GateFeatureModel
 from src.training.common import resolve_run_dir, select_device
 from src.training.runs import read_run_contract
 
@@ -90,6 +90,13 @@ def _parse_args() -> argparse.Namespace:
         dest="no_parity",
         help="Omite la validacion de paridad numerica (no recomendado).",
     )
+    parser.add_argument(
+        "--gate-block",
+        type=int,
+        default=None,
+        dest="gate_block",
+        help="Etapa del backbone que se expone como tercera salida para el filtro de hoja.",
+    )
     parser.add_argument("--config", default=str(PROJECT_ROOT / "config" / "dataset.yaml"))
     return parser.parse_args()
 
@@ -132,7 +139,10 @@ def _export_one(args: argparse.Namespace, model_name: str, output_dir: Path) -> 
     # El segundo output (features pooled pre-head) alimenta el detector OOD por
     # distancia de Mahalanobis en la app; no cambia el output[0] (logits), que
     # sigue siendo lo único que valida la paridad numérica.
-    model = FeatureExposedModel(model, model_name)
+    if args.gate_block is None:
+        model = FeatureExposedModel(model, model_name)
+    else:
+        model = GateFeatureModel(model, model_name, args.gate_block)
 
     test_loader = None
     if not args.no_parity:

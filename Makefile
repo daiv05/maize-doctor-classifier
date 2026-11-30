@@ -47,6 +47,7 @@ K_FOLDS ?= 5
 
 EXPORT_FORMATS ?=
 QUANTIZE ?=
+GATE_BLOCK ?=
 NO_PARITY ?=
 TOLERANCE ?=
 MIN_AGREEMENT_RATE ?=
@@ -261,11 +262,23 @@ export-main:
 		--output-dir $(MAIN_OUTPUT_DIR) \
 		--formats $(if $(EXPORT_FORMATS),$(EXPORT_FORMATS),onnx) \
 		$(if $(QUANTIZE),--quantize $(QUANTIZE),) \
+		$(if $(GATE_BLOCK),--gate-block $(GATE_BLOCK),) \
 		$(if $(SPLITS_DIR),--splits-dir $(SPLITS_DIR),) \
 		$(if $(TOLERANCE),--tolerance $(TOLERANCE),) \
 		$(if $(MIN_AGREEMENT_RATE),--min-agreement-rate $(MIN_AGREEMENT_RATE),) \
 		$(if $(PARITY_SAMPLE_SIZE),--parity-sample-size $(PARITY_SAMPLE_SIZE),) \
 		$(if $(NO_PARITY),--no-parity,)
+
+.PHONY: download-gate-negatives train-leaf-gate
+
+download-gate-negatives:
+	$(PYTHON) scripts/pipeline/download_gate_negatives.py
+
+train-leaf-gate:
+	$(PYTHON) scripts/pipeline/train_leaf_gate.py \
+		--run-dir $(RUN_DIR) \
+		--splits-dir $(SPLITS_DIR) \
+		--negatives-dir data/gate_negatives
 
 .PHONY: compute-ood-stats
 compute-ood-stats:
@@ -521,6 +534,7 @@ modal-export-main:
 		$(if $(RUN),--run $(RUN),) $(if $(CHECKPOINT),--checkpoint $(CHECKPOINT),) \
 		--formats "$(if $(EXPORT_FORMATS),$(EXPORT_FORMATS),onnx)" \
 		$(if $(QUANTIZE),--quantize "$(QUANTIZE)",) \
+		$(if $(GATE_BLOCK),--gate-block $(GATE_BLOCK),) \
 		$(if $(SPLITS_DIR),--splits-dir $(SPLITS_DIR),) \
 		$(if $(TOLERANCE),--tolerance $(TOLERANCE),) \
 		$(if $(MIN_AGREEMENT_RATE),--min-agreement-rate $(MIN_AGREEMENT_RATE),) \

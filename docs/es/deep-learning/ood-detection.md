@@ -1,49 +1,52 @@
 # Detección de imágenes fuera de dominio (OOD)
 
-Cualquier clasificador estándar de aprendizaje profundo opera bajo un supuesto peligroso: asume que todo lo que se le ponga enfrente pertenece obligatoriamente a una de sus clases de entrenamiento. Nuestro modelo conoce nueve diagnósticos de hojas de maíz. Si alguien le toma una foto a una hoja de frijol, al cielo, a una mesa de madera o a sus propios zapatos, la red no tiene un botón de "no sé": la función softmax está forzada matemáticamente a repartir un 100% de probabilidad entre esas nueve opciones. 
+Un clasificador asigna siempre una de sus clases, aunque la foto sea de una maceta, del suelo o de una mano. El modelo conoce nueve diagnósticos de hojas de maíz y su función softmax reparte el 100 % de la probabilidad entre ellos. DoctorMaíz decide antes de mostrar un diagnóstico si la imagen se parece a lo que el modelo conoce.
 
-El resultado es predecible: el modelo puede asegurar con total tranquilidad que una taza de café tiene "roya común" con 85% de certeza. En una aplicación para agricultores, eso destruiría la confianza en el sistema desde el primer día.
+## Tres reglas de rechazo
 
-Por eso incorporamos un detector de anomalías fuera de dominio (*Out-of-Distribution* o OOD), diseñado para evaluar si la imagen que entra se parece de verdad a una hoja de maíz antes de emitir un veredicto.
+La app muestra «Imagen no reconocida» si se cumple cualquiera de estas reglas:
 
----
+| Regla | Condición | Qué detiene |
+|---|---|---|
+| Confianza | Probabilidad máxima menor que 0.6, o menos de 0.15 de diferencia entre las dos primeras clases | Capturas ambiguas |
+| Distancia | Distancia de Mahalanobis relativa mayor que 106.37 | Imágenes de maíz atípicas, donde el diagnóstico suele fallar |
+| Filtro de hoja | Puntuación de `leaf_gate.json` mayor que su umbral | Imágenes que no son hojas de maíz |
 
-## Por qué no basta con mirar la confianza del modelo
+El modelo exportado entrega tres salidas: los 9 logits, el vector de la penúltima capa (1,280 valores) y la salida del bloque 5 promediada espacialmente (192 valores).
 
-La primera tentación al diseñar un filtro de seguridad es poner un umbral simple sobre la probabilidad más alta: si ninguna clase supera el 60% o si la diferencia entre el primer y segundo lugar es muy pequeña, se rechaza la predicción. 
+## Distancia de Mahalanobis relativa
 
-Esto ayuda con imágenes borrosas o confusas de maíz, pero falla estrepitosamente con objetos que no tienen nada que ver con el cultivo. La confianza softmax mide qué tan seguro está el modelo *dado que tiene que elegir entre sus nueve etiquetas*, no si la foto es remotamente parecida a lo que vio durante el entrenamiento. Una imagen completamente ajena con colores o texturas coincidentes puede activar con fuerza una neurona y producir una confianza altísima por pura coincidencia estadística.
+El vector de 1,280 valores se normaliza a norma L2 y se proyecta con PCA a 182 dimensiones, que conservan el 99.01 % de la varianza. La distancia relativa resta a la distancia hasta la clase más cercana la distancia hasta una gaussiana ajustada sobre todo el entrenamiento. El umbral es el percentil 95 de validación y las estadísticas viven en `ood_stats.json`.
 
-Para saber si una imagen pertenece al dominio del maíz, tenemos que mirar más profundo en la red: el vector de características (*features*) que se genera justo antes de la capa final de clasificación.
+La confianza softmax por sí sola no basta, porque mide cuánto prefiere el modelo una clase frente a las otras ocho y no cuánto se parece la imagen al maíz.
 
----
+## Filtro de hoja de maíz
 
-## Midiendo distancias en el espacio de características
+Al especializarse en enfermedades, la última capa del clasificador pierde buena parte de la información que distingue un objeto cualquiera de una hoja de maíz. El bloque 5 todavía la conserva. Sobre esos 192 valores, normalizados a norma L2, se ajusta una regresión logística que separa hojas de maíz de trece categorías ajenas: objetos, flores, macetas, personas, manos, animales, interiores, suelo, hojas de otros cultivos, frijol, caña, arroz, y sorgo con maleza.
 
-En las capas intermedias de `EfficientNet-Lite0`, cada imagen se resume en un vector de 1,280 números que captura su estructura visual. En ese espacio matemático multidimensional, las miles de fotos de hojas de maíz que usamos para entrenar forman cúmulos o nubes agrupadas por patología.
+El umbral es el percentil 99 de validación. El ajuste usa las salidas del mismo `model_int8.tflite` que ejecuta la app, y no modifica el modelo ni sus diagnósticos.
 
-Para saber si una foto nueva encaja con esas nubes, utilizamos la **distancia de Mahalanobis**. A diferencia de una distancia euclidiana común (que mide en línea recta ignorando cómo se dispersan los datos), Mahalanobis tiene en cuenta la forma y la correlación de la nube: mide a cuántas "desviaciones estándar" cae la foto del centroide de la clase más cercana.
+```bash
+make download-gate-negatives
+make export-main MAIN_MODELS=efficientnet_lite0 EXPORT_FORMATS=tflite QUANTIZE=int8 GATE_BLOCK=5
+make train-leaf-gate RUN_DIR=<run_dir> SPLITS_DIR=<splits_dir>
+```
 
-Para afinar la puntería, el pipeline aplica dos ajustes clave:
+## Desempeño
 
-1. **Reducción de ruido con PCA:** De las 1,280 dimensiones del vector, la inmensa mayoría contienen ruido numérico o redundancias. Proyectando el vector sobre las componentes principales que retienen el 99% de la varianza útil, nos quedamos con unas 186 dimensiones limpias y robustas.
-2. **Distancia Relativa (RMD):** Muchas dimensiones de una red solo codifican información genérica de cualquier fotografía (como brillo general o contraste). La distancia relativa resta un modelo de fondo global: si una característica no ayuda a diferenciar una hoja de maíz de cualquier otra imagen natural, se cancela y no influye en la decisión.
+Con las tres reglas juntas y el modelo int8:
 
----
+| Conjunto | Rechazado |
+|---|---:|
+| Imágenes ajenas al maíz reservadas, promedio de trece categorías | 98.2 % |
+| Categoría que el filtro no vio al ajustarse, promedio | 94.1 % |
+| Prueba del corpus (5,015) | 5.1 % |
 
-## Cómo responde la aplicación en la práctica
+El punto débil son las gramíneas de hoja fina: si el filtro no ha visto arroz, rechaza el 69.2 %. El rechazo sobre el maíz del corpus se concentra en las deficiencias de nutrientes, con 28.0 % en potasio. La evaluación completa está en [Evaluación del detector OOD](/es/experimentos/ood-evaluacion).
 
-Durante la calibración previa, calculamos el umbral de aceptación evaluando miles de hojas legítimas del conjunto de validación y fijando el límite en el percentil 95. Cualquier imagen cuya distancia supere ese umbral se clasifica como fuera de dominio.
+## Límites
 
-En las pruebas de validación con el teléfono y en pruebas sintéticas, el comportamiento demostró ser muy efectivo:
-
-- **Imágenes absurdas y ruidos:** Pantallas en negro, gris sólido, blanco o ruido aleatorio RGB disparan distancias altísimas (valores de RMD superiores a 300 o 600, frente a un umbral de corte de ~31) y son rechazadas de inmediato.
-- **Fotografías reales no agrícolas:** Fotos de personas, gráficos o paisajes quedan marcadas como "OOD", evitando diagnósticos disparatados.
-- **Hojas legítimas de maíz:** Las fotos reales de campo se mantienen cómodamente en valores bajos de distancia (incluso negativos en RMD), permitiendo que el diagnóstico fluya con normalidad.
-
-El resultado para el productor es directo y transparente: si la cámara enfoca accidentalmente el suelo o una planta distinta, la pantalla de resultado no inventa una plaga inexistente, sino que le indica con prudencia: **"Imagen no reconocida. Por favor, asegúrese de encuadrar una hoja de maíz"**.
-
----
+El detector reduce los diagnósticos sobre imágenes ajenas, pero no convierte en confiable un diagnóstico sobre maíz fotografiado en condiciones distintas a las del corpus. En fotos de maíz de otro origen el clasificador acierta menos de la mitad y las tres reglas retienen solo una parte de sus errores.
 
 ## Referencias
 

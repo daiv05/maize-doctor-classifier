@@ -2,7 +2,7 @@
 name = "maize-doctor-classifier"
 version = "0.1.0"
 requires-python = ">=3.11"
-license = "MIT"
+license = "LicenseRef-Propietaria-UES"
 license-files = ["LICENSE"]
 authors = [
     { name = "Josias Abner Rivas Fuentes" },
@@ -25,6 +25,7 @@ dependencies = [
 [project.optional-dependencies]
 dev      = ["ipykernel", "jupyterlab", "matplotlib", "seaborn", "ruff", "pyright", "pytest>=8.0,<9.0", "optuna>=3.6,<5.0"]
 analysis = ["imagededup"]
+gate     = ["pyarrow>=15"]
 cloud    = ["huggingface_hub>=0.24,<1.22", "gdown>=5.1,<6.2", "modal>=0.64"]
 xai      = ["lime>=0.2", "scikit-image>=0.22", "matplotlib>=3.8", "shap>=0.44"]
 experiments = ["matplotlib>=3.8"]

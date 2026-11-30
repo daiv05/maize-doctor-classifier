@@ -1,0 +1,99 @@
+{
+  "block": 5,
+  "percentile": 99.0,
+  "model_sha256": "6ad8e44f24e7fee97739d78d9d9f14bc12b22f3e0c5857fa6b40c5ca78b584bc",
+  "split_manifest_sha256": "0db3ff3ecd3b7674df9fb5e6c207239db92c3690d916a6fd5a9dd650dad8afe8",
+  "maize_train_samples": 6000,
+  "negative_samples": {
+    "animales": {
+      "fit": 90,
+      "reserved": 22
+    },
+    "arroz": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "cana": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "flores": {
+      "fit": 400,
+      "reserved": 100
+    },
+    "frijol": {
+      "fit": 209,
+      "reserved": 52
+    },
+    "interiores": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "macetas": {
+      "fit": 311,
+      "reserved": 78
+    },
+    "manos": {
+      "fit": 73,
+      "reserved": 18
+    },
+    "objetos": {
+      "fit": 400,
+      "reserved": 100
+    },
+    "otras_hojas": {
+      "fit": 578,
+      "reserved": 144
+    },
+    "personas": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "sorgo_maleza": {
+      "fit": 240,
+      "reserved": 60
+    },
+    "suelo": {
+      "fit": 240,
+      "reserved": 60
+    }
+  },
+  "metrics": {
+    "maize_test_rejected": 0.008773678963110668,
+    "reserved_rejected": {
+      "animales": 0.9545454545454546,
+      "arroz": 0.8166666666666667,
+      "cana": 0.9666666666666667,
+      "flores": 0.97,
+      "frijol": 0.9807692307692307,
+      "interiores": 0.9833333333333333,
+      "macetas": 0.9871794871794872,
+      "manos": 1.0,
+      "objetos": 0.91,
+      "otras_hojas": 0.9444444444444444,
+      "personas": 0.9833333333333333,
+      "sorgo_maleza": 0.9666666666666667,
+      "suelo": 1.0
+    },
+    "unseen_category_rejected": {
+      "animales": 0.9888888888888889,
+      "arroz": 0.12083333333333333,
+      "cana": 0.3,
+      "flores": 0.945,
+      "frijol": 0.8181818181818182,
+      "interiores": 0.9833333333333333,
+      "macetas": 0.9581993569131833,
+      "manos": 1.0,
+      "objetos": 0.93,
+      "otras_hojas": 0.8494809688581315,
+      "personas": 0.9791666666666666,
+      "sorgo_maleza": 0.8666666666666667,
+      "suelo": 0.9875
+    }
+  },
+  "schema_version": 1,
+  "feature_dim": 192,
+  "bias": -1.5713722043968084,
+  "threshold": 1.2134057401244274,
+  "leaf_gate_json_sha256": "a793375d5c368427f44c5096af144284339715de86cf02121a5772c734fb4147"
+}

@@ -1,11 +1,11 @@
 ---
-title: DoctorMaiz App Móvil
-description: Documentación oficial de la aplicación móvil DoctorMaiz para diagnóstico de patologías foliares de maíz mediante Edge AI offline.
+title: DoctorMaíz App Móvil
+description: Documentación oficial de la aplicación móvil DoctorMaíz para diagnóstico de patologías foliares de maíz mediante Edge AI offline.
 ---
 
-# DoctorMaiz · Aplicación Móvil de Campo
+# DoctorMaíz · Aplicación Móvil de Campo
 
-**DoctorMaiz** es la aplicación móvil complementaria del proyecto de investigación, diseñada específicamente para agricultores, agrónomos y técnicos de extensión rural. Su objetivo primordial es brindar **diagnóstico fitopatológico inmediato en el surco**, funcionando de forma **100 % autónoma sin necesidad de conexión celular ni acceso a internet**.
+**DoctorMaíz** es la aplicación móvil complementaria del proyecto de investigación, diseñada específicamente para agricultores, agrónomos y técnicos de extensión rural. Su objetivo primordial es brindar **diagnóstico fitopatológico inmediato en el surco**, funcionando de forma **100 % autónoma sin necesidad de conexión celular ni acceso a internet**.
 
 ---
 
@@ -26,11 +26,11 @@ description: Documentación oficial de la aplicación móvil DoctorMaiz para dia
 A diferencia de las soluciones basadas en servidores en la nube, el modelo de visión artificial corre íntegramente en la CPU del teléfono móvil mediante **TensorFlow Lite cuantizado a 8 bits (Int8)**. El productor puede diagnosticar en valles remotos o zonas montañosas sin cobertura telefónica.
 :::
 
-| Característica | Especificación en DoctorMaiz | Beneficio en Campo |
+| Característica | Especificación en DoctorMaíz | Beneficio en Campo |
 |---|:---:|---|
 | **Velocidad de Inferencia** | **~23 ms** (mediana, Motorola edge 40 neo) | Diagnóstico instantáneo sin esperas ni pausas |
 | **Tamaño del Modelo** | **3.74 MB** (`efficientnet_lite0_int8`) | No satura el almacenamiento del dispositivo |
-| **Salvaguarda Fuera de Dominio** | **Distancia de Mahalanobis** (OOD) | Rechaza fotos desenfocadas, malezas u objetos extraños |
+| **Salvaguarda Fuera de Dominio** | **Mahalanobis y filtro de hoja de maíz** | Rechaza objetos, personas, suelo, otras plantas y capturas atípicas |
 | **Monitoreo Agroclimático** | **4 Variables** con caché persistente | Alertas tempranas de roya y deriva de pulverización |
 | **Mapeo Satelital** | **GPS automático por toma** | Cartografía de calor con focos infecciosos en el lote |
 | **Persistencia Local** | **WatermelonDB + SQLite** | Historial completo de muestreos accesible sin red |
@@ -47,7 +47,7 @@ flowchart TD
     B --> C[Captura Centrada a 20-30 cm]
     C --> D[Preprocesamiento Skia: Recorte + Normalización NCHW]
     D --> E[Inferencia Local TFLite ~23 ms]
-    E --> F{¿Distancia Mahalanobis > Umbral OOD?}
+    E --> F{¿No es hoja de maíz, es atípica o hay poca confianza?}
     F -- Sí --> G[Estado: 'No Reconocida' - Sugerir reenfoque]
     F -- No --> H[Identificación de Patología + Nivel de Confianza]
     H --> I[Cálculo de Severidad y Recomendación Agronómica]

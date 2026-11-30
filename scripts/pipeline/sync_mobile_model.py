@@ -3,7 +3,8 @@ verificacion de hash.
 
 Lee `<run_dir>/export/export_summary[_<quantize>].json` para obtener el sha256
 registrado del artefacto (ver `src/export/common.py::write_export_summary`), copia
-`model[_<quantize>].<fmt>`, `labels.json` y (si existe) `ood_stats.json` a `dest_dir`,
+`model[_<quantize>].<fmt>`, `labels.json` y (si existen) `ood_stats.json` y `leaf_gate.json`
+a `dest_dir`,
 re-calcula el hash de la copia del modelo y aborta si no coincide. Deja
 `dest_dir/manifest.json` como registro de procedencia, para que quede trazable de que
 run/hash viene el modelo que trae la app empaquetado.
@@ -70,6 +71,18 @@ def sync_mobile_model(
         shutil.copy2(source_ood_stats, dest_dir / "ood_stats.json")
         ood_stats_synced = True
 
+    source_leaf_gate = export_dir / "leaf_gate.json"
+    leaf_gate_synced = False
+    if source_leaf_gate.exists():
+        gate_model = json.loads(source_leaf_gate.read_text(encoding="utf-8"))["model_sha256"]
+        if gate_model != copied_sha256:
+            raise ValueError(
+                f"{source_leaf_gate} (leaf_gate) se entreno con el modelo {gate_model}, "
+                f"no con {copied_sha256}"
+            )
+        shutil.copy2(source_leaf_gate, dest_dir / "leaf_gate.json")
+        leaf_gate_synced = True
+
     manifest = {
         "run_id": summary["run_id"],
         "model": summary["model"],
@@ -77,6 +90,7 @@ def sync_mobile_model(
         "quantize": quantize,
         "sha256": copied_sha256,
         "ood_stats_synced": ood_stats_synced,
+        "leaf_gate_synced": leaf_gate_synced,
         "source_run_dir": str(run_dir),
         "synced_at": datetime.now(timezone.utc).isoformat(),
     }

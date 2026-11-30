@@ -1,7 +1,7 @@
 """Genera la figura de ablación espacial con su control nulo y el área visible de cada condición.
 
 Las cifras provienen de `shortcut_learning_audit` en el fichero de métricas de equidad, que se
-calcula sobre las 5 015 imágenes del conjunto de prueba con el checkpoint desplegado.
+calcula sobre las 5,015 imágenes del conjunto de prueba con el checkpoint desplegado.
 
 Uso:
     python scripts/experiments/figura_ablacion.py
@@ -81,7 +81,7 @@ def main() -> None:
 
     eje.set_title("Exactitud según la región visible, frente al control nulo",
                   fontsize=16, fontweight="bold", pad=16)
-    eje.set_ylabel(f"Exactitud sobre test ({muestras:,} imágenes)".replace(",", " "), fontsize=12)
+    eje.set_ylabel(f"Exactitud sobre test ({muestras:,} imágenes)", fontsize=12)
     eje.set_ylim(0, 1.08)
     eje.grid(axis="y", linestyle=":", alpha=0.5)
     eje.set_axisbelow(True)

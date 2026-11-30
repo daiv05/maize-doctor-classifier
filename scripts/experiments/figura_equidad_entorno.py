@@ -89,7 +89,7 @@ def main() -> None:
     for desplazamiento, (env, color) in zip((-ancho / 2, ancho / 2), COLORES.items()):
         alturas = [valores[env][m] for m in etiquetas]
         barras = eje.bar(posiciones + desplazamiento, alturas, ancho, color=color,
-                         label=f"Entorno: {env} (N = {tamanos[env]:,})".replace(",", " "))
+                         label=f"Entorno: {env} (N = {tamanos[env]:,})")
         for barra, altura in zip(barras, alturas):
             eje.text(barra.get_x() + barra.get_width() / 2, altura + 0.012, f"{altura:.3f}",
                      ha="center", fontsize=12, fontweight="bold")

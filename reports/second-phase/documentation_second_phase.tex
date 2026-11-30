@@ -65,26 +65,18 @@
 \section*{Resumen}
 \addcontentsline{toc}{section}{Resumen}
 
-Este documento presenta los resultados correspondientes a la \textbf{Etapa 2} del proyecto de investigaci\'on aplicada enfocado en el diagn\'ostico de patolog\'ias foliares en cultivos de ma\'iz para peque\~nos productores de El Salvador. Partiendo de los hallazgos de la Etapa 1 —donde se validaron tres arquitecturas convolucionales ligeras (\textit{baselines}) sobre un conjunto topado a 10~020 im\'agenes identificando a la deficiencia de potasio como principal cuello de botella—, en esta segunda fase se escal\'o el entrenamiento al corpus consolidado completo de \textbf{33~438 im\'agenes} en 9 clases, integrando cuatro nuevos conjuntos de datos dirigidos a fortalecer las patolog\'ias minoritarias. 
+Este documento presenta los resultados correspondientes a la \textbf{Etapa 2} del proyecto de investigaci\'on aplicada enfocado en el diagn\'ostico de patolog\'ias foliares en cultivos de ma\'iz para peque\~nos productores de El Salvador. Partiendo de los hallazgos de la Etapa 1 —donde se validaron tres arquitecturas convolucionales ligeras (\textit{baselines}) sobre un conjunto topado a 10,020 im\'agenes identificando a la deficiencia de potasio como principal cuello de botella—, en esta segunda fase se escal\'o el entrenamiento al corpus consolidado completo de \textbf{33,438 im\'agenes} en 9 clases, integrando cuatro nuevos conjuntos de datos dirigidos a fortalecer las patolog\'ias minoritarias. 
 
-Se implement\'o una optimizaci\'on bayesiana de hiperpar\'ametros utilizando \textit{Optuna} con poda temprana (\textit{MedianPruner}) sobre GPUs en la nube, logrando mejoras de hasta +0.93 puntos porcentuales y ahorrando 8 horas de c\'omputo en GPU. Se desarroll\'o un ensamble heterog\'eneo por votaci\'on suave (\textit{Soft Voting}) combinando EfficientNet-Lite0, EfficientNet-B0 y ShuffleNet-V2, alcanzando una exactitud del \textbf{98.29\%}, un Macro $F_1$ de \textbf{0.9567} y un Macro Recall de \textbf{95.06\%} sobre 5~015 im\'agenes de prueba retenida, minimizando los falsos negativos de bioseguridad. La evaluaci\'on rigurosa mediante un experimento cruzado $2\times2$ revel\'o que el protocolo de partici\'on pesa veintid\'os veces m\'as que los hiperpar\'ametros: mientras la evaluaci\'on tradicional arroja un Macro $F_1$ de 0.94, la validaci\'on honesta fuera de fuente (validaci\'on cruzada agrupada por procedencia en 5 pliegues) se sit\'ua en 0.60, demostrando la existencia de atajos visuales de procedencia en los datasets p\'ublicos.
+Se implement\'o una optimizaci\'on bayesiana de hiperpar\'ametros utilizando \textit{Optuna} con poda temprana (\textit{MedianPruner}) sobre GPUs en la nube, logrando mejoras de hasta +0.93 puntos porcentuales y ahorrando 8 horas de c\'omputo en GPU. Se desarroll\'o un ensamble heterog\'eneo por votaci\'on suave (\textit{Soft Voting}) combinando EfficientNet-Lite0, EfficientNet-B0 y ShuffleNet-V2, alcanzando una exactitud del \textbf{98.29\%}, un \textit{Macro} $F_1$ de \textbf{0.9567} y un Macro \textit{Recall} de \textbf{95.06\%} sobre 5,015 im\'agenes de prueba retenida, minimizando los falsos negativos de bioseguridad. La evaluaci\'on rigurosa mediante un experimento cruzado $2\times2$ revel\'o que el protocolo de partici\'on pesa veintid\'os veces m\'as que los hiperpar\'ametros: mientras la evaluaci\'on tradicional arroja un Macro $F_1$ de 0.94, la validaci\'on honesta fuera de fuente (validaci\'on cruzada agrupada por procedencia en 5 pliegues) se sit\'ua en 0.60, demostrando la existencia de atajos visuales de procedencia en los \textit{datasets} p\'ublicos.
 
-La auditor\'ia de equidad (\textit{Fairness}) confirm\'o paridad entre laboratorio y campo real sobre las clases comparables ($DIR = 0.9604$ en Macro $F_1$ y $0.9901$ en exactitud), pero evidenci\'o mediante ablaci\'on espacial que el anillo perif\'erico de la foto retiene el 79.46\% de acierto con el centro de la escena tapado, y que la atribuci\'on de SHAP sobre el tejido foliar apenas supera su nivel de azar ($+0.037$ de exceso medio). Para responder a este reto, se construy\'o y prob\'o en hardware f\'isico (Motorola edge 40 neo) la aplicaci\'on m\'ovil offline \textbf{DoctorMaiz} en React Native, con un modelo cuantizado a Int8 (3.56~MB) que infiere en apenas 60~ms, guiando el encuadre con un marco foliar e integrando un detector de anomal\'ias fuera de dominio (OOD) por distancia de Mahalanobis. Finalmente, se analizan las implicaciones socioecon\'omicas en el agro salvadore\~no y se proponen cinco pol\'iticas p\'ublicas concretas para su adopci\'on en el CENTA y el Ministerio de Agricultura y Ganader\'ia.
+La auditor\'ia de equidad (\textit{Fairness}) confirm\'o paridad entre laboratorio y campo real sobre las clases comparables ($DIR = 0.9604$ en Macro $F_1$ y $0.9901$ en exactitud), pero evidenci\'o mediante ablaci\'on espacial que el anillo perif\'erico de la foto retiene el 79.46\% de acierto con el centro de la escena tapado, y que la atribuci\'on de \textit{SHAP} sobre el tejido foliar apenas supera su nivel de azar ($+0.037$ de exceso medio). Para responder a este reto, se construy\'o y prob\'o en hardware f\'isico (Motorola edge 40 neo) la aplicaci\'on m\'ovil \textit{offline} \textbf{DoctorMa\'iz} en React Native, con un modelo cuantizado a Int8 (3.56~MB) que infiere en apenas 60~ms, guiando el encuadre con un marco foliar e integrando un detector de anomal\'ias fuera de dominio (OOD) por distancia de Mahalanobis. Finalmente, se analizan las implicaciones socioecon\'omicas en el agro salvadore\~no y se proponen cinco pol\'iticas p\'ublicas concretas para su adopci\'on en el CENTA y el Ministerio de Agricultura y Ganader\'ia.
 
-\noindent\textbf{Palabras clave:} deep learning m\'ovil, ma\'iz, optimizaci\'on bayesiana, ensamble multimodelo, sesgo de procedencia, equidad algor\'itmica, Edge AI, pol\'iticas p\'ublicas agr\'icolas.
+\noindent\textbf{Palabras clave:} \textit{deep learning} m\'ovil, ma\'iz, optimizaci\'on bayesiana, ensamble multimodelo, sesgo de procedencia, equidad algor\'itmica, \textit{Edge AI}, pol\'iticas p\'ublicas agr\'icolas.
 
 \bigskip
-\noindent\textbf{Enlaces del proyecto.} El c\'odigo, los pesos exportados y la documentaci\'on completa est\'an disponibles p\'ublicamente:
+\noindent\textbf{Propiedad y licencia.} El c\'odigo fuente de \textbf{DoctorMa\'iz} es propiedad de la Universidad de El Salvador y se rige por una licencia propietaria, con todos los derechos reservados. Quien desee adquirirlo deber\'a presentar una solicitud formal a la Escuela de Ingenier\'ia de Sistemas Inform\'aticos de la Facultad de Ingenier\'ia y Arquitectura. Las im\'agenes del corpus conservan las licencias de sus fuentes y los modelos entrenados se rigen por la licencia CC BY-NC-SA 4.0, que no permite su uso comercial.
 
-\begin{itemize}
-\item Clasificador (\textit{pipeline} de entrenamiento, evaluaci\'on y exportaci\'on): \url{https://github.com/daiv05/maize-doctor-classifier}
-\item Aplicaci\'on m\'ovil \textbf{DoctorMaiz} (React Native, inferencia \textit{offline}): \url{https://github.com/Edenilson-Molina/maize-doctor-app}
-\item Segmentador foliar (detecci\'on y segmentaci\'on de instancias de hoja): \url{https://github.com/abner-rivas/maize-doctor-segmenter-leaf}
-\item API (cuenta de usuario, sincronizaci\'on opcional y avisos de actualizaci\'on): \url{https://github.com/daiv05/maize-doctor-api}
-\item Sitio web y documentaci\'on t\'ecnica: \url{https://doctor-maiz.deras.dev/es}
-\item Dataset consolidado en Hugging Face: \url{https://huggingface.co/datasets/daiv05/corn-leaf-diseases-pests-and-deficiencies}
-\item Artefactos de evaluaci\'on y modelos exportados: \url{https://drive.google.com/drive/folders/1OeZdWggfp7nVkaYHW_oOuCma5xbwhns6?usp=drive_link}
-\end{itemize}
+\noindent La documentaci\'on t\'ecnica est\'a disponible en \url{https://doctor-maiz.deras.dev/es}.
 
 \newpage
 
@@ -92,7 +84,7 @@ La auditor\'ia de equidad (\textit{Fairness}) confirm\'o paridad entre laborator
 
 El cultivo de ma\'iz representa la base alimentaria y econ\'omica de m\'as de dos millones de salvadore\~nos en el sector rural. De acuerdo con datos del Ministerio de Agricultura y Ganader\'ia (MAG), m\'as del 82\% de los productores operan en r\'egimen de subsistencia en parcelas familiares menores a dos manzanas. En estas condiciones, una infecci\'on desatendida de tiz\'on foliar o un ataque de gusano cogollero puede destruir entre el 50\% y el 70\% del rendimiento agr\'icola en pocas semanas, como se reflej\'o en la ca\'ida acumulada de un tercio de la producci\'on nacional entre 2021 y 2023.
 
-En la \textbf{Etapa 1} de este proyecto de investigaci\'on se sentaron las bases para abordar esta problem\'atica mediante inteligencia artificial (\textit{Edge AI}). Se recopil\'o y depur\'o un corpus inicial de 31~622 im\'agenes provenientes de repositorios p\'ublicos internacionales y se fijaron modelos de referencia (\textit{baselines}) entrenados bajo un r\'egimen controlado con un tope de 1~500 im\'agenes por clase (10~020 im\'agenes efectivas). Esos experimentos iniciales demostraron la viabilidad del enfoque: las tres arquitecturas ligeras evaluadas preentrenadas en ImageNet alcanzaron la meta preliminar de Macro $F_1 \geq 0.85$, lideradas por EfficientNet-B0 ($0.9146$), ShuffleNet-V2 ($0.9030$) y EfficientNet-Lite0 ($0.8951$).
+En la \textbf{Etapa 1} de este proyecto de investigaci\'on se sentaron las bases para abordar esta problem\'atica mediante inteligencia artificial (\textit{Edge AI}). Se recopil\'o y depur\'o un corpus inicial de 31,622 im\'agenes provenientes de repositorios p\'ublicos internacionales y se fijaron modelos de referencia (\textit{baselines}) entrenados bajo un r\'egimen controlado con un tope de 1,500 im\'agenes por clase (10,020 im\'agenes efectivas). Esos experimentos iniciales demostraron la viabilidad del enfoque: las tres arquitecturas ligeras evaluadas preentrenadas en ImageNet alcanzaron la meta preliminar de Macro $F_1 \geq 0.85$, lideradas por EfficientNet-B0 ($0.9146$), ShuffleNet-V2 ($0.9030$) y EfficientNet-Lite0 ($0.8951$).
 
 No obstante, los an\'alisis de la primera etapa pusieron al descubierto limitaciones severas que definieron la hoja de ruta para la presente Etapa 2:
 \begin{enumerate}
@@ -102,17 +94,17 @@ No obstante, los an\'alisis de la primera etapa pusieron al descubierto limitaci
 \item \textbf{Incertidumbre sobre la generalizaci\'on y el despliegue m\'ovil:} Faltaba auditar c\'omo respond\'ian los modelos ante fotograf\'ias de fuentes nunca vistas y trasladar los pesos de PyTorch a un prototipo m\'ovil real que operase sin internet en el tel\'efono de un campesino.
 \end{enumerate}
 
-Para responder a estos retos, en esta \textbf{Etapa 2} se ampli\'o el corpus a \textbf{33~438 im\'agenes} incorporando cuatro repositorios dirigidos a deficiencias, se ejecut\'o un estudio bayesiano de optimizaci\'on de hiperpar\'ametros, se construy\'o un ensamble multimodelo de alta sensibilidad, se someti\'o el sistema a auditor\'ias \'eticas y de procedencia, y se complet\'o el despliegue operativo en una aplicaci\'on m\'ovil Android nativa.
+Para responder a estos retos, en esta \textbf{Etapa 2} se ampli\'o el corpus a \textbf{33,438 im\'agenes} incorporando cuatro repositorios dirigidos a deficiencias, se ejecut\'o un estudio bayesiano de optimizaci\'on de hiperpar\'ametros, se construy\'o un ensamble multimodelo de alta sensibilidad, se someti\'o el sistema a auditor\'ias \'eticas y de procedencia, y se complet\'o el despliegue operativo en una aplicaci\'on m\'ovil Android nativa.
 
 \newpage
 
 \section{Optimizaci\'on de Hiperpar\'ametros}
 
-En esta etapa se desarroll\'o un pipeline automatizado de \textbf{Optimizaci\'on Bayesiana de Hiperpar\'ametros (HPO)} implementado con la librer\'ia \textbf{Optuna}, ejecutando m\'ultiples ensayos (\textit{trials}) en paralelo sobre instancias GPU NVIDIA A10G (24~GB VRAM) en la nube mediante Modal.
+En esta etapa se desarroll\'o un \textit{pipeline} automatizado de \textbf{Optimizaci\'on Bayesiana de Hiperpar\'ametros (HPO)} implementado con la librer\'ia \textbf{Optuna}, ejecutando m\'ultiples ensayos (\textit{trials}) en paralelo sobre instancias GPU NVIDIA A10G (24~GB VRAM) en la nube mediante Modal.
 
 \subsection{Metodolog\'ia de b\'usqueda y espacio de configuraci\'on}
 
-La funci\'on objetivo del optimizador se orient\'o a maximizar el \textbf{Macro $F_1$-Score} sobre el conjunto de validaci\'on oficial, penalizando de forma equitativa los fallos en patolog\'ias minoritarias. El muestreo probabil\'istico se realiz\'o mediante el estimador de \'arbol de Parzen multivariado (\textit{TPE Sampler}), que modela las dependencias e interacciones mutuas entre variables continuas y categ\'oricas.
+La funci\'on objetivo del optimizador se orient\'o a maximizar el \textbf{Macro $F_1$-\textit{Score}} sobre el conjunto de validaci\'on oficial, penalizando de forma equitativa los fallos en patolog\'ias minoritarias. El muestreo probabil\'istico se realiz\'o mediante el estimador de \'arbol de Parzen multivariado (\textit{TPE Sampler}), que modela las dependencias e interacciones mutuas entre variables continuas y categ\'oricas.
 
 El espacio de b\'usqueda abarc\'o siete dimensiones operativas clave (Tabla~\ref{tab:hpo_space}):
 
@@ -126,7 +118,7 @@ El espacio de b\'usqueda abarc\'o siete dimensiones operativas clave (Tabla~\ref
 \toprule
 \textbf{Hiperpar\'ametro} & \textbf{Espacio / Rango} & \textbf{Justificaci\'on T\'ecnica} \\
 \midrule
-\texttt{learning\_rate} & Log-uniforme: $[10^{-5}, 10^{-3}]$ & Control de convergencia y estabilidad del gradiente en AdamW. \\
+\texttt{learning\_rate} & \textit{Log}-uniforme: $[10^{-5}, 10^{-3}]$ & Control de convergencia y estabilidad del gradiente en AdamW. \\
 \texttt{batch\_size} & Categ\'orico: $\{16, 32, 64\}$ & Estabilidad estoc\'astica y saturaci\'on de memoria en GPU. \\
 \texttt{weight\_decay} & Log-uniforme: $[10^{-6}, 10^{-2}]$ & Regularizaci\'on $L_2$ para prevenir memorizaci\'on de fondos. \\
 \texttt{class\_weights} & Categ\'orico: $\{\text{none}, \text{inv}, \text{sqrt\_inv}\}$ & Ponderaci\'on de la p\'erdida frente al desbalance de clases. \\
@@ -156,7 +148,7 @@ De los 15 ensayos corridos sobre la arquitectura de referencia EfficientNet-B0, 
 \begin{minipage}[b]{0.48\linewidth}
 \centering
 \includegraphics[width=\linewidth]{images/tuning/param_importances.png}
-\caption{Importancia de hiperpar\'ametros evaluada por Random Forest.}
+\caption{Importancia de hiperpar\'ametros evaluada por \textit{Random Forest}.}
 \label{fig:param_importance}
 \end{minipage}
 \end{figure}
@@ -184,10 +176,10 @@ La configuraci\'on \'optima obtenida (Trial \#12) mejor\'o al baseline de esta n
 \midrule
 Macro $F_1$ en Validaci\'on & 0.9551 & \textbf{0.9553} & +0.02 pp \\
 \textbf{Macro $F_1$ en Prueba Retenida} & 0.9426 & \textbf{0.9483} & \textbf{+0.57 pp netos} \\
-Learning Rate & $1.00 \times 10^{-4}$ & $4.55 \times 10^{-4}$ & 4.5$\times$ m\'as \'agil con Warmup \\
-Batch Size & 32 & 64 & Mayor saturaci\'on de GPU \\
+\textit{Learning Rate} & $1.00 \times 10^{-4}$ & $4.55 \times 10^{-4}$ & 4.5$\times$ m\'as \'agil con \textit{Warmup} \\
+\textit{Batch Size} & 32 & 64 & Mayor saturaci\'on de GPU \\
 Ponderaci\'on de P\'erdida & Sin ponderar & \texttt{sqrt\_inverse} & Mitiga desbalance de clases \\
-Label Smoothing & 0.00 & 0.10 & Probabilidades calibradas \\
+\textit{Label Smoothing} & 0.00 & 0.10 & Probabilidades calibradas \\
 \bottomrule
 \end{tabular}
 \end{singlespace}
@@ -214,11 +206,11 @@ Para alcanzar el m\'aximo nivel de bioseguridad en el diagn\'ostico, se adopt\'o
 Se seleccionaron tres arquitecturas convolucionales avanzadas con sesgos inductivos (\textit{inductive bias}) profundamente dispares:
 \begin{enumerate}
 \item \textbf{EfficientNet-B0 (MBConv con atenci\'on):} Dise\~no con escalado compuesto de profundidad y ancho, provisto de m\'odulos Squeeze-and-Excitation que asignan pesos de importancia a cada canal convolucional (4.02 millones de par\'ametros).
-\item \textbf{ShuffleNet-V2-x1.0 (Channel Split y Shuffle):} Arquitectura ultra-eficiente que divide las caracter\'isticas en dos ramas y baraja los canales para comunicar informaci\'on sin elevar el costo de acceso a memoria (1.26 millones de par\'ametros).
+\item \textbf{ShuffleNet-V2-x1.0 (\textit{Channel Split} y \textit{Shuffle}):} Arquitectura ultra-eficiente que divide las caracter\'isticas en dos ramas y baraja los canales para comunicar informaci\'on sin elevar el costo de acceso a memoria (1.26 millones de par\'ametros).
 \item \textbf{EfficientNet-Lite0 (MBConv sin atenci\'on):} Variante adaptada para dispositivos m\'oviles, libre de activaciones trascendentes y orientada a la cuantizaci\'on Int8 (3.38 millones de par\'ametros).
 \end{enumerate}
 
-Las tres redes se entrenaron sobre el conjunto completo de 33~438 im\'agenes utilizando programador de tasa de aprendizaje por coseno con calentamiento lineal (\textit{Cosine Annealing with Warmup}) durante 3 \'epocas y parada temprana con paciencia de 8 \'epocas (Figura~\ref{fig:convergence}).
+Las tres redes se entrenaron sobre el conjunto completo de 33,438 im\'agenes utilizando programador de tasa de aprendizaje por coseno con calentamiento lineal (\textit{Cosine Annealing with Warmup}) durante 3 \'epocas y parada temprana con paciencia de 8 \'epocas (Figura~\ref{fig:convergence}).
 
 \begin{figure}[H]
 \centering
@@ -229,7 +221,7 @@ Las tres redes se entrenaron sobre el conjunto completo de 33~438 im\'agenes uti
 
 \subsection{Mecanismo de agregaci\'on: Soft Voting}
 
-El ensamble opera mediante votaci\'on suave (\textit{Soft Voting}), promediando las distribuciones de probabilidad posterior emitidas por la funci\'on Softmax de cada red:
+El ensamble opera mediante votaci\'on suave (\textit{Soft Voting}), promediando las distribuciones de probabilidad posterior emitidas por la funci\'on \textit{Softmax} de cada red:
 
 \begin{equation}
 P_{\text{ens}}(y = c \mid x) = \frac{1}{M} \sum_{m=1}^{M} P_m(y = c \mid x)
@@ -238,22 +230,22 @@ donde $M=3$ y $c \in \{1, \dots, 9\}$. La clase predicha final corresponde a la 
 
 \subsection{Resultados y sensibilidad fitosanitaria (Recall = 95.06\%)}
 
-Al evaluar el ensamble frente a los modelos individuales sobre el conjunto de prueba independiente (5~015 im\'agenes), la combinaci\'on super\'o a todas las arquitecturas en cada una de las m\'etricas globales (Tabla~\ref{tab:ensemble_results} y Figura~\ref{fig:ensemble_bar}).
+Al evaluar el ensamble frente a los modelos individuales sobre el conjunto de prueba independiente (5,015 im\'agenes), la combinaci\'on super\'o a todas las arquitecturas en cada una de las m\'etricas globales (Tabla~\ref{tab:ensemble_results} y Figura~\ref{fig:ensemble_bar}).
 
 \begin{table}[H]
-\caption{Desempe\~no cuantitativo del Ensamble vs. Modelos Individuales en Test}
+\caption{Desempe\~no cuantitativo del Ensamble vs. Modelos Individuales en \textit{Test}}
 \label{tab:ensemble_results}
 \centering
 \small
 \begin{singlespace}
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Modelo / Configuraci\'on} & \textbf{Accuracy} & \textbf{Macro $F_1$} & \textbf{Precision} & \textbf{Recall} \\
+\textbf{Modelo / Configuraci\'on} & \textbf{\textit{Accuracy}} & \textbf{Macro $F_1$} & \textbf{\textit{Precision}} & \textbf{Recall} \\
 \midrule
 ShuffleNet-V2-x1.0 & 97.31\% & 0.9330 & 0.9388 & 0.9298 \\
 EfficientNet-Lite0 (m\'ovil desplegada) & 97.91\% & 0.9468 & 0.9533 & 0.9413 \\
 EfficientNet-B0 (referencia individual) & 97.97\% & 0.9483 & 0.9589 & 0.9400 \\
-\textbf{Soft Voting Ensemble (3 modelos)} & \textbf{98.29\%} & \textbf{0.9567} & \textbf{0.9642} & \textbf{0.9506} \\
+\textbf{Soft Voting \textit{Ensemble} (3 modelos)} & \textbf{98.29\%} & \textbf{0.9567} & \textbf{0.9642} & \textbf{0.9506} \\
 \midrule
 \textit{Ganancia neta vs. Mejor individual} & \textit{+0.32 pp} & \textit{+0.84 pp} & \textit{+0.53 pp} & \textbf{\textit{+1.06 pp}} \\
 \bottomrule
@@ -273,7 +265,7 @@ El aporte m\'as contundente del ensamble reside en el \textbf{Macro Recall de 95
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.70\linewidth]{images/ensemble/confusion_matrix_ensemble.png}
-\caption{Matriz de confusi\'on normalizada del ensamble sobre las 5~015 muestras de prueba.}
+\caption{Matriz de confusi\'on normalizada del ensamble sobre las 5,015 muestras de prueba.}
 \label{fig:confusion_ensemble}
 \end{figure}
 
@@ -282,10 +274,10 @@ El aporte m\'as contundente del ensamble reside en el \textbf{Macro Recall de 95
 Estos resultados sustentan una arquitectura de despliegue en dos niveles:
 \begin{itemize}
 \item \textbf{Nivel 1 (M\'ovil Offline):} En la parcela sin internet, el tel\'efono ejecuta \texttt{EfficientNet-Lite0} cuantizado a Int8, entregando respuestas en 60~ms con un s\'olido $F_1$ de 0.9468.
-\item \textbf{Nivel 2 (Nube / API para Extensi\'on):} Cuando hay conectividad o cuando t\'ecnicos agr\'icolas revisan diagn\'osticos en el servidor, un backend podría correr el \textbf{ensamble completo} alcanzando el 95.67\% de $F_1$ para resolver casos complejos.
+\item \textbf{Nivel 2 (Nube / API para Extensi\'on):} Cuando hay conectividad o cuando t\'ecnicos agr\'icolas revisan diagn\'osticos en el servidor, un \textit{backend} podría correr el \textbf{ensamble completo} alcanzando el 95.67\% de $F_1$ para resolver casos complejos.
 \end{itemize}
 
-Cabe aclarar que para este proyecto solo se despleg\'o el nivel 1 en la aplicaci\'on m\'ovil \textbf{DoctorMaiz}, mientras que el nivel 2 queda como una opci\'on futura para extensi\'on de servicios.
+Cabe aclarar que para este proyecto solo se despleg\'o el nivel 1 en la aplicaci\'on m\'ovil \textbf{DoctorMa\'iz}, mientras que el nivel 2 queda como una opci\'on futura para extensi\'on de servicios.
 
 \newpage
 
@@ -295,7 +287,7 @@ Una evaluaci\'on honesta en visi\'on artificial requiere poner a prueba los l\'i
 
 \subsection{Evaluaci\'on sobre el conjunto de prueba retenido}
 
-El conjunto de evaluaci\'on final se conform\'o con \textbf{5~015 im\'agenes} estrictamente independientes. La Tabla~\ref{tab:class_performance} detalla el comportamiento del modelo desplegado (\texttt{EfficientNet-Lite0}) y del ensamble multimodelo a trav\'es de las nueve categor\'ias.
+El conjunto de evaluaci\'on final se conform\'o con \textbf{5,015 im\'agenes} estrictamente independientes. La Tabla~\ref{tab:class_performance} detalla el comportamiento del modelo desplegado (\texttt{EfficientNet-Lite0}) y del ensamble multimodelo a trav\'es de las nueve categor\'ias.
 
 \begin{table}[H]
 \caption{Rendimiento fitosanitario desglosado por clase en el conjunto de prueba retenido}
@@ -308,16 +300,16 @@ El conjunto de evaluaci\'on final se conform\'o con \textbf{5~015 im\'agenes} es
 \textbf{Clase Agron\'omica} & \textbf{Muestras} & \textbf{Lite0 ($F_1$)} & \textbf{B0 ($F_1$)} & \textbf{ShuffleNet ($F_1$)} & \textbf{Ensamble ($F_1$)} \\
 \midrule
 Necrosis Letal (MLN) & 963 & 0.9990 & 0.9984 & 0.9974 & \textbf{1.0000} \\
-Planta Sana (Healthy) & 1~311 & 0.9936 & 0.9954 & 0.9901 & \textbf{0.9958} \\
-Roya Com\'un (Common Rust) & 338 & 0.9866 & 0.9896 & 0.9867 & \textbf{0.9882} \\
+Planta Sana (\textit{Healthy}) & 1,311 & 0.9936 & 0.9954 & 0.9901 & \textbf{0.9958} \\
+Roya Com\'un (\textit{Common Rust}) & 338 & 0.9866 & 0.9896 & 0.9867 & \textbf{0.9882} \\
 Gusano Cogollero & 728 & 0.9814 & 0.9877 & 0.9815 & \textbf{0.9856} \\
-Tiz\'on Foliar (NCLB) & 1~025 & 0.9797 & 0.9769 & 0.9728 & \textbf{0.9809} \\
+Tiz\'on Foliar (NCLB) & 1,025 & 0.9797 & 0.9769 & 0.9728 & \textbf{0.9809} \\
 Mancha Gris (GLS) & 290 & \textbf{0.9451} & 0.9194 & 0.9120 & 0.9388 \\
 Deficiencia de F\'osforo & 140 & 0.9403 & 0.9527 & 0.9275 & \textbf{0.9632} \\
 Deficiencia de Nitr\'ogeno & 127 & 0.8664 & 0.8939 & 0.8613 & \textbf{0.9057} \\
 Deficiencia de Potasio & 93 & 0.8290 & 0.8208 & 0.7674 & \textbf{0.8475} \\
 \midrule
-\textbf{Promedio Macro $F_1$} & \textbf{5~015} & \textbf{0.9468} & \textbf{0.9483} & \textbf{0.9330} & \textbf{0.9567} \\
+\textbf{Promedio Macro $F_1$} & \textbf{5,015} & \textbf{0.9468} & \textbf{0.9483} & \textbf{0.9330} & \textbf{0.9567} \\
 \bottomrule
 \end{tabular}
 \end{singlespace}
@@ -344,7 +336,7 @@ Para auditar si el modelo aprendi\'o a generalizar o memoriz\'o las sesiones de 
 \begin{singlespace}
 \begin{tabular}{lccc}
 \toprule
-\textbf{Configuraci\'on} & \textbf{CV Estratificada (5 folds)} & \textbf{CV Agrupada por Fuente} & \textbf{Ca\'ida ($\Delta$)} \\
+\textbf{Configuraci\'on} & \textbf{CV Estratificada (5 \textit{folds})} & \textbf{CV Agrupada por Fuente} & \textbf{Ca\'ida ($\Delta$)} \\
 \midrule
 Configuraci\'on Base & $0.9311 \pm 0.0099$ & $\mathbf{0.6026 \pm 0.1240}$ & $\mathbf{-0.3286}$ \\
 Configuraci\'on de B0 & $0.9463 \pm 0.0052$ & $0.6499 \pm 0.1508$ & $-0.2964$ \\
@@ -403,7 +395,7 @@ El despliegue de tecnolog\'ias de aprendizaje autom\'atico en la agricultura fam
 
 \subsection{Equidad entre entornos: Laboratorio vs. Campo Real}
 
-Se audit\'o el desempe\~no de \texttt{EfficientNet-Lite0} desglosando el conjunto de prueba entre fotos en condiciones controladas de laboratorio ($N=532$) y fotos en condiciones aut\'enticas de campo ($N=4~483$).
+Se audit\'o el desempe\~no de \texttt{EfficientNet-Lite0} desglosando el conjunto de prueba entre fotos en condiciones controladas de laboratorio ($N=532$) y fotos en condiciones aut\'enticas de campo ($N=4{,}483$).
 
 \begin{table}[H]
 \caption{M\'etricas de equidad desagregadas por entorno fotogr\'afico}
@@ -415,7 +407,7 @@ Se audit\'o el desempe\~no de \texttt{EfficientNet-Lite0} desglosando el conjunt
 \toprule
 \textbf{Subgrupo} & \textbf{Muestras} & \textbf{Accuracy} & \textbf{Macro $F_1$ (evaluable)} & \textbf{Disparidad ($DIR$)} \\
 \midrule
-Campo Real (\texttt{real}) & 1~121 & 97.77\% & 0.9050 \\
+Campo Real (\texttt{real}) & 1,121 & 97.77\% & 0.9050 \\
 Laboratorio (\texttt{lab}) & 532 & 96.80\% & 0.9423 \\
 \midrule
 \textit{Disparate Impact Ratio} & — & $DIR_{\text{Acc}} = 0.9901$ & $DIR_{F_1} = 0.9604$ \\
@@ -465,9 +457,9 @@ Tiz\'on Foliar (NCLB) & 3.01\% & 133 & 1.01\% & 892 \\
 \end{singlespace}
 \end{table}
 
-\subsection{Prueba de oclusi\'on espacial (Clever Hans Check)}
+\subsection{Prueba de oclusi\'on espacial (\textit{Clever Hans} \textit{Check})}
 
-Para verificar si la red atiende a la patolog\'ia o al entorno, se realiz\'o una auditor\'ia de oclusi\'on geom\'etrica sobre las 5~015 im\'agenes de prueba, contrastando el resultado contra un predictor nulo constante (Tabla~\ref{tab:ablation}). La m\'ascara es un rect\'angulo fijo que abarca del 20\% al 80\% de cada eje, al ocluir el centro se tapa el 36.3\% del \'area y queda visible un anillo perif\'erico del 63.7\%, al ocluir la periferia se tapa ese 63.7\% y queda visible la caja central del 36.3\%. Es una m\'ascara geom\'etrica, no anat\'omica, es decir que no a\'isla la lesi\'on ni la l\'amina foliar, sino regiones de la escena.
+Para verificar si la red atiende a la patolog\'ia o al entorno, se realiz\'o una auditor\'ia de oclusi\'on geom\'etrica sobre las 5,015 im\'agenes de prueba, contrastando el resultado contra un predictor nulo constante (Tabla~\ref{tab:ablation}). La m\'ascara es un rect\'angulo fijo que abarca del 20\% al 80\% de cada eje, al ocluir el centro se tapa el 36.3\% del \'area y queda visible un anillo perif\'erico del 63.7\%, al ocluir la periferia se tapa ese 63.7\% y queda visible la caja central del 36.3\%. Es una m\'ascara geom\'etrica, no anat\'omica, es decir que no a\'isla la lesi\'on ni la l\'amina foliar, sino regiones de la escena.
 
 \begin{table}[H]
 \caption{Auditor\'ia de ablaci\'on espacial con control nulo en el conjunto de prueba}
@@ -495,7 +487,7 @@ Control nulo (sin imagen) & Clase mayoritaria & 0.0\% & 26.14\% & 0.0 pp & — \
 \label{fig:ablation_chart}
 \end{figure}
 
-Responder siempre \texttt{healthy}, la clase m\'as frecuente con 1~311 de las 5~015 im\'agenes, ya acierta el \textbf{26.14\%} sin mirar un p\'ixel. Ese predictor constante es el control nulo y la columna de exceso mide lo que cada condici\'on a\~nade sobre \'el.
+Responder siempre \texttt{healthy}, la clase m\'as frecuente con 1,311 de las 5,015 im\'agenes, ya acierta el \textbf{26.14\%} sin mirar un p\'ixel. Ese predictor constante es el control nulo y la columna de exceso mide lo que cada condici\'on a\~nade sobre \'el.
 
 Al tapar el centro, donde el encuadre habitual del corpus sit\'ua la l\'amina foliar, el modelo conserva el \textbf{79.46\%}, esto es \textbf{$+53.32$ puntos sobre el nulo}.
 
@@ -507,7 +499,7 @@ Con esto se puede concluir que en una parcela salvadore\~na el suelo y la luz no
 
 Recortar el fondo mediante un segmentador autom\'atico a negro degrad\'o el Macro $F_1$ a 0.7191, esta ca\'ida mezcla dos efectos: la p\'erdida del atajo de procedencia, y los errores de la propia segmentaci\'on, que sobre clases de fondo poco contrastado rechaza o recorta tejido leg\'itimo.
 
-\subsection{Auditor\'ia visual con Grad-CAM y SHAP}
+\subsection{Auditor\'ia visual con \textit{Grad-CAM} y SHAP}
 
 Para auditar cualitativamente la atenci\'on, se generaron mapas de activaci\'on con Grad-CAM y valores de importancia con SHAP (Figuras~\ref{fig:gradcam_panel} y~\ref{fig:xai_compare}).
 
@@ -521,7 +513,7 @@ Para auditar cualitativamente la atenci\'on, se generaron mapas de activaci\'on 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.62\linewidth]{images/xai/panel_compare_common_rust.png}
-\caption{Panel comparado de interpretabilidad con segmentaci\'on SLIC: LIME, SHAP y Grad-CAM.}
+\caption{Panel comparado de interpretabilidad con segmentaci\'on SLIC: \textit{LIME}, SHAP y Grad-CAM.}
 \label{fig:xai_compare}
 \end{figure}
 
@@ -560,7 +552,7 @@ Este resultado no contradice la prueba de oclusi\'on, porque ambas t\'ecnicas re
 
 \section{Prototipo Funcional y Desplegado}
 
-El objetivo \'ultimo de este proyecto no es acumular checkpoints en la nube, sino poner una herramienta operativa en las manos de campesinos y promotores agr\'icolas. Se construy\'o la aplicaci\'on m\'ovil nativa \textbf{DoctorMaiz}, desarrollada en React Native y TypeScript sobre Expo, con motor de inferencia completamente desconectado (\textit{offline}).
+El objetivo \'ultimo de este proyecto no es acumular \textit{checkpoints} en la nube, sino poner una herramienta operativa en las manos de campesinos y promotores agr\'icolas. Se construy\'o la aplicaci\'on m\'ovil nativa \textbf{DoctorMa\'iz}, desarrollada en React Native y TypeScript sobre Expo, con motor de inferencia completamente desconectado (\textit{offline}).
 
 \subsection{Optimizaci\'on para el borde: Cuantizaci\'on Int8 a 3.56 MB}
 
@@ -573,7 +565,7 @@ Para cumplir con las restricciones de hardware rural (dispositivos de gama media
 
 \subsection{Pruebas de latencia en hardware real (Motorola edge 40 neo)}
 
-El prototipo final fue instalado y medido en un dispositivo f\'isico aut\'entico: un smartphone \textbf{Motorola edge 40 neo} (procesador MediaTek Dimensity 7030, 8 n\'ucleos a 2.5~GHz, pantalla 1080$\times$2400 px, Android 15).
+El prototipo final fue instalado y medido en un dispositivo f\'isico aut\'entico: un \textit{smartphone} \textbf{Motorola edge 40 neo} (procesador MediaTek Dimensity 7030, 8 n\'ucleos a 2.5~GHz, pantalla 1080$\times$2400 px, Android 15).
 
 Las mediciones instrumentadas mediante \texttt{adb logcat} arrojaron tiempos sobresalientes (Tabla~\ref{tab:mobile_latencies}):
 
@@ -627,7 +619,7 @@ La aplicaci\'on incorpora cuatro innovaciones clave adaptadas al campo salvadore
 
 \begin{enumerate}
 \item \textbf{C\'amara con marco gu\'ia (Figura~\ref{fig:app_cam}):} Para neutralizar el atajo del fondo descubierto en el an\'alisis de sesgos, el visor superpone la silueta de una hoja e instruye: \textit{«Ac\'erquese a 20--30 cm y llene el marco»}. La app recorta autom\'aticamente el 24\% central de la foto (3.02 MP a partir del sensor de 12.6 MP), descartando tres cuartas partes del fondo enga\~noso antes de inferir.
-\item \textbf{Detector OOD por distancia de Mahalanobis (Figura~\ref{fig:app_ood}):} Para evitar diagn\'osticos falsos frente a manos, tierra o malezas ajenas, el modelo extrae el vector de caracter\'isticas (1~280 dimensiones) y calcula la distancia relativa de Mahalanobis (RMD) reducida por PCA a 186 componentes. Si la distancia supera el percentil 95 calibrado ($31.47$), la pantalla muestra prudentemente: \textbf{«Imagen no reconocida»} en lugar de inventar una enfermedad.
+\item \textbf{Detector OOD por distancia de Mahalanobis (Figura~\ref{fig:app_ood}):} Para evitar diagn\'osticos falsos frente a manos, tierra o malezas ajenas, el modelo extrae el vector de caracter\'isticas (1,280 dimensiones) y calcula la distancia relativa de Mahalanobis (RMD) reducida por PCA a 186 componentes. Si la distancia supera el percentil 95 calibrado ($31.47$), la pantalla muestra prudentemente: \textbf{«Imagen no reconocida»} en lugar de inventar una enfermedad.
 \item \textbf{M\'odulo de contribuci\'on comunitaria (Figura~\ref{fig:app_contrib}):} Permite al agricultor guardar fotos y etiquetas para subirlas al backend cuando haya se\~nal, resolviendo la brecha de datos con fotos genuinas de El Salvador.
 \item \textbf{Gu\'ia de severidad en lenguaje natural (Figura~\ref{fig:app_sev}):} El clasificador dice qu\'e tiene la hoja, pero no cu\'anto. Una hoja con tres p\'ustulas sueltas y otra con la l\'amina entera destruida salen de la red con la misma etiqueta y una confianza pr\'acticamente igual, porque el modelo nunca aprendi\'o a medir \'area foliar afectada. Y no lo aprendi\'o por una raz\'on sencilla, que es que las im\'agenes del corpus vienen etiquetadas por clase y nada m\'as. A\~nadirles un grado de da\~no no ser\'ia cuesti\'on de limpiar datos sino de sentar a un fitopat\'ologo a calificar imagen por imagen con la escala que corresponda a cada pat\'ogeno, que son distintas entre s\'i (la Cobb modificada para roya, la de Vieira \textit{et al.} para tiz\'on del norte, la de Brito \textit{et al.} para mancha gris, la ordinal del CIMMYT para necrosis letal, la de Davis \textit{et al.} para cogollero). Aun con ese trabajo hecho, repartir en tres grados unas clases que apenas rondan las 300 im\'agenes dejar\'ia celdas de dos d\'igitos, demasiado peque\~nas para entrenar.
 
@@ -668,7 +660,7 @@ La viabilidad de una soluci\'on de inteligencia artificial en el sector agropecu
 
 Para traducir los avances t\'ecnicos de este proyecto en acciones, se proponen cinco medidas de pol\'itica p\'ublica dirigidas al Ministerio de Agricultura y Ganader\'ia (MAG) y al CENTA:
 
-\subsubsection{1. Adopci\'on a futuro de DoctorMaiz como herramienta oficial de extensi\'on}
+\subsubsection{1. Adopci\'on a futuro de DoctorMa\'iz como herramienta oficial de extensi\'on}
 El MAG puede homologar la aplicaci\'on m\'ovil como herramienta de apoyo digital de bolsillo para los m\'as de 300 extensionistas y promotores agr\'icolas comunitarios del CENTA. Su funcionamiento offline permite que el t\'ecnico emita diagn\'osticos estandarizados en caser\'ios remotos de Caba\~nas o Moraz\'an sin consumir datos m\'oviles, complementando el juicio agron\'omico presencial y reduciendo el tiempo de atenci\'on.
 
 \subsubsection{2. Red Nacional de Alerta Fitosanitaria Temprana}
@@ -681,7 +673,7 @@ La auditor\'ia de procedencia de este proyecto demostr\'o que entrenar con fotos
 El despliegue de la aplicaci\'on debe acompa\~narse de talleres pr\'acticos en cooperativas agr\'icolas y ADESCOs, ense\~nando a los productores el uso correcto del marco gu\'ia de la c\'amara y la interpretaci\'on del detector OOD. La tecnolog\'ia debe presentarse como un \textit{«asistente de apoyo»} y no como un reemplazo del saber campesino, fomentando la confianza y evitando la exclusi\'on de adultos mayores o mujeres productoras.
 
 \subsubsection{5. Soberan\'ia tecnol\'ogica y protecci\'on de datos campesinos}
-El c\'odigo fuente, las arquitecturas y los pesos cuantizados de DoctorMaiz deben mantenerse bajo licencias de c\'odigo abierto (\textit{Open Source}, Apache 2.0 o MIT). El Estado no debe ceder la propiedad de los modelos agron\'omicos a corporaciones transnacionales de semillas o agroqu\'imicos, garantizando que el patrimonio de datos del ma\'iz pertenezca a la sociedad salvadore\~na y protegiendo la privacidad de los productores frente a cualquier explotaci\'on comercial de su informaci\'on.
+El c\'odigo fuente de DoctorMa\'iz es propiedad de la Universidad de El Salvador, que debe definir las condiciones de su uso p\'ublico; los modelos entrenados se rigen por la licencia CC BY-NC-SA 4.0, que no permite su uso comercial. El Estado no debe ceder la propiedad de los modelos agron\'omicos a corporaciones transnacionales de semillas o agroqu\'imicos, garantizando que el patrimonio de datos del ma\'iz pertenezca a la sociedad salvadore\~na y protegiendo la privacidad de los productores frente a cualquier explotaci\'on comercial de su informaci\'on.
 
 \newpage
 
@@ -701,7 +693,7 @@ La Etapa 2 de este proyecto de investigaci\'on consolida la transici\'on desde l
 
 \begin{itemize}
 \item \textbf{Piloto de validaci\'on en cooperativas salvadore\~nas:} Desplegar la aplicaci\'on en campo con agricultores evaluando la adopci\'on y usabilidad real del marco gu\'ia en condiciones de luz solar intensa.
-\item \textbf{Alimentaci\'on del Banco de Datos Nacional:} Integrar las primeras 1~000 fotograf\'ias capturadas en parcelas locales mediante el m\'odulo de contribuci\'on para realizar un \textit{fine-tuning} regional de los pesos del modelo.
+\item \textbf{Alimentaci\'on del Banco de Datos Nacional:} Integrar las primeras 1,000 fotograf\'ias capturadas en parcelas locales mediante el m\'odulo de contribuci\'on para realizar un \textit{fine-tuning} regional de los pesos del modelo.
 \item \textbf{Anotaci\'on de severidad para predecir el grado de da\~no:} Calificar un subconjunto del corpus con las escalas diagram\'aticas homologadas, de la mano de fitopat\'ologos del CENTA, abrir\'ia la puerta a una cabeza de regresi\'on ordinal capaz de estimar el nivel adem\'as de la clase.
 \item \textbf{Modelos en cascada con segmentaci\'on liviana en servidor:} Evaluar en el backend en la nube la incorporaci\'on de un detector ligero (YOLOv8-Nano) que a\'isle la hoja antes del ensamble cuando se reciban im\'agenes con encuadres lejanos, para intentar mejorar la robustez frente a fotos de campo con mucho fondo.
 \end{itemize}

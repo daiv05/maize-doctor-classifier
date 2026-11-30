@@ -80,6 +80,7 @@ const esDatasetSidebar = [
       { text: "Protocolos experimentales", link: "/es/metodologia/protocolos-experimentales" },
       { text: "Optimización de hiperparámetros", link: "/es/experimentos/hpo" },
       { text: "Comparación multi-semilla", link: "/es/experimentos/multiseed" },
+      { text: "Evaluación del detector OOD", link: "/es/experimentos/ood-evaluacion" },
     ],
   },
   {
@@ -113,7 +114,7 @@ const esDatasetSidebar = [
 
 const esAppSidebar = [
   {
-    text: "DoctorMaiz App",
+    text: "DoctorMaíz App",
     items: [
       { text: "Visión General", link: "/es/app/" },
     ],
@@ -190,7 +191,7 @@ export default defineConfig({
       label: "Español",
       lang: "es-SV",
       link: "/es/",
-      title: "DoctorMaiz",
+      title: "DoctorMaíz",
       head: [
         [
           "meta",

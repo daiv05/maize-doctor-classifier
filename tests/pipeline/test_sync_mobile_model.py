@@ -77,3 +77,27 @@ def test_sync_mobile_model_formato_ausente_en_summary(tmp_path):
 
     with pytest.raises(ValueError, match="No se encontro"):
         sync_mobile_model(run_dir, dest_dir, fmt="onnx", quantize="int8")
+
+
+def _write_leaf_gate(run_dir: Path, model_sha256: str) -> None:
+    payload = {"schema_version": 1, "model_sha256": model_sha256}
+    (run_dir / "export" / "leaf_gate.json").write_text(json.dumps(payload))
+
+
+def test_sync_mobile_model_copies_the_leaf_gate_of_the_same_model(tmp_path):
+    run_dir = _make_run_dir(tmp_path)
+    _write_leaf_gate(run_dir, hashlib.sha256(b"modelo tflite de prueba").hexdigest())
+    dest_dir = tmp_path / "app_assets"
+
+    manifest = json.loads(sync_mobile_model(run_dir, dest_dir).read_text())
+
+    assert (dest_dir / "leaf_gate.json").exists()
+    assert manifest["leaf_gate_synced"] is True
+
+
+def test_sync_mobile_model_rejects_a_leaf_gate_trained_on_another_model(tmp_path):
+    run_dir = _make_run_dir(tmp_path)
+    _write_leaf_gate(run_dir, "0" * 64)
+
+    with pytest.raises(ValueError, match="leaf_gate"):
+        sync_mobile_model(run_dir, tmp_path / "app_assets")

@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: "DoctorMaiz"
+  name: "DoctorMaíz"
   text: "Enfermedades, Plagas y Deficiencias en Maíz"
   tagline: "Sistema de clasificación de enfermedades foliares, plagas y deficiencias nutricionales para pequeños productores de maíz en El Salvador, con clasificación sin conexión en dispositivos Android."
   image:
     src: /logo.svg
-    alt: DoctorMaiz
+    alt: DoctorMaíz
   actions:
     - theme: brand
       text: Empezando
@@ -31,7 +31,7 @@ features:
     details: "Encuadre guiado y recorte al marco de la cámara para reducir el fondo. La generalización a fotos de campo externas al corpus es una limitación documentada."
   - icon: 🛡️
     title: "Evaluación por fuente y rechazo OOD"
-    details: "Evaluación con fuentes retenidas (Leave-One-Source-Out) y detector fuera de distribución por distancia de Mahalanobis relativa para no emitir diagnósticos sobre imágenes ajenas al entrenamiento."
+    details: "Evaluación con fuentes retenidas (Leave-One-Source-Out), detector fuera de distribución por distancia de Mahalanobis relativa y filtro de hoja de maíz para no emitir diagnósticos sobre imágenes ajenas."
 ---
 
 <div class="dm-kpi-banner">
@@ -101,7 +101,7 @@ El proyecto sigue el ciclo **CRISP-DM**:
 flowchart LR
     A["📸 Captura en Campo<br>(Visor con recorte al marco guía)"] --> B["⚙️ Preprocesamiento<br>(224×224 px, normalización)"]
     B --> C["🧠 Inferencia Edge TFLite<br>(EfficientNet-Lite0 Int8)"]
-    C --> D{"🛡️ Rechazo<br>OOD Mahalanobis relativa,<br>confianza o margen bajos"}
+    C --> D{"🛡️ Rechazo<br>filtro de hoja, Mahalanobis relativa,<br>confianza o margen bajos"}
     D -- "Fuera de dominio" --> E["⚠️ Imagen no reconocida<br>(no se guarda)"]
     D -- "Válida" --> F["✅ Diagnóstico + Recomendación<br>(Persistencia SQLite Local)"]
 ```

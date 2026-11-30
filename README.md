@@ -1,4 +1,4 @@
-# DoctorMaiz - Detección de Enfermedades, Plagas y Deficiencias Nutricionales en Cultivos de Maíz
+# DoctorMaíz - Detección de Enfermedades, Plagas y Deficiencias Nutricionales en Cultivos de Maíz
 
 > **Clasificación mediante Deep Learning en Dispositivos Móviles (Edge AI Offline)**
 
@@ -6,7 +6,7 @@
 
 ## Descripción
 
-DoctorMaiz es un sistema de clasificación de enfermedades foliares, plagas y deficiencias nutricionales en cultivos de maíz, pensado para pequeños agricultores de subsistencia en zonas rurales sin conectividad. Utiliza un modelo de Deep Learning cuantizado (TensorFlow Lite Int8) embebido en una aplicación Android que clasifica sin conexión.
+DoctorMaíz es un sistema de clasificación de enfermedades foliares, plagas y deficiencias nutricionales en cultivos de maíz, pensado para pequeños agricultores de subsistencia en zonas rurales sin conectividad. Utiliza un modelo de Deep Learning cuantizado (TensorFlow Lite Int8) embebido en una aplicación Android que clasifica sin conexión.
 
 Este repositorio contiene el pipeline de datos, entrenamiento, evaluación, interpretabilidad y exportación. La aplicación móvil vive en [`maize-doctor-app`](https://github.com/Edenilson-Molina/maize-doctor-app), el backend opcional en [`maize-doctor-api`](https://github.com/daiv05/maize-doctor-api) y el segmentador de hoja en [`maize-doctor-segmenter-leaf`](https://github.com/abner-rivas/maize-doctor-segmenter-leaf).
 
@@ -43,7 +43,7 @@ La distancia entre el protocolo estratificado y la CV agrupada muestra una brech
 
 **Equidad.** Sobre el checkpoint de agosto, macro F1 de 0.9215 en campo real y 0.9423 en laboratorio; la prueba de atajos marca `shortcut_detected=true` (la accuracy cae de 0.9791 a 0.4225 al ocultar la periferia de la imagen). Detalle y limitaciones en [docs/es/resultados/generalizacion.md](docs/es/resultados/generalizacion.md).
 
-**Fotos de campo externas.** En 97 fotos propias ajenas al corpus (`Imagenes/`, no versionadas) el modelo oficial acierta 41 (42 %) y el detector fuera de dominio rechaza 49. Es la limitación principal: la generalización fuera de las fuentes de entrenamiento es mucho menor que la del test estratificado (ver [validación agrupada por fuente](docs/es/resultados/generalizacion.md#benchmark-source-grouped)).
+**Fotos de campo externas.** En 97 fotos ajenas al corpus (`Imagenes/`, no versionadas) el modelo oficial acierta 41 (42 %) y las reglas de rechazo detienen 56, entre ellas 42 de las 56 que habría diagnosticado mal. Es la limitación principal: la generalización fuera de las fuentes de entrenamiento es mucho menor que la del test estratificado (ver [validación agrupada por fuente](docs/es/resultados/generalizacion.md#benchmark-source-grouped)).
 
 **Alcance: clase, no severidad.** El clasificador dice qué tiene la hoja, pero no cuánto. Nunca se entrenó para medir el grado de daño y la razón es que las imágenes de `data/clean/` vienen etiquetadas por clase, sin ninguna anotación de severidad. Ponérsela no sería limpiar datos, sino sentar a un fitopatólogo a calificar imagen por imagen con la escala que corresponda a cada patógeno; y aun así, repartir en tres grados las clases más pequeñas (621 a 938 imágenes en las deficiencias nutricionales, 106 de campo en la roya común) dejaría celdas con pocos cientos de imágenes o menos. La app cubre el hueco de otra manera, mostrando los niveles del catálogo de severidad reescritos en lenguaje llano para que el agricultor compare su hoja y decida, sin que el sistema afirme un nivel que no midió.
 
@@ -86,7 +86,7 @@ Los conteos de la tabla corresponden a la materialización vigente: **33 437 arc
 | Tamaño del modelo (post Int8) | ≤ 20 MB | 3.74 MB (`efficientnet_lite0`) |
 | Latencia (preprocesado + inferencia) | ≤ 300 ms/imagen | Medianas de 98 ms de preprocesado (p95 279 ms) y 23 ms de inferencia en Dimensity 7030 |
 | Dispositivo objetivo | Android ≥ 4 GB RAM, Snapdragon 6xx | Probado en un Motorola edge 40 neo (Dimensity 7030) |
-| Arquitectura desplegada | - | `efficientnet_lite0` `20260921_204608` Int8, dos salidas (logits + features); umbral OOD 106.37 |
+| Arquitectura desplegada | - | `efficientnet_lite0` `20260921_204608` Int8, tres salidas (logits, features y bloque 5); umbral OOD 106.37 y filtro de hoja de maíz |
 
 ---
 
@@ -107,7 +107,7 @@ El proyecto avanza en fases iterativas siguiendo el marco **CRISP-DM**:
 3. **Preparación**: limpieza, estandarización (224x224 px), deduplicación, augmentation
 4. **Modelado**: baselines para comparar barato, luego pipeline principal con optimización bayesiana
 5. **Evaluación**: Macro F1 ≥ 0.85 en conjunto independiente, validación cruzada y auditoría de equidad
-6. **Despliegue**: TFLite Int8 en la app Android, con detector fuera de dominio
+6. **Despliegue**: TFLite Int8 en la app Android, con detector fuera de dominio y filtro de hoja de maíz
 
 ---
 
@@ -122,7 +122,7 @@ Guía de instalación local (venv, `.env`, dataset) en [LOCAL.md](LOCAL.md).
 
 ### Del checkpoint al teléfono
 
-`export.py` convierte el `best.pth` a ONNX y TFLite, validando paridad numérica entre runtimes. El modelo se envuelve en `FeatureExposedModel` para exponer **dos salidas**: los logits y las features pooled que alimentan el detector fuera de dominio. `compute_ood_stats.py` calcula, sobre las features normalizadas a norma L2 y proyectadas con PCA (182 componentes, 99.01 % de varianza), los centroides, la covarianza y el umbral de la distancia de Mahalanobis relativa que la app usa para rechazar imágenes fuera de dominio. Para el modelo oficial el umbral es 106.37 (percentil 95 de validación, 5 de 5 imágenes sintéticas rechazadas, 3.8 % de falsos rechazos sobre 500 de test). `sync_mobile_model.py` copia el trío `.tflite` + `labels.json` + `ood_stats.json` a la app y verifica el SHA-256 de la copia del modelo contra el registrado en `export_summary`.
+`export.py` convierte el `best.pth` a ONNX y TFLite, validando paridad numérica entre runtimes. Para la app se exporta con `--gate-block 5`, que expone **tres salidas**: los logits, las features pooled que alimentan el detector fuera de dominio y las features del bloque 5 que alimentan el filtro de hoja. `compute_ood_stats.py` calcula, sobre las features normalizadas a norma L2 y proyectadas con PCA (182 componentes, 99.01 % de varianza), los centroides, la covarianza y el umbral de la distancia de Mahalanobis relativa que la app usa para rechazar imágenes fuera de dominio. Para el modelo oficial el umbral es 106.37 (percentil 95 de validación, 5 de 5 imágenes sintéticas rechazadas, 3.8 % de falsos rechazos sobre 500 de test). `train_leaf_gate.py` ajusta sobre las salidas del `.tflite` una regresión logística que separa hojas de maíz de imágenes ajenas, descargadas con `download_gate_negatives.py`, y escribe `leaf_gate.json`. Con las tres reglas se rechaza en promedio el 98.2 % de las imágenes ajenas reservadas y el 5.1 % del test (ver [Evaluación del detector OOD](docs/es/experimentos/ood-evaluacion.md)). `sync_mobile_model.py` copia `.tflite`, `labels.json`, `ood_stats.json` y `leaf_gate.json` a la app y verifica el SHA-256 del modelo contra el registrado en `export_summary` y en `leaf_gate.json`.
 
 | Arquitectura | TFLite FP32 | TFLite int8 | Reducción |
 |---|:---:|:---:|:---:|
@@ -182,9 +182,11 @@ make evaluate-ensemble [MODELS=<lista>]                      # voto suave sobre 
 make cross-validate [MODEL=<nombre> K_FOLDS=<n>]             # alias: make kfold
 make fairness-report [MODEL=<nombre> CHECKPOINT=<ruta>]      # equidad + Grad-CAM + test de atajos
 
-make export-main [EXPORT_FORMATS=onnx,tflite QUANTIZE=int8]
+make export-main [EXPORT_FORMATS=onnx,tflite QUANTIZE=int8 GATE_BLOCK=5]
 make compute-ood-stats [MAIN_MODELS=<nombre> RUN=<id> PERCENTILE=<p> NUM_WORKERS=<n>]
 make eval-export-main [EXPORT_FORMATS=tflite QUANTIZE=int8]  # mide el exportado sobre test completo
+make download-gate-negatives                                  # imagenes ajenas al maiz
+make train-leaf-gate RUN_DIR=<dir> SPLITS_DIR=<dir>           # filtro de hoja sobre el .tflite
 make sync-mobile-model RUN_DIR=<dir> DEST=<dir de la app>
 
 make predict IMAGE=<ruta> [MODEL=ensemble TOP_K=4]           # predicción rápida (MODEL por defecto: efficientnet_b0; ensemble = voto suave)
@@ -315,8 +317,11 @@ Documentación completa construida con VitePress (`npm install && npm run docs:d
 
 ## Licencia
 
-El código de este repositorio se distribuye bajo la licencia MIT. Ver [LICENSE](LICENSE).
+Código propiedad de la Universidad de El Salvador, bajo licencia propietaria (todos los derechos reservados). Ver [LICENSE](LICENSE). Para adquirirlo se debe presentar una solicitud formal a la Escuela de Ingeniería de Sistemas Informáticos.
 
-La licencia MIT cubre **el código, no los datos**. Las fuentes consolidadas conservan sus licencias originales, varias de ellas más restrictivas. Cualquier redistribución del corpus, de los splits o de artefactos derivados queda sujeta a esos términos, no a MIT. La licencia declarada de cada fuente está en su página individual y la auditoría bibliográfica señala qué metadatos faltan verificar.
+La licencia cubre **el código y la documentación propios, no los datos ni los modelos**:
+
+- Las fuentes de datos y las imágenes incluidas conservan sus licencias. Ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Los modelos entrenados y sus exportaciones se rigen por CC BY-NC-SA 4.0. Ver [MODEL_LICENSE.md](MODEL_LICENSE.md).
 
 Proyecto académico desarrollado en la Universidad de El Salvador.
