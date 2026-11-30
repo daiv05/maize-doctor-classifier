@@ -7,7 +7,8 @@ Uso:
     modal run scripts/modal/export.py::export_main --models "efficientnet_b0"
     modal run scripts/modal/export.py::export_main --models "shufflenet_v2_x1_0" \
         --formats "onnx,tflite"
-    modal run scripts/modal/export.py::export_main --formats "tflite" --quantize "int8"
+    modal run scripts/modal/export.py::export_main --formats "tflite" --quantize "int8" \
+        --gate-block 5
     modal run scripts/modal/export.py::evaluate_export_main --formats "onnx,tflite"
 Requiere: `pip install -e ".[cloud]"`, `modal setup`, y el secret:
     modal secret create hf HF_TOKEN=hf_xxx
@@ -58,6 +59,7 @@ def export_main(
     checkpoint: str = "",
     formats: str = "onnx",
     quantize: str = "",
+    gate_block: int = -1,
     splits_dir: str = "",
     tolerance: float = 0.0,
     min_agreement_rate: float = 0.0,
@@ -73,6 +75,7 @@ def export_main(
     @param {str} checkpoint Ruta explicita a un checkpoint .pth (ignora run si se pasa).
     @param {str} formats Formatos a exportar, CSV (ej: "onnx,tflite").
     @param {str} quantize Cuantizacion: "int8" o vacio para FP32.
+    @param {int} gate_block Etapa expuesta como tercera salida; -1 no la expone.
     @param {str} splits_dir Directorio con test.csv; vacio usa el de summary.json.
     @param {float} tolerance Tolerancia de paridad; 0.0 usa el default del script.
     @param {float} min_agreement_rate Acuerdo minimo; 0.0 usa el default del script.
@@ -95,6 +98,8 @@ def export_main(
     ]
     if quantize:
         args += ["--quantize", quantize]
+    if gate_block >= 0:
+        args += ["--gate-block", str(gate_block)]
     if run:
         args += ["--run", run]
     if checkpoint:

@@ -80,3 +80,42 @@ class FeatureExposedModel(nn.Module):
         pooled = x.mean([2, 3])
         logits = self.model.fc(pooled)
         return logits, pooled
+
+
+class GateFeatureModel(nn.Module):
+    """
+    Envuelve un EfficientNet de timm para que su forward retorne
+    `(logits, pooled_features, block_features)`.
+
+    `block_features` es la salida de la etapa `block_index` promediada en las dimensiones
+    espaciales. Alimenta el filtro de hoja de maiz: las etapas intermedias conservan
+    informacion que distingue imagenes ajenas al cultivo y que la penultima capa pierde.
+
+    @param {nn.Module} model EfficientNet de timm en el que existe `blocks`.
+    @param {str} model_name Nombre del modelo en el registry.
+    @param {int} block_index Etapa de `blocks` que se expone.
+    @throws {ValueError} Si el modelo no es un EfficientNet de timm o no tiene esa etapa.
+    """
+
+    def __init__(self, model: nn.Module, model_name: str, block_index: int = 5) -> None:
+        super().__init__()
+        required = ("conv_stem", "bn1", "blocks", "conv_head", "bn2")
+        if not all(hasattr(model, name) for name in required):
+            raise ValueError(f"{model_name} no expone las etapas de un EfficientNet de timm")
+        if not 0 <= block_index < len(model.blocks):
+            raise ValueError(f"{model_name} no tiene la etapa {block_index}")
+        self.model = model
+        self.model_name = model_name
+        self.block_index = block_index
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        x = self.model.bn1(self.model.conv_stem(x))
+        block_features = None
+        for index, stage in enumerate(self.model.blocks):
+            x = stage(x)
+            if index == self.block_index:
+                block_features = x.mean(dim=(2, 3))
+        x = self.model.bn2(self.model.conv_head(x))
+        pooled_features = self.model.forward_head(x, pre_logits=True)
+        logits = self.model.forward_head(x)
+        return logits, pooled_features, block_features
