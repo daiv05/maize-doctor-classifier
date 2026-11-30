@@ -1,0 +1,295 @@
+\documentclass[12pt,letterpaper]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{url}
+\usepackage{xurl}
+\urlstyle{tt}
+\usepackage[hidelinks]{hyperref}
+\usepackage[document]{ragged2e}
+
+\sloppy
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\contentsname}{\'Indice General}
+\renewcommand{\listtablename}{\'Indice de Tablas}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename\ \thechapter}}
+  {1ex}
+  {\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{10pt}{20pt}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+% Portada (formato institucional UES)
+% ---------------------------------------------------------------
+\begin{titlepage}
+\centering
+{\normalsize\bfseries UNIVERSIDAD DE EL SALVADOR\par}
+\vspace{0.3cm}
+{\normalsize\bfseries FACULTAD DE INGENIER\'IA Y ARQUITECTURA\par}
+\vspace{0.3cm}
+{\normalsize\bfseries ESCUELA DE INGENIER\'IA DE SISTEMAS INFORM\'ATICOS\par}
+\vspace{0.6cm}
+\includegraphics[width=0.22\linewidth]{images/logo_ues.png}\par
+\vspace{0.6cm}
+{\normalsize\bfseries CURSO DE ESPECIALIZACI\'ON EN MACHINE LEARNING\par}
+\vspace{0.6cm}
+{\normalsize\bfseries MANUAL T\'ECNICO DEL PIPELINE DE CLASIFICACI\'ON DE ENFERMEDADES, PLAGAS Y DEFICIENCIAS EN HOJAS DE MA\'IZ (DOCTOR MA\'IZ -- CLASIFICADOR)\par}
+\vspace{0.8cm}
+{\small PRESENTADO POR:\par}
+\vspace{0.3cm}
+{\normalsize\bfseries JOS\'IAS ABNER RIVAS FUENTES -- RF20010\par}
+\vspace{0.15cm}
+{\normalsize\bfseries DAVID ALEJANDRO DERAS CERROS -- DC19019\par}
+\vspace{0.15cm}
+{\normalsize\bfseries ELMER EDENILSON ROSALES MOLINA -- RM20001\par}
+\vspace{0.8cm}
+{\small REPOSITORIO:\par}
+\vspace{0.15cm}
+{\small\texttt{maize-doctor-classifier} (v0.1.0)\par}
+\vfill
+{\small SAN SALVADOR, EL SALVADOR\par}
+{\small NOVIEMBRE DE 2026\par}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+\listoftables
+\newpage
+
+% ---------------------------------------------------------------
+\chapter{Prop\'osito, Alcance y Configuraci\'on del Entorno}
+% ---------------------------------------------------------------
+
+\section{Prop\'osito y Objetivos}
+\begin{itemize}
+\item Documentar la arquitectura del c\'odigo, los contratos de datos y las reglas de partici\'on del repositorio \texttt{maize-doctor-classifier}.
+\item Explicar los flujos de entrenamiento, la detecci\'on fuera de dominio (OOD), la explicabilidad post-hoc y la exportaci\'on m\'ovil a TensorFlow Lite \texttt{int8}.
+\item Servir como referencia operativa para mantener, auditar, reentrenar y promover el modelo oficial del sistema Doctor Ma\'iz sin introducir fugas de datos ni romper la compatibilidad con la aplicaci\'on Android.
+\end{itemize}
+
+\section{Requisitos de Sistema y Dependencias}
+El proyecto est\'a empaquetado como m\'odulo Python editable mediante \texttt{pyproject.toml} (\texttt{hatchling}) y exige \textbf{Python~$\ge$~3.11}. Las dependencias se organizan por extras opcionales seg\'un la tarea a ejecutar (Tabla~\ref{tab:extras_clasificador}).
+
+\begin{table}[H]
+\caption{Grupos de dependencias definidos en \texttt{pyproject.toml}}
+\label{tab:extras_clasificador}
+\centering
+\small
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Grupo / Extra} & \textbf{Paquetes principales} & \textbf{Uso operativo} \\
+\midrule
+Base (obligatorio) & \path{torch} (2.4--2.12), \path{torchvision}, \path{timm}, \path{Pillow}, \path{pandas}, \path{scikit-learn}, \path{opencv-python-headless} & Carga determinista, modelos, entrenamiento, m\'etricas y evaluaci\'on. \\
+\texttt{dev} & \texttt{pytest}, \texttt{ruff}, \texttt{pyright}, \texttt{optuna}, \texttt{matplotlib}, \texttt{seaborn} & Pruebas unitarias, an\'alisis est\'atico, cuadernos y ajuste. \\
+\texttt{cloud} & \texttt{modal}, \texttt{huggingface\_hub}, \texttt{gdown} & Descarga de corpus por shards y ejecuci\'on en GPU remota. \\
+\texttt{xai} & \texttt{lime}, \texttt{shap}, \texttt{scikit-image} & Explicabilidad visual, fidelidad y comparaci\'on post-hoc. \\
+\texttt{tuning} & \texttt{optuna}, \texttt{optuna-dashboard} & B\'usqueda bayesiana formal de hiperpar\'ametros. \\
+\texttt{export} & \texttt{onnx}, \texttt{onnxruntime}, \texttt{onnxscript}, \texttt{litert-torch}, \texttt{ai-edge-litert} & Exportaci\'on ONNX/TFLite \texttt{int8} (TFLite soportado en Linux). \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\paragraph{Nota sobre dependencias de exportaci\'on.} Instalar el extra \texttt{export} fija \texttt{typing-extensions} a \texttt{4.12.2} por una restricci\'on transitiva de \texttt{xdsl} (dependencia de \texttt{litert-torch}). Esto no afecta a la exportaci\'on ni al entrenamiento, aunque requiere reinstalar \texttt{typing-extensions>=4.14} si se utiliza \texttt{jupyter\_client} en el mismo entorno.
+
+% ---------------------------------------------------------------
+\chapter{Arquitectura del C\'odigo y Contratos de Datos}
+% ---------------------------------------------------------------
+
+\section{Estructura del Repositorio}
+El c\'odigo fuente se separa estrictamente de la configuraci\'on de dominio, los scripts ejecutables y las pruebas automatizadas (Tabla~\ref{tab:estructura_clasificador}).
+
+\begin{table}[H]
+\caption{Organizaci\'on de directorios principales en \texttt{maize-doctor-classifier}}
+\label{tab:estructura_clasificador}
+\centering
+\small
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Directorio / Archivo} & \textbf{Responsabilidad} \\
+\midrule
+\path{config/dataset.yaml} & Fuente \'unica de verdad para las 9 clases, \texttt{target\_size} ($224\times 224$), semilla (\texttt{42}), umbrales de augmentaci\'on y perfil \texttt{baseline}. \\
+\path{config/dataset_exclusions.csv} & Registro auditable de exclusiones (ej.\ 8 archivos con contenido id\'entico y etiquetas contradictorias). \\
+\path{src/data/} & Carga unificada (\path{load_and_normalize_image}), construcci\'on de \texttt{CornDataset}, transformaciones y contratos de identidad. \\
+\path{src/models/} & Registro central de arquitecturas (\texttt{MODEL\_REGISTRY}) sobre \texttt{timm}. \\
+\path{src/training/} & Bucle de entrenamiento, p\'erdida ponderada, contratos de runs (\texttt{runs.py}), HPO, LOSO y multiseed. \\
+\path{src/explainability/} & Implementaciones de Grad-CAM, LIME, SHAP, fidelidad y evidencia de augmentaci\'on. \\
+\path{src/export/} & Exportaci\'on ONNX/TFLite, validaci\'on de paridad num\'erica y evaluaci\'on completa del artefacto exportado. \\
+\path{scripts/pipeline/} & Puntos de entrada CLI para splits, entrenamiento, explicabilidad, OOD, exportaci\'on y promoci\'on. \\
+\path{scripts/modal/} & Plano de control remoto en GPU de Modal (\texttt{\_common.py}, \texttt{train.py}, \texttt{export.py}, \texttt{explain.py}). \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\section{Taxonom\'ia de Clases y Desbalance del Corpus}
+El modelo clasifica cada imagen en nueve categor\'ias mutuamente excluyentes definidas en \texttt{config/dataset.yaml -> dataset.classes}, cuyo orden fija de manera determinista el mapeo \texttt{class\_to\_idx} (Tabla~\ref{tab:clases_clasificador}).
+
+\begin{table}[H]
+\caption{Clases del clasificador y proporci\'on frente a la clase mayoritaria (\texttt{healthy})}
+\label{tab:clases_clasificador}
+\centering
+\small
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Identificador} & \textbf{Ratio de desbalance} & \textbf{Pipeline de augmentaci\'on} \\
+\midrule
+\path{healthy} & 1.0x (mayoritaria) & Est\'andar (\texttt{RandomRotation} $15^\circ$, \texttt{ColorJitter} 0.1). \\
+\path{northern_corn_leaf_blight} & $< 4.0$x & Est\'andar. \\
+\path{lethal_necrosis} & $< 4.0$x & Est\'andar. \\
+\path{fall_armyworm} & $< 4.0$x & Est\'andar. \\
+\path{common_rust} & 3.9x & Est\'andar (bajo umbral estricto $> 4.0$). \\
+\path{gray_leaf_spot} & 4.5x & Extendida (\texttt{RandomRotation} $30^\circ$, \texttt{ColorJitter} fuerte). \\
+\path{phosphorus_deficiency} & 9.3x & Extendida (minoritaria). \\
+\path{nitrogen_deficiency} & 10.3x & Extendida (minoritaria). \\
+\path{potassium_deficiency} & 14.1x & Extendida (minoritaria). \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\section{Inmutabilidad de Fuentes y Contratos de Partici\'on}
+El corpus fuente vive en \texttt{clean/<clase>/\{lab,real\}/} (33\,429 muestras elegibles tras la ampliaci\'on de agosto de 2026) y se distribuye en Hugging Face Datasets Hub mediante \textit{shards} \texttt{clean-<NNNNN>.tar} de $\sim$800~MB. Las reglas no negociables del pipeline de datos son:
+\begin{enumerate}
+\item \textbf{Identidad determinista:} \texttt{sample\_id = SHA256(ruta\_relativa\_normalizada\_UTF8)}. El hash de contenido se calcula durante la preparaci\'on de splits, nunca dentro de \texttt{CornDataset.\_\_getitem\_\_}.
+\item \textbf{Partici\'on estratificada (\texttt{seed\_42}):} generada por \texttt{create\_splits.py} con 23\,400 muestras de entrenamiento, 5\,014 de validaci\'on y 5\,015 de prueba, garantizando solapamiento cero de \texttt{sample\_id}, SHA-256 y \texttt{effective\_group\_id}.
+\item \textbf{Benchmark agrupado por fuente (\texttt{seed\_42\_source\_grouped}):} partici\'on separada con \texttt{--group-by-source} para evaluar transferencia entre fuentes sin contaminar las cifras del protocolo estratificado.
+\item \textbf{\'Unico punto de decodificaci\'on:} toda lectura de imagen pasa por \texttt{load\_and\_normalize\_image()} (\texttt{src/data/loader.py}), aplicando orientaci\'on EXIF y conversi\'on RGB. Si una muestra falla al cargar, \texttt{CornDataset} lanza un error trazable; nunca la sustituye silenciosamente.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\chapter{Entrenamiento, Contratos de Runs y C\'omputo en Modal}
+% ---------------------------------------------------------------
+
+\section{Pipeline de Baselines vs.\ Pipeline Principal}
+El repositorio distingue dos flujos sobre la misma infraestructura de datos:
+\begin{itemize}
+\item \textbf{Baselines (\texttt{train\_baselines.py}):} entrenamiento r\'apido sobre el subconjunto balanceado (\texttt{seed\_42\_baseline}, tope de 1\,500 im\'agenes/clase) usando \texttt{WeightedRandomSampler} para comparar arquitecturas ligeras (\texttt{efficientnet\_b0}, \texttt{efficientnet\_lite0}, \texttt{shufflenet\_v2\_x1\_0}, \texttt{mobilenet\_v3\_large}, \texttt{fastvit\_t8}, \texttt{ghostnetv2\_100}, entre otras).
+\item \textbf{Pipeline Principal (\texttt{train.py}):} entrena sobre el corpus completo (\texttt{outputs/splits/seed\_42}, 33\,429 muestras) con p\'erdida ponderada \texttt{sqrt\_inverse} y \textit{label smoothing}, calendario de tasa de aprendizaje coseno con 3 \'epocas de calentamiento lineal, \textit{early stopping} (paciencia de 8 \'epocas sobre Macro~$F_1$ de validaci\'on) y \textit{gradient clipping}. El \texttt{WeightedRandomSampler} permanece desactivado para evitar doble compensaci\'on junto con la p\'erdida ponderada.
+\end{itemize}
+
+\section{Contratos de Runs (\texttt{src/training/runs.py})}
+Cada ejecuci\'on escribe sus artefactos en \texttt{outputs/<pipeline>/<modelo>/<run\_id>/} y registra su estado en \texttt{summary.json} (\texttt{schema\_version=1}), junto con \texttt{training\_state.json}, \texttt{history.csv}, \texttt{predictions.csv}, \texttt{test\_calibration.json}, \texttt{test\_by\_environment.csv} y el puntero \texttt{latest.json}. El contrato fija:
+\begin{itemize}
+\item Arquitectura efectiva, hiperpar\'ametros, bandera CLAHE y mapeo exacto \texttt{class\_to\_idx}.
+\item Fingerprint SHA-256 de los splits consumidos (\texttt{split\_manifest\_sha256}).
+\item Mejor \'epoca y SHA-256 verificable de \texttt{best.pth}.
+\end{itemize}
+Los consumidores deben utilizar \texttt{load\_validated\_run()}; cualquier artefacto heredado sin \texttt{schema\_version} es rechazado hasta ser migrado mediante \texttt{scripts/pipeline/migrate\_run.py}.
+
+\section{Infraestructura en Modal (\texttt{scripts/modal/})}
+La ejecuci\'on remota utiliza GPU NVIDIA A10G en Modal con tres vol\'umenes persistentes: \texttt{corn-clean} (\texttt{/data}), \texttt{corn-clean-segmented} (\texttt{/data\_segmented}) y \texttt{corn-outputs} (\texttt{/outputs}). El c\'odigo fuente (\texttt{src/}, \texttt{scripts/}, \texttt{config/}, \texttt{pyproject.toml}) se sincroniza en la imagen en cada invocaci\'on, mientras que el dataset se siembra una sola vez desde Hugging Face mediante \texttt{make modal-seed}.
+
+% ---------------------------------------------------------------
+\chapter{Detecci\'on OOD, Filtro de Hoja y Explicabilidad}
+% ---------------------------------------------------------------
+
+\section{Detecci\'on Fuera de Dominio (OOD) y Filtro de Hoja}
+Para evitar diagn\'osticos seguros sobre im\'agenes ajenas al cultivo o fuera de distribuci\'on, el pipeline genera dos artefactos complementarios junto al modelo exportado:
+\begin{enumerate}
+\item \textbf{Relative Mahalanobis Distance (\texttt{ood\_stats.json}, \texttt{schema\_version=4}):} calculado con \texttt{compute\_ood\_stats.py} sobre \textit{features} \textit{pooled} normalizadas con L2 y reducidas mediante PCA al 99\,\% de varianza explicada ($1280 \to 182$ dimensiones). El umbral corresponde al percentil 95 sobre validaci\'on (\texttt{106.37}), rechazando el 3.8\,\% de una muestra de 500 im\'agenes de prueba y todas las sondas sint\'eticas (negro, blanco, gris, ruido, azul).
+\item \textbf{Filtro de hoja (\texttt{leaf\_gate.json}):} regresi\'on log\'istica entrenada sobre las \textit{features} L2-normalizadas del bloque~5 de EfficientNet-Lite0 para separar hojas de ma\'iz de objetos, suelo, personas y otras especies, con umbral fijado al percentil 99 de validaci\'on (rechaza en promedio el 98\,\% de las im\'agenes ajenas reservadas).
+\end{enumerate}
+
+\section{Explicabilidad Post-Hoc}
+La explicabilidad est\'a desacoplada del entrenamiento y se ejecuta mediante \path{scripts/pipeline/explain.py} sobre runs validados con cinco subcomandos:
+\begin{itemize}
+\item \texttt{visual}: mapas por imagen combinando LIME y Grad-CAM.
+\item \texttt{fidelity}: m\'etricas de fidelidad agregadas por clase.
+\item \texttt{errors}: inspecci\'on dirigida a errores (\texttt{label != pred\_label}) a partir de \texttt{predictions.csv}.
+\item \texttt{compare} y \texttt{global}: exclusivos del pipeline principal; comparan LIME, SHAP y Grad-CAM y construyen perfiles globales SHAP por clase.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\chapter{Exportaci\'on M\'ovil, Paridad y Operaci\'on}
+% ---------------------------------------------------------------
+
+\section{Exportaci\'on a ONNX y TFLite \texttt{int8}}
+La conversi\'on para despliegue se centraliza en \texttt{src/export/} y \texttt{scripts/pipeline/export.py}. Sus garant\'ias t\'ecnicas son:
+\begin{itemize}
+\item \textbf{TFLite v\'ia \texttt{litert-torch}:} genera \texttt{model\_int8.tflite} con tres salidas contractuales: \texttt{logits} $[1, N]$, \texttt{features pooled} $[1, 1280]$ y \texttt{features} del bloque~5 $[1, 192]$.
+\item \textbf{ONNX consolidado:} \texttt{\_consolidate\_single\_file()} fusiona los pesos externos en un \'unico \texttt{.onnx} autocontenido.
+\item \textbf{Paridad y evaluaci\'on completa:} \texttt{export.py} verifica paridad num\'erica sobre $\sim$30 muestras, mientras que \texttt{evaluate\_export.py} ejecuta el artefacto exportado sobre todo el split \texttt{test} (5\,015 im\'agenes) exigiendo una ca\'ida de Macro~$F_1 \le 0.01$.
+\end{itemize}
+
+El modelo oficial vigente corresponde al run \texttt{20260921\_204608} (\textbf{EfficientNet-Lite0}), cuyas m\'etricas en prueba completa se resumen en la Tabla~\ref{tab:modelo_oficial_clasificador}.
+
+\begin{table}[H]
+\caption{M\'etricas del modelo oficial (\texttt{20260921\_204608}) sobre el split de prueba completo ($n = 5\,015$)}
+\label{tab:modelo_oficial_clasificador}
+\centering
+\small
+\begin{singlespace}
+\begin{tabular}{lcc}
+\toprule
+\textbf{M\'etrica} & \textbf{PyTorch FP32} & \textbf{TFLite \texttt{int8} (3.74~MB)} \\
+\midrule
+Exactitud (Accuracy) & 0.9781 & 0.9787 \\
+Macro~$F_1$ & 0.9480 & 0.9489 \\
+Acuerdo FP32 vs.\ \texttt{int8} & \multicolumn{2}{c}{99.74\,\%} \\
+\bottomrule
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+\section{Sincronizaci\'on hacia la App y Comandos Frecuentes}
+Para promover un modelo entrenado hacia \texttt{doctorapp/assets/model/}, los archivos \texttt{model\_int8.tflite}, \texttt{labels.json}, \texttt{ood\_stats.json} y \texttt{leaf\_gate.json} deben copiarse siempre en bloque mediante \texttt{sync\_mobile\_model}, evitando desalineaciones silenciosas entre pesos y etiquetas. La Tabla~\ref{tab:comandos_clasificador} resume los comandos operativos principales.
+
+\begin{table}[H]
+\caption{Comandos frecuentes de operaci\'on (\texttt{Makefile})}
+\label{tab:comandos_clasificador}
+\centering
+\small
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Comando} & \textbf{Prop\'osito} \\
+\midrule
+\path{make install} & Instala dependencias de desarrollo, XAI, nube y ajuste. \\
+\path{make splits} & Genera \path{outputs/splits/seed_42/} con auditor\'ia SHA-256. \\
+\path{make modal-seed && make modal-splits} & Pobla el volumen \texttt{corn-clean} en Modal y crea particiones remotas. \\
+\path{make modal-train-main} & Entrena los modelos principales (\texttt{MAIN\_MODELS}) en GPU A10G. \\
+\path{make export-main EXPORT_FORMATS=onnx,tflite QUANTIZE=int8} & Exporta a ONNX y TFLite \texttt{int8} con validaci\'on de paridad. \\
+\path{make eval-export-main} & Mide accuracy y Macro~$F_1$ del artefacto exportado sobre todo \texttt{test}. \\
+\path{make compute-ood-stats RUN=<run_id>} & Calcula PCA y estad\'isticas RMD (\texttt{ood\_stats.json}). \\
+\path{make check} & Ejecuta \texttt{ruff}, \texttt{pyright} y la suite completa de \texttt{pytest}. \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\end{document}
