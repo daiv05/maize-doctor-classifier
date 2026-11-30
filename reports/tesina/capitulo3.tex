@@ -35,7 +35,7 @@ La aplicaci\'on Android \textbf{DoctorMa\'iz} se construy\'o para operar de form
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \textbf{Plataforma y compilaci\'on:} compatible desde Android 8.0 (API 26), desarrollada con Expo 57, React Native 0.86 y TypeScript 6.0, compilada con Gradle y R8 para arquitecturas ARM de 32 y 64 bits y evaluada en Android 15.
 \item \textbf{Motor nativo y preprocesado:} ejecuci\'on del modelo Int8 mediante \texttt{react-native-fast-tflite} sobre Nitro Modules en C++ (evitando el puente as\'incrono de JavaScript) y reescalado fiel en memoria con Skia 2.6.
-\item \textbf{Verificaci\'on de contrato:} al iniciar, la aplicaci\'on valida el tensor de entrada $[1,3,224,224]$ y la doble salida del binario antes de habilitar la c\'amara.
+\item \textbf{Verificaci\'on de contrato:} al iniciar, la aplicaci\'on valida el tensor de entrada $[1,3,224,224]$ y las tres salidas del binario antes de habilitar la c\'amara.
 \end{itemize}
 
 La Figura~\ref{fig:flujo_diagnostico_movil} sintetiza el flujo de diagn\'ostico local sin conexi\'on, la Tabla~\ref{tab:artefactos_movil_c4} detalla los artefactos empaquetados en el dispositivo y la Tabla~\ref{tab:capacidades_movil_c4} clasifica los m\'odulos construidos seg\'un disponibilidad de red; el recorrido visual de pantallas se presenta en el Anexo~A.
@@ -99,8 +99,9 @@ La Figura~\ref{fig:flujo_diagnostico_movil} sintetiza el flujo de diagn\'ostico 
 \toprule
 \textbf{Componente alojado} & \textbf{Tama\~no y formato} & \textbf{Funci\'on dentro del dispositivo} \\
 \midrule
-Modelo neuronal Int8 & Binario TFLite de 3.74~MB & Clasificaci\'on local en 9 clases (entrada $[1,3,224,224]$ y doble salida: 9 logits y 1,280 caracter\'isticas). \\
+Modelo neuronal Int8 & Binario TFLite de 3.74~MB & Clasificaci\'on local en 9 clases (entrada $[1,3,224,224]$ y triple salida: 9 logits, 1,280 caracter\'isticas y 192 del bloque 5). \\
 Estad\'isticas OOD & 1.61~MB en Base64 (\texttt{float32}) & Proyecci\'on PCA ($1{,}280\rightarrow182$), 9 centroides de clase, covarianzas invertidas y umbral $\tau=106.37$. \\
+Filtro de hoja & JSON con 192 pesos, sesgo y umbral & Rechazo de im\'agenes que no son hojas de ma\'iz. \\
 Cat\'alogo agron\'omico & 22.8~KB integrados en paquete & Descripci\'on de s\'intomas, manejo recomendado y gu\'ia visual de severidad en tres niveles. \\
 Base de datos local & WatermelonDB sobre SQLite (3 tablas) & Almacenamiento reactivo del historial geolocalizado de escaneos, correcciones y aportes pendientes. \\
 Medios y b\'oveda & Almac\'en privado y Android KeyStore & Fotograf\'ias comprimidas a 1,024~px JPEG (calidad 0.8), credenciales SHA-256, tokens JWT y cach\'e clim\'atica. \\
@@ -454,7 +455,7 @@ En la evaluaci\'on LOSO (\textit{leave-one-source-out}), el modelo se entren\'o 
 \FloatBarrier
 \subsection{Fotograf\'ias de Campo Externas}\label{sec:campo_externo}
 
-La prueba m\'as cercana al uso real consisti\'o en evaluar el modelo oficial con 97 fotograf\'ias de campo ajenas al corpus, organizadas por clase (Tabla~\ref{tab:campo_externo}). El modelo acert\'o 41 de ellas (42\%), lo que confirma la brecha observada en la validaci\'on por fuente. El detector OOD rechaz\'o 49, entre ellas 37 de las 56 que el modelo habr\'ia clasificado mal y 12 que habr\'ia acertado. En las 48 aceptadas hubo 29 aciertos (60.4\%) y 19 errores, por lo que la abstenci\'on reduce los diagn\'osticos err\'oneos que llegan al productor sin eliminarlos. El desempe\~no result\'o desigual entre clases: mancha gris y gusano cogollero se reconocieron en las 10 fotograf\'ias de cada una, mientras que ninguna de las 10 de necrosis letal fue clasificada correctamente.
+La prueba m\'as cercana al uso real consisti\'o en evaluar el modelo oficial con 97 fotograf\'ias de campo ajenas al corpus, organizadas por clase (Tabla~\ref{tab:campo_externo}). El modelo acert\'o 41 de ellas (42\%), lo que confirma la brecha observada en la validaci\'on por fuente. Las reglas de rechazo detuvieron 56, entre ellas 42 de las 56 que el modelo habr\'ia clasificado mal y 14 que habr\'ia acertado. En las 41 aceptadas hubo 27 aciertos (65.9\%) y 14 errores, por lo que la abstenci\'on reduce los diagn\'osticos err\'oneos que llegan al productor sin eliminarlos. El desempe\~no result\'o desigual entre clases: mancha gris y gusano cogollero se reconocieron en las 10 fotograf\'ias de cada una, mientras que ninguna de las 10 de necrosis letal fue clasificada correctamente.
 
 \begin{table}[H]
 \caption{Aciertos del modelo oficial en fotograf\'ias de campo externas, por clase}
@@ -593,7 +594,8 @@ Para verificar paridad num\'erica entre la aplicaci\'on y el servidor, se proces
 Por \'ultimo, la interfaz incorpora los elementos descritos en el Cap\'itulo~3 (cuyas pantallas y recorrido operativo se presentan en el Manual de Usuario del Anexo~A):
 \begin{enumerate}
 \item \textbf{Marco gu\'ia.} La aplicaci\'on recorta la captura al marco con un margen de 15\%. En el tel\'efono de prueba, la imagen pasa de 12.6 a 3.02 megap\'ixeles.
-\item \textbf{Detector OOD.} Cuando la puntuaci\'on supera el umbral de 106.37, la aplicaci\'on muestra \guillemotleft Imagen no reconocida\guillemotright. El detector rechaz\'o las cinco im\'agenes sint\'eticas de prueba (negro, blanco, gris, ruido y azul) y, por error, el 3.8\% de 500 im\'agenes de prueba v\'alidas.
+\item \textbf{Detector OOD.} Cuando la puntuaci\'on supera el umbral de 106.37, la aplicaci\'on muestra \guillemotleft Imagen no reconocida\guillemotright. El detector de distancia rechaz\'o las cinco im\'agenes sint\'eticas de prueba (negro, blanco, gris, ruido y azul) y, por error, el 3.8\% de 500 im\'agenes de prueba v\'alidas.
+\item \textbf{Filtro de hoja de ma\'iz.} Junto con las dem\'as reglas, rechaz\'o en promedio el 98.2\% de las im\'agenes ajenas reservadas de las trece categor\'ias y el 94.1\% en categor\'ias que no vio al ajustarse, con el arroz como caso m\'as d\'ebil (69.2\%). En la partici\'on de prueba del corpus el rechazo fue de 5.1\%, y en el tel\'efono se rechazaron 129 de 130 im\'agenes ajenas y 1 de 60 hojas de ma\'iz.
 \item \textbf{Aportes.} El productor puede guardar fotograf\'ias de su milpa para enviarlas cuando haya conexi\'on.
 \end{enumerate}
 

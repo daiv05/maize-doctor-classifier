@@ -7,7 +7,7 @@ El proyecto permiti\'o construir una aplicaci\'on m\'ovil que diagnostica nueve 
 
 El sistema cumpli\'o con lo que planteaba la hip\'otesis, seg\'un los criterios de la Tabla~\ref{tab:criterios_exito}. El modelo obtuvo un Macro $F_1$ de 0.9480 en la partici\'on de prueba, con medianas de 98~ms de preprocesado y 23~ms de inferencia, y un desempe\~no comparable entre laboratorio y campo (DIR de 0.9636). Pero es importante destacar que esta aceptaci\'on tiene un alcance limitado, ya que los criterios se midieron sobre una partici\'on en la que las mismas fuentes aparecen en entrenamiento y en prueba.
 
-En cuanto a la pregunta de investigaci\'on, la aplicaci\'on cumple solo una parte de lo que se esperaba. Funciona sin conexi\'on, avisa cuando la imagen no es confiable en lugar de arriesgar un diagn\'ostico y acompa\~na cada resultado con una gu\'ia de manejo. En 97 fotos de campo externas, el modelo sin abstenci\'on acert\'o 41 (42\%) y habr\'ia entregado 56 diagn\'osticos err\'oneos. El mecanismo de rechazo funcion\'o como red de seguridad, pues respondi\'o \guillemotleft No reconocida\guillemotright{} en 49 fotos, retuvo 37 de esos errores y elev\'o la exactitud de los diagn\'osticos emitidos a 60.4\% (29 de 48). La protecci\'on es parcial, porque tambi\'en se rechazaron 12 fotos que se habr\'ian acertado y 19 diagn\'osticos emitidos fueron err\'oneos. Por eso, en su estado actual, la aplicaci\'on sirve para orientar al productor, pero su diagn\'ostico todav\'ia no es confiable en la parcela.
+En cuanto a la pregunta de investigaci\'on, la aplicaci\'on cumple solo una parte de lo que se esperaba. Funciona sin conexi\'on, avisa cuando la imagen no es confiable en lugar de arriesgar un diagn\'ostico y acompa\~na cada resultado con una gu\'ia de manejo. En 97 fotos de campo externas, el modelo sin abstenci\'on acert\'o 41 (42\%) y habr\'ia entregado 56 diagn\'osticos err\'oneos. El mecanismo de rechazo mostr\'o su utilidad como red de seguridad, pues respondi\'o \guillemotleft No reconocida\guillemotright{} en 56 fotos y retuvo 42 de esos errores, con lo que la exactitud de los diagn\'osticos emitidos subi\'o a 65.9\% (27 de 41). Este comportamiento reduce los diagn\'osticos err\'oneos que llegan al agricultor, de 56 a 14, y ante las im\'agenes que no son hojas de ma\'iz el rechazo alcanza el 98\%. La protecci\'on es parcial, porque tambi\'en se rechazaron 14 fotos que se habr\'ian acertado. Por eso, en su estado actual, la aplicaci\'on sirve para orientar al productor, pero su diagn\'ostico todav\'ia no es confiable en la parcela.
 
 Las conclusiones por objetivo son las siguientes:
 
@@ -15,7 +15,7 @@ Las conclusiones por objetivo son las siguientes:
 \item El corpus re\'une 33,429 im\'agenes de 11 repositorios p\'ublicos, sin duplicados entre particiones seg\'un los hashes de archivo y de p\'ixeles. Su principal debilidad es la composici\'on, ya que varias fuentes aportan una sola clase y solo tres clases tienen im\'agenes de laboratorio, lo que facilita que el modelo asocie la fuente con la etiqueta.
 \item La b\'usqueda con Optuna evalu\'o 25 configuraciones. La mejor super\'o por poco a la inicial en validaci\'on, pero rindi\'o 0.49 puntos menos en prueba, as\'i que se conserv\'o la configuraci\'on inicial. Con este corpus, el ajuste de hiperpar\'ametros pes\'o mucho menos que la forma de partir los datos.
 \item El ensamble por votaci\'on suave alcanz\'o un Macro $F_1$ de 0.9567 y detect\'o todos los casos de necrosis letal de la partici\'on estratificada. Con fuentes no vistas, el recall de esa clase baj\'o a 0.79--0.81 en el ensamble y a 0.72--0.74 en EfficientNet-Lite0.
-\item La evaluaci\'on con fuentes separadas es el resultado m\'as importante del trabajo, el Macro $F_1$ cay\'o de 0.9311 a 0.6026 al evaluar sobre fuentes no vistas, y en 97 fotograf\'ias de campo externas el modelo acert\'o 41 (42\%) sin abstenci\'on y 29 de las 48 que el detector acept\'o (60.4\%). La ablaci\'on y el desglose por clase también muestran este comportamiento, el modelo conserva un 79.46\% de exactitud viendo solo el borde de la imagen, y la roya com\'un, casi toda de laboratorio, falla en 5 de 16 casos de campo.
+\item La evaluaci\'on con fuentes separadas es el resultado m\'as importante del trabajo, el Macro $F_1$ cay\'o de 0.9311 a 0.6026 al evaluar sobre fuentes no vistas, y en 97 fotograf\'ias de campo externas el modelo acert\'o 41 (42\%) sin abstenci\'on y 27 de las 41 que las reglas de rechazo aceptaron (65.9\%). La ablaci\'on y el desglose por clase también muestran este comportamiento, el modelo conserva un 79.46\% de exactitud viendo solo el borde de la imagen, y la roya com\'un, casi toda de laboratorio, falla en 5 de 16 casos de campo.
 \item Cuantizado a Int8, el modelo pesa 3.74~MB y mantiene el desempe\~no del original (Macro $F_1$ de 0.9489). En el dispositivo móvil, las medianas fueron de 98~ms de preprocesado y 23~ms de inferencia, y las predicciones del tel\'efono coincidieron con las del modelo, por lo que no se observ\'o degradaci\'on por la cuantizaci\'on.
 \item El m\'odulo de aportes qued\'o integrado en la aplicaci\'on. Guarda cada fotograf\'ia en el tel\'efono y la env\'ia al servidor cuando hay conexi\'on. Con \'el existe el medio para reunir un conjunto de datos nacional.
 \end{enumerate}
@@ -58,6 +58,12 @@ Ahmad, A., El Gamal, A., \& Saraswat, D. (2023). Toward generalization of deep l
 
 \bibitem{bcr2023}
 Banco Central de Reserva de El Salvador (BCR). (2023). \textit{Revista Econ\'omica: Aporte Agropecuario al Producto Interno Bruto 2022-2023}. San Salvador: BCR.
+
+\bibitem{cdfa2026}
+California Department of Food and Agriculture (CDFA). (2026). \textit{California pest rating profile for Maize chlorotic mottle virus}. \url{https://blogs.cdfa.ca.gov/Section3162/wp-content/uploads/2026/09/Maize-chlorotic-mottle-virus.pdf}
+
+\bibitem{centa2018}
+Centro Nacional de Tecnolog\'ia Agropecuaria y Forestal ``Enrique \'Alvarez C\'ordova'' (CENTA). (2018). \textit{Cultivo de ma\'iz (Zea mays L.): Gu\'ia t\'ecnica}. El Salvador: CENTA / Programa de Granos B\'asicos.
 
 \bibitem{centa2022}
 Centro Nacional de Tecnolog\'ia Agropecuaria y Forestal ``Enrique \'Alvarez C\'ordova'' (CENTA). (2022). \textit{Gu\'ia t\'ecnica del cultivo de ma\'iz en El Salvador}. San Salvador: CENTA / Gerencia de Investigaci\'on y Transferencia.
@@ -130,6 +136,9 @@ Ministerio de Agricultura y Ganader\'ia (MAG). (2023). \textit{Anuario de Estad\
 
 \bibitem{molnar2022}
 Molnar, C. (2022). \textit{Interpretable machine learning: A guide for making black box models explainable} (2.\textsuperscript{a} ed.). \url{https://christophm.github.io/interpretable-ml-book/}
+
+\bibitem{pppw225}
+Pacific Pests, Pathogens \& Weeds. (s.f.). \textit{Common rust (Puccinia sorghi)}, hoja informativa 225. \url{https://apps.lucidcentral.org/pppw_v12/text/web_full/entities/maize_common_rust_225.htm}
 
 \bibitem{optuna2019}
 Akiba, T., Sano, S., Yanase, T., Ohta, T., \& Koyama, M. (2019). Optuna: A next-generation hyperparameter optimization framework. En \textit{ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)} (pp. 2623--2631).

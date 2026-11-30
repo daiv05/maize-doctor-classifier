@@ -6,7 +6,7 @@ Ante las tres restricciones identificadas en el Cap\'itulo~1 (conectividad rural
 
 \begin{itemize}
 \item \textbf{Clasificaci\'on local sin conexi\'on:} una red neuronal convolucional ligera cuantizada a enteros de 8 bits (Int8) identifica nueve condiciones foliares directamente en la CPU del tel\'efono.
-\item \textbf{Red de seguridad ante capturas dudosas:} un marco gu\'ia de encuadre y un detector fuera de distribuci\'on (OOD) permiten abstenerse (\guillemotleft Imagen no reconocida\guillemotright) cuando la toma no es confiable.
+\item \textbf{Red de seguridad ante capturas dudosas:} un marco gu\'ia de encuadre, un detector fuera de distribuci\'on (OOD) y un filtro de hoja de ma\'iz permiten abstenerse (\guillemotleft Imagen no reconocida\guillemotright) cuando la toma no es confiable.
 \item \textbf{Apoyo pr\'actico en la parcela:} cada diagn\'ostico se traduce en una gu\'ia visual de severidad, pautas de manejo, historial geolocalizado, mapa de cobertura y tablero agroclim\'atico.
 \item \textbf{Crecimiento evolutivo con datos locales:} un m\'odulo opcional de aportes voluntarios y sincronizaci\'on diferida (con privacidad cero-telemetr\'ia sobre el historial personal) sienta las bases de un conjunto de datos nacional.
 \end{itemize}
@@ -179,11 +179,39 @@ Adem\'as, la procedencia (la fuente de donde proviene la imagen) y la etiqueta (
 \subsection{Auditor\'ia de Duplicados y Partici\'on}
 Para depurar las 11 fuentes p\'ublicas y garantizar cero fugas entre particiones, el corpus atraves\'o cuatro etapas secuenciales:
 \begin{enumerate}\setlength{\itemsep}{2pt}
-\item \textbf{Curaci\'on agron\'omica y de etiquetas:} se descartaron 52,360 im\'agenes pre-aumentadas de PlantVillage sin originales, 891 registros multietiqueta o indefinidos, 433 im\'agenes de \texttt{Nutrient\_Sufficiency} (la suficiencia nutricional no descarta pat\'ogenos) y 99 fotograf\'ias de roya del sur (\textit{Puccinia polysora}) asimiladas err\'oneamente a roya com\'un. En la fuente \path{corn-leaf-diseases-classification-roboflow}, ignorar la etiqueta envolvente \texttt{leaf} (presente en el 99.8\% de los registros) permiti\'o rescatar 500 im\'agenes de mancha gris en campo.
+\item \textbf{Curaci\'on de etiquetas:} se descartaron 52,360 im\'agenes pre-aumentadas de PlantVillage sin originales, 891 registros multietiqueta o indefinidos, 433 im\'agenes de \texttt{Nutrient\_Sufficiency} (la suficiencia nutricional no descarta pat\'ogenos) y 99 fotograf\'ias de roya del sur (\textit{Puccinia polysora}), muy pocas para formar una clase propia, de modo que la clase de roya corresponde solo a la roya com\'un, que adem\'as contaba con im\'agenes de laboratorio. En la fuente \path{corn-leaf-diseases-classification-roboflow}, ignorar la etiqueta envolvente \texttt{leaf} (presente en el 99.8\% de los registros) permiti\'o rescatar 500 im\'agenes de mancha gris en campo.
 \item \textbf{Deduplicaci\'on perceptual (pHash):} dado que los repositorios redistribuyen copias recomprimidas que el \textit{hash} de archivo no detecta, cada clase se depur\'o con pHash (umbral 0), eliminando 8,599 im\'agenes redundantes en la consolidaci\'on inicial y 61 adicionales en la ampliaci\'on.
 \item \textbf{Auditor\'ia criptogr\'afica doble (SHA-256):} cada imagen depurada se contrast\'o mediante dos huellas SHA-256 (archivo binario y p\'ixeles RGB tras corregir la orientaci\'on EXIF), excluyendo \'unicamente cuatro pares id\'enticos con etiquetas contradictorias y confirmando cero fugas exactas.
 \item \textbf{Partici\'on oficial estratificada (70/15/15):} las 33,429 im\'agenes verificadas se repartieron por clase y entorno en 23,400 de entrenamiento, 5,014 de validaci\'on y 5,015 de prueba bloqueada.
 \end{enumerate}
+
+\subsection{Correspondencia de las Clases con El Salvador}
+Las etiquetas del corpus parten de las asignadas por cada repositorio de origen. Los autores revisaron visualmente todas las im\'agenes, compar\'andolas con descripciones de s\'intomas y ejemplos de referencia, y esta fue la etapa que m\'as tiempo requiri\'o. La revisi\'on no cont\'o con un especialista en fitopatolog\'ia y ninguna de las fuentes se captur\'o en El Salvador ni en Centroam\'erica.
+
+Para ubicar las clases en el contexto nacional se contrastaron con las enfermedades y plagas que la gu\'ia t\'ecnica del CENTA reporta para el pa\'is \cite{centa2018} (Tabla~\ref{tab:clases_salvador}). La roya com\'un, el tiz\'on foliar y el gusano cogollero figuran en ella, mientras que la mancha gris y la necrosis letal no aparecen. Para el virus del moteado clor\'otico, componente de la necrosis letal, tampoco se encontraron registros en Centroam\'erica \cite{cdfa2026}.
+
+\begin{table}[H]
+\caption{Correspondencia de las clases de enfermedad, plaga y deficiencia con la gu\'ia t\'ecnica del CENTA}
+\label{tab:clases_salvador}
+\centering
+\footnotesize
+\begin{singlespace}
+\begin{tabular}{lll}
+\toprule
+\textbf{Clase} & \textbf{Agente} & \textbf{En la gu\'ia del CENTA} \\
+\midrule
+Roya com\'un & \textit{Puccinia sorghi} & S\'i \\
+Tiz\'on foliar & \textit{Exserohilum turcicum} & S\'i, como \textit{Helminthosporium} spp. \\
+Mancha gris & \textit{Cercospora} spp. & No \\
+Necrosis letal & MCMV y un potyvirus & No \\
+Gusano cogollero & \textit{Spodoptera frugiperda} & S\'i \\
+Deficiencias de N, P y K & Abi\'otico & Sin descripci\'on de s\'intomas \\
+\bottomrule
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+El clima tambi\'en condiciona esta correspondencia. En los tr\'opicos la roya com\'un es m\'as frecuente por encima de los 1,000~msnm y la roya del sur por debajo \cite{pppw225}, mientras que en El Salvador los mejores rendimientos del ma\'iz se obtienen entre 0 y 900~msnm \cite{centa2018}. La gu\'ia reporta adem\'as la roya tropical (\textit{Physopella zeae}), la mancha de asfalto, la mancha por \textit{Curvularia} y el achaparramiento, que el modelo no reconoce. Por ello los diagn\'osticos deben entenderse como orientaci\'on, y un resultado de necrosis letal o de mancha gris conviene confirmarlo con el CENTA antes de actuar.
 
 \subsection{Trazabilidad de los Datos}
 Cada imagen posee un registro con identificador \'unico, huella SHA-256, fuente y entorno (laboratorio o campo). Las listas de partici\'on y los manifiestos de ejecuci\'on se resguardan bajo control criptogr\'afico y configuraci\'on determinista en GPU, logrando reproducir bit a bit el modelo oficial en una corrida independiente un mes despu\'es y aplicando un bloqueo contractual previo a una \'unica evaluaci\'on en prueba para evitar sesgo de selecci\'on.
@@ -239,9 +267,11 @@ Siguiendo la formulaci\'on~\eqref{eq:softvoting_mt} del Cap\'itulo~2, el ensambl
 Para ejecutar el modelo oficial en tel\'efonos sin p\'erdida de precisi\'on, se aplic\'o cuantizaci\'on din\'amica post-entrenamiento Int8~\eqref{eq:cuant_mt} mediante \texttt{litert-torch} 0.9.4 y \texttt{torchao}. Durante la exportaci\'on se detect\'o que el n\'ucleo CPU integrado de TensorFlow Lite en Android (usado sin delegados para garantizar determinismo entre chips) no admite escalas por canal en la capa lineal final y corrompe los \textit{logits}, mientras que cuantizar toda la red por tensor degrada las convoluciones separables en profundidad. Como mitigaci\'on se aplic\'o una \textbf{cuantizaci\'on h\'ibrida} (cuerpo convolucional por canal y cabezal lineal por tensor), verificada autom\'aticamente entre motores antes de empaquetar el binario.
 
 \subsection{Detector de Anomal\'ias Fuera de Distribuci\'on (OOD)}
-Para evitar diagn\'osticos forzados ante capturas ajenas al ma\'iz, el modelo exportado expone dos salidas simult\'aneas: los 9 \textit{logits} y el vector de caracter\'isticas de la pen\'ultima capa ($1{,}280$ dimensiones). Al calibrar la distancia RMD~\eqref{eq:rmd_mt}, invertir la covarianza en $1{,}280$ dimensiones colapsaba por ruido espectral; por ello el vector se normaliza a norma unitaria y se proyecta mediante PCA a las $182$ componentes que explican el $99.01\%$ de la varianza de entrenamiento.
+Para evitar diagn\'osticos forzados ante capturas ajenas al ma\'iz, el modelo exportado expone tres salidas simult\'aneas: los 9 \textit{logits}, el vector de caracter\'isticas de la pen\'ultima capa ($1{,}280$ dimensiones) y la salida del bloque 5 promediada en 192 valores. Al calibrar la distancia RMD~\eqref{eq:rmd_mt}, invertir la covarianza en $1{,}280$ dimensiones colapsaba por ruido espectral; por ello el vector se normaliza a norma unitaria y se proyecta mediante PCA a las $182$ componentes que explican el $99.01\%$ de la varianza de entrenamiento.
 
-El umbral de rechazo se fij\'o en el percentil 95 de validaci\'on ($\tau = 106.37$). En operaci\'on, la aplicaci\'on descarta la captura y muestra \guillemotleft Imagen no reconocida\guillemotright{} si se cumple cualquiera de tres condiciones: $\text{RMD} > 106.37$, probabilidad m\'axima inferior a $0.60$, o margen entre las dos clases principales menor a $0.15$.
+El umbral de rechazo se fij\'o en el percentil 95 de validaci\'on ($\tau = 106.37$). En operaci\'on, la aplicaci\'on descarta la captura y muestra \guillemotleft Imagen no reconocida\guillemotright{} si se cumple cualquiera de cuatro condiciones: $\text{RMD} > 106.37$, probabilidad m\'axima inferior a $0.60$, margen entre las dos clases principales menor a $0.15$, o un filtro de hoja que no reconoce la imagen como ma\'iz.
+
+El filtro de hoja responde a que la pen\'ultima capa, especializada en distinguir enfermedades, conserva poca informaci\'on sobre lo que no es ma\'iz. El bloque 5 todav\'ia la conserva, por lo que sobre sus 192 valores normalizados se ajust\'o una regresi\'on log\'istica entre hojas de ma\'iz del corpus y trece categor\'ias de im\'agenes ajenas tomadas de repositorios p\'ublicos (objetos, flores, macetas, personas, manos, animales, interiores, suelo y otras plantas). Su umbral es el percentil 99 de validaci\'on y se calibr\'o sobre las salidas del mismo modelo Int8 que ejecuta el tel\'efono, sin modificar los diagn\'osticos.
 
 \subsection{Mitigaci\'on en la Interfaz}
 Para compensar las limitaciones inherentes del clasificador en condiciones de campo, la interfaz incorpora tres decisiones de dise\~no:
@@ -368,7 +398,7 @@ API de sincronizaci\'on & Cuentas, recepci\'on idempotente de aportes y control 
 \node[phase, text=green!50!black] (lbl2) at (6.48, -2.40) {Fase de despliegue m\'ovil aut\'onomo};
 \node[mob] (quant) at (0,-3.80) {\textbf{Cuantizaci\'on Int8}\\[2pt]PTQ de 3.74~MB\\Calibraci\'on por capa};
 \node[mob] (app) at (4.32,-3.80) {\textbf{App DoctorMa\'iz}\\[2pt]React Native (Expo)\\Motor Fast-TFLite};
-\node[mob] (ood) at (8.64,-3.80) {\textbf{Captura y OOD}\\[2pt]Marco gu\'ia en c\'amara\\Distancia RMD y PCA};
+\node[mob] (ood) at (8.64,-3.80) {\textbf{Captura y OOD}\\[2pt]Marco gu\'ia en c\'amara\\Distancia RMD y filtro};
 \node[mob] (off) at (12.96,-3.80) {\textbf{Inferencia local}\\[2pt]CPU m\'ovil aut\'onoma\\Diagn\'ostico \textit{offline}};
 
 \draw[arrow] (quant) -- (app);
