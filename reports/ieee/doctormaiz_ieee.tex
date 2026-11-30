@@ -52,7 +52,7 @@ Universidad de El Salvador, San Salvador, El Salvador}
 \maketitle
 
 \begin{abstract}
-En El Salvador, los pequeños productores de maíz suelen diagnosticar a simple vista las afecciones foliares en parcelas sin conectividad estable. Este artículo presenta el \textit{pipeline} de aprendizaje automático y la aplicación móvil \textit{offline-first} DoctorMaíz, diseñada para clasificar nueve condiciones de la hoja de maíz directamente en un teléfono Android. Se consolidó un corpus de 33,429 imágenes de 11 repositorios públicos con depuración perceptual y auditoría doble SHA-256. El modelo elegido, EfficientNet-Lite0, alcanzó un \textit{Macro} \Fone{} de 0.9480 (97.81\% de exactitud) en prueba estratificada. Un ensamble de tres redes obtuvo el mejor resultado en esa partición (0.9567), pero se descartó para el teléfono porque su ventaja fue inconsistente al retener una fuente y no justificaba triplicar el cómputo. En validación cruzada de cinco pliegues, el \textit{Macro} \Fone{} bajó de $0.9311\pm0.0099$ en la partición estratificada a $0.6026\pm0.1240$ (IC95) en la agrupada por fuente. El modelo también conservó 79.46\% de exactitud con el centro oculto, un indicio de aprendizaje por atajos ligado al origen de los datos. Para operar con seguridad en campo, el modelo se exportó con cuantización híbrida Int8 (3.74\,MB, \textit{Macro} \Fone{} de 0.9489) acoplado a un detector fuera de distribución (OOD) por distancia de Mahalanobis relativa. En 97 fotografías de campo externas, el detector OOD actuó como red de seguridad al rechazar 49, con lo que retuvo 37 de los 56 diagnósticos erróneos y elevó la exactitud de 42.3\% sobre el total a 60.4\% sobre las 48 aceptadas. La aplicación final ejecuta el diagnóstico en 121\,ms medianos con paridad total respecto al servidor e integra guía de severidad, mapa de cobertura, agroclima y ciencia ciudadana con privacidad cero-telemetría para construir un banco fotográfico local.
+En El Salvador, los pequeños productores de maíz suelen diagnosticar a simple vista las afecciones foliares en parcelas sin conectividad estable. Este artículo presenta el \textit{pipeline} de aprendizaje automático y la aplicación móvil \textit{offline-first} DoctorMaíz, diseñada para clasificar nueve condiciones de la hoja de maíz directamente en un teléfono Android. Se consolidó un corpus de 33,429 imágenes de 11 repositorios públicos con depuración perceptual y auditoría doble SHA-256. El modelo elegido, EfficientNet-Lite0, alcanzó un \textit{Macro} \Fone{} de 0.9480 (97.81\% de exactitud) en prueba estratificada. Un ensamble de tres redes obtuvo el mejor resultado en esa partición (0.9567), pero se descartó para el teléfono porque su ventaja fue inconsistente al retener una fuente y no justificaba triplicar el cómputo. En validación cruzada de cinco pliegues, el \textit{Macro} \Fone{} bajó de $0.9311\pm0.0099$ en la partición estratificada a $0.6026\pm0.1240$ (IC95) en la agrupada por fuente. El modelo también conservó 79.46\% de exactitud con el centro oculto, un indicio de aprendizaje por atajos ligado al origen de los datos. Para operar con seguridad en campo, el modelo se exportó con cuantización híbrida Int8 (3.74\,MB, \textit{Macro} \Fone{} de 0.9489) acoplado a un detector fuera de distribución (OOD) por distancia de Mahalanobis relativa y a un filtro de hoja de maíz. En 97 fotografías de campo externas, la abstención actuó como red de seguridad al rechazar 56, con lo que retuvo 42 de los 56 diagnósticos erróneos y elevó la exactitud de 42.3\% sobre el total a 65.9\% sobre las 41 aceptadas. La aplicación final ejecuta el diagnóstico en 121\,ms medianos con paridad total respecto al servidor e integra guía de severidad, mapa de cobertura, agroclima y ciencia ciudadana con privacidad cero-telemetría para construir un banco fotográfico local.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -71,7 +71,7 @@ La pregunta central de esta investigación es si un teléfono Android de gama ba
 \begin{enumerate}
 \item Un corpus público curado de 33,429 imágenes (11 fuentes, 9 clases) con depuración perceptual, auditoría doble SHA-256 (archivo y píxeles) y trazabilidad por origen, junto con la documentación sistemática de los hallazgos y mitigaciones de cada etapa del pipeline.
 \item Un protocolo de evaluación multinivel (partición estratificada, validación agrupada por fuente, LOSO, equidad entre entornos, ablación espacial, explicabilidad con líneas base nulas y fotografías de campo externas) que cuantifica el alcance real de la generalización y el efecto de la abstención OOD.
-\item Una cadena de optimización para el borde que combina cuantización híbrida PT2E Int8 (3.74\,MB), un detector OOD por distancia de Mahalanobis relativa en espacio PCA normalizado y remuestreo móvil equivalente byte a byte al de entrenamiento.
+\item Una cadena de optimización para el borde que combina cuantización híbrida PT2E Int8 (3.74\,MB), un detector OOD por distancia de Mahalanobis relativa en espacio PCA normalizado, un filtro de hoja sobre una capa intermedia y remuestreo móvil equivalente byte a byte al de entrenamiento.
 \item La aplicación móvil \textit{offline-first} DoctorMaíz, que materializa la investigación al reunir inferencia local en 121\,ms, guía visual de severidad, historial geolocalizado, mapa de cobertura, monitoreo agroclimático y un módulo de ciencia ciudadana con sincronización diferida idempotente y privacidad cero-telemetría.
 \end{enumerate}
 
@@ -318,12 +318,12 @@ Holdout \texttt{source\_grouped} & $0.4007$ & $58.57$\% & \\
 \end{table}
 
 \subsection{Fotografías de campo externas y exactitud selectiva}
-En la evaluación más cercana al uso real, se reunieron 97 fotografías de campo externas al corpus (Tabla~\ref{tab:campo}) y se sometieron a la cadena de abstención de la aplicación. El detector OOD rechazó 49 imágenes (50.5\%) por alejarse de la distribución de entrenamiento, evitando diagnósticos poco fiables, y permitió que el clasificador emitiera diagnóstico sobre las 48 imágenes restantes (49.5\% de cobertura).
+En la evaluación más cercana al uso real, se reunieron 97 fotografías de campo externas al corpus (Tabla~\ref{tab:campo}) y se sometieron a la cadena de abstención de la aplicación. Las reglas de abstención rechazaron 56 imágenes (57.7\%), evitando diagnósticos poco fiables, y permitieron que el clasificador emitiera diagnóstico sobre las 41 imágenes restantes (42.3\% de cobertura).
 
-Sin abstención, el modelo habría mostrado 56 diagnósticos erróneos sobre las 97 fotografías (41 aciertos, 42.3\%). El detector retuvo 37 de esos errores (66.1\%) y los diagnósticos erróneos emitidos bajaron a 19, de modo que la exactitud selectiva subió a 60.4\% (29/48). Esa es la red de seguridad que aporta la abstención: ante una imagen dudosa, la aplicación responde que no la reconoce. El costo fue rechazar 12 fotografías que se habrían acertado, y cerca de cuatro de cada diez diagnósticos emitidos siguieron siendo erróneos. El comportamiento varía marcadamente por clase: mancha gris y gusano cogollero lograron 10/10 aciertos, mientras que roya común (2/18) y necrosis letal (0/10) reflejan la dependencia del dominio de laboratorio o de fuentes africanas específicas.
+Sin abstención, el modelo habría mostrado 56 diagnósticos erróneos sobre las 97 fotografías (41 aciertos, 42.3\%). La abstención retuvo 42 de esos errores (75.0\%) y los diagnósticos erróneos emitidos bajaron a 14, de modo que la exactitud selectiva subió a 65.9\% (27/41). Esa es la red de seguridad que aporta la abstención: ante una imagen dudosa, la aplicación responde que no la reconoce. El costo fue rechazar 14 fotografías que se habrían acertado, y cerca de uno de cada tres diagnósticos emitidos siguió siendo erróneo. El comportamiento varía marcadamente por clase: mancha gris y gusano cogollero lograron 10/10 aciertos, mientras que roya común (2/18) y necrosis letal (0/10) reflejan la dependencia del dominio de laboratorio o de fuentes africanas específicas.
 
 \begin{table}[!t]
-\caption{Resultados en 97 fotografías de campo externas (49 rechazadas por OOD; 48 diagnosticadas)}
+\caption{Resultados en 97 fotografías de campo externas (56 rechazadas; 41 diagnosticadas)}
 \label{tab:campo}
 \centering
 \scriptsize
@@ -342,8 +342,8 @@ Roya común & 18 & 2 \\
 Necrosis letal & 10 & 0 \\
 \midrule
 \textbf{Total sin abstención (cobertura 100\%)} & \textbf{97} & \textbf{41 (42.3\%)} \\
-\textbf{Aceptadas por el detector (cobertura 49.5\%)} & \textbf{48} & \textbf{29 (60.4\%)} \\
-Rechazadas por el detector & 49 & 12 (24.5\%) \\
+\textbf{Aceptadas (cobertura 42.3\%)} & \textbf{41} & \textbf{27 (65.9\%)} \\
+Rechazadas & 56 & 14 (25.0\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -424,19 +424,19 @@ OOD y borde & SVD-PCA, RMD, \texttt{litert-torch} 0.9, \texttt{torchao} & Covari
 \end{table*}
 
 \subsection{Detector fuera de distribución (Mahalanobis++)}
-El modelo exportado expone dos salidas simultáneas: los 9 logits y el vector de características de la penúltima capa $\phi(x)\in\mathbb{R}^{1{,}280}$. Al calibrar el detector surgieron dos problemas técnicos: invertir la covarianza en las 1,280 dimensiones originales colapsaba por ruido espectral, y el percentil 99 de validación se inflaba hasta nueve veces respecto al percentil 95 por valores atípicos.
+El modelo exportado expone tres salidas simultáneas: los 9 logits, el vector de características de la penúltima capa $\phi(x)\in\mathbb{R}^{1{,}280}$ y la salida del bloque 5 promediada $\psi(x)\in\mathbb{R}^{192}$. Al calibrar el detector surgieron dos problemas técnicos: invertir la covarianza en las 1,280 dimensiones originales colapsaba por ruido espectral, y el percentil 99 de validación se inflaba hasta nueve veces respecto al percentil 95 por valores atípicos.
 
 Siguiendo a Mueller y Hein \cite{mueller2025}, $\phi(x)$ se normaliza a norma unitaria y se proyecta mediante SVD-PCA sobre las 182 componentes que explican el 99.01\% de la varianza de entrenamiento, obteniendo $z\in\mathbb{R}^{182}$. Se estiman los centroides por clase $\mu_k$, la covarianza compartida $\Sigma$ y una gaussiana de fondo $(\mu_0,\Sigma_0)$ regularizadas proporcionalmente a su traza, y se calcula la distancia de Mahalanobis relativa \cite{ren2021}:
 \begin{equation}
 s(z)=\min_{k}\,(z-\mu_k)^{\top}\Sigma^{-1}(z-\mu_k)-(z-\mu_0)^{\top}\Sigma_0^{-1}(z-\mu_0).
 \label{eq:rmd}
 \end{equation}
-El umbral se fijó en el percentil 95 de validación ($\tau=106.37$). La imagen se clasifica como no reconocida si se cumple cualquiera de tres condiciones:
+El umbral se fijó en el percentil 95 de validación ($\tau=106.37$). La imagen se clasifica como no reconocida si se cumple cualquiera de cuatro condiciones:
 \begin{equation}
-s(z)>\tau \quad\lor\quad p_{(1)}<0.60 \quad\lor\quad p_{(1)}-p_{(2)}<0.15,
+s(z)>\tau \;\lor\; p_{(1)}<0.60 \;\lor\; p_{(1)}-p_{(2)}<0.15 \;\lor\; g(\psi)>\tau_g,
 \label{eq:abstencion}
 \end{equation}
-donde $p_{(1)}$ y $p_{(2)}$ son las dos probabilidades \textit{softmax} más altas. En validación, el detector rechazó 5 de 5 sondas sintéticas (negro, blanco, gris, ruido y azul; RMD entre 539 y 955) con solo 3.8\% de falsos rechazos sobre 500 imágenes válidas de prueba. Para evitar el peso del texto JSON (${\sim}20$\,MB), las matrices se almacenan en precisión simple codificada en Base64 (1.61\,MB).
+donde $p_{(1)}$ y $p_{(2)}$ son las dos probabilidades \textit{softmax} más altas y $g$ es un filtro de hoja de maíz, una regresión logística sobre $\psi(x)/\lVert\psi(x)\rVert$ ajustada entre hojas del corpus y trece categorías de imágenes ajenas, con $\tau_g$ en el percentil 99 de validación. Las tres primeras reglas junto con el filtro rechazan en promedio el 98.2\% de las imágenes ajenas reservadas, el 94.1\% de categorías no vistas y el 5.1\% de la partición de prueba. En validación, el detector rechazó 5 de 5 sondas sintéticas (negro, blanco, gris, ruido y azul; RMD entre 539 y 955) con solo 3.8\% de falsos rechazos sobre 500 imágenes válidas de prueba. Para evitar el peso del texto JSON (${\sim}20$\,MB), las matrices se almacenan en precisión simple codificada en Base64 (1.61\,MB).
 
 \subsection{Cuantización híbrida Int8 y paridad entre motores}
 El modelo se convirtió a TensorFlow Lite mediante \texttt{litert-torch} 0.9.4 (adoptado tras la deprecación silenciosa de \texttt{ai-edge-torch}) y cuantización dinámica PT2E de \texttt{torchao} \cite{jacob2018}. Los pesos convolucionales se cuantizan de forma simétrica por canal de salida $c$:
@@ -500,8 +500,8 @@ La API de aportes voluntarios está implementada en \textbf{FastAPI 0.115}, \tex
 
 \node[lane] (l2) at (4.18,0) {App DoctorMaíz (100\% offline)};
 \node[box=okgreen, below=0.18cm of l2] (b1) {Marco guía 260$\times$320\,dp\\Skia + filtro Pillow};
-\node[box=okgreen, below=0.30cm of b1] (b2) {Inferencia Nitro TFLite CPU\\logits (9) + features (1,280)};
-\node[box=okgreen, below=0.30cm of b2] (b3) {OOD Mahalanobis++ (182D)\\y regla de abstención};
+\node[box=okgreen, below=0.30cm of b1] (b2) {Inferencia Nitro TFLite CPU\\logits (9), features (1,280 y 192)};
+\node[box=okgreen, below=0.30cm of b2] (b3) {OOD Mahalanobis++ y filtro\\de hoja, abstención};
 \node[box=okgreen, below=0.30cm of b3] (b4) {Diagnóstico, severidad,\\WatermelonDB y mapa/clima};
 \draw[arr] (b1) -- (b2);
 \draw[arr] (b2) -- (b3);
@@ -530,6 +530,7 @@ Para garantizar autonomía completa sin cobertura celular, el paquete APK aloja 
 \midrule
 Modelo Int8 & Modelo TFLite Int8 (3.74\,MB) & Clasificación en 9 clases y extracción de \textit{features} 1,280D en CPU. \\
 Estadísticas OOD & Parámetros PCA/RMD en Base64 (1.61\,MB) & Detección local fuera de distribución (Sección~\ref{sec:borde}). \\
+Filtro de hoja & 192 pesos, sesgo y umbral (JSON) & Rechazo de imágenes que no son hojas de maíz. \\
 Conocimiento agronómico & Etiquetas, catálogo y guía (22.8\,KB) & Recomendaciones de manejo y guía visual de severidad. \\
 Base de datos local & WatermelonDB / SQLite (3 tablas) & Historial geolocalizado de escaneos, correcciones y aportes pendientes. \\
 Medios y bóveda & Sandbox local y Android KeyStore & Fotos a 1,024\,px JPEG (0.8), sesión local, JWT y caché agroclimática. \\
@@ -604,7 +605,7 @@ Esta investigación demuestra que es factible ejecutar un diagnóstico fitosanit
 
 El hallazgo científico principal, sin embargo, es la brecha entre la evaluación estratificada y la generalización a fuentes externas. Las pruebas agrupadas por fuente, LOSO, la ablación espacial y el desglose de roya común en campo coinciden en que parte del desempeño in-distribution proviene de correlaciones con el origen de los datos ($V$ de Cramér 0.5030). Ninguna intervención sobre el modelo o el preprocesado —búsqueda de hiperparámetros, ensamble, sustitución aleatoria de fondos ni segmentación automática del fondo— cerró dicha brecha, lo que confirma que la limitación es estructural de los repositorios públicos y requiere fotografía capturada en el entorno objetivo.
 
-En este contexto, la solución móvil DoctorMaíz aporta una respuesta práctica de doble alcance. Por un lado, la abstención OOD protege al agricultor al retener 37 de los 56 diagnósticos erróneos en las fotografías externas y elevar la exactitud sobre los diagnósticos emitidos de 42.3\% a 60.4\% (29/48), aunque esta cifra todavía no basta para confiar en el diagnóstico en parcela sin verificación. Por otro, integra el diagnóstico con herramientas útiles en parcela (severidad guiada, historial, mapa y agroclima) y habilita un módulo voluntario de aportes con privacidad cero-telemetría para conformar el primer conjunto fotográfico salvadoreño.
+En este contexto, la solución móvil DoctorMaíz aporta una respuesta práctica de doble alcance. Por un lado, la abstención OOD protege al agricultor al retener 42 de los 56 diagnósticos erróneos en las fotografías externas y elevar la exactitud sobre los diagnósticos emitidos de 42.3\% a 65.9\% (27/41), aunque esta cifra todavía no basta para confiar en el diagnóstico en parcela sin verificación. Por otro, integra el diagnóstico con herramientas útiles en parcela (severidad guiada, historial, mapa y agroclima) y habilita un módulo voluntario de aportes con privacidad cero-telemetría para conformar el primer conjunto fotográfico salvadoreño.
 
 Las principales limitaciones abiertas son la ausencia actual de imágenes locales en el entrenamiento, la subconfianza de las probabilidades \textit{softmax} (ECE 0.1397, abordable mediante escalado de temperatura), el tamaño reducido del lote externo ($n=97$) y el filtrado perceptual pendiente entre capturas secuenciales en particiones. Como trabajo futuro se propone validar la aplicación en campo junto con productores y técnicos del CENTA, reentrenar evaluando siempre con fuentes completas retenidas (LOSO) y ampliar la cobertura a nuevas enfermedades y cultivos regionales.
 
