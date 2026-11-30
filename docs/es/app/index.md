@@ -30,7 +30,7 @@ A diferencia de las soluciones basadas en servidores en la nube, el modelo de vi
 |---|:---:|---|
 | **Velocidad de Inferencia** | **~23 ms** (mediana, Motorola edge 40 neo) | Diagnóstico instantáneo sin esperas ni pausas |
 | **Tamaño del Modelo** | **3.74 MB** (`efficientnet_lite0_int8`) | No satura el almacenamiento del dispositivo |
-| **Salvaguarda Fuera de Dominio** | **Distancia de Mahalanobis** (OOD) | Rechaza fotos desenfocadas, malezas u objetos extraños |
+| **Salvaguarda Fuera de Dominio** | **Mahalanobis y filtro de hoja de maíz** | Rechaza objetos, personas, suelo, otras plantas y capturas atípicas |
 | **Monitoreo Agroclimático** | **4 Variables** con caché persistente | Alertas tempranas de roya y deriva de pulverización |
 | **Mapeo Satelital** | **GPS automático por toma** | Cartografía de calor con focos infecciosos en el lote |
 | **Persistencia Local** | **WatermelonDB + SQLite** | Historial completo de muestreos accesible sin red |
@@ -47,7 +47,7 @@ flowchart TD
     B --> C[Captura Centrada a 20-30 cm]
     C --> D[Preprocesamiento Skia: Recorte + Normalización NCHW]
     D --> E[Inferencia Local TFLite ~23 ms]
-    E --> F{¿Distancia Mahalanobis > Umbral OOD?}
+    E --> F{¿No es hoja de maíz, es atípica o hay poca confianza?}
     F -- Sí --> G[Estado: 'No Reconocida' - Sugerir reenfoque]
     F -- No --> H[Identificación de Patología + Nivel de Confianza]
     H --> I[Cálculo de Severidad y Recomendación Agronómica]

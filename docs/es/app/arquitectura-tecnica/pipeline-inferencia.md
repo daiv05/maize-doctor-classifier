@@ -70,14 +70,17 @@ Los motores gráficos móviles entregan un arreglo entrelazado $[H, W, C]$ (R, G
 
 ## Rechazo de imágenes no reconocidas
 
-La app marca una imagen como "No reconocida" si se cumple cualquiera de estas tres condiciones (`src/ml/imageTensor.ts`, `src/ml/TFLiteInferenceEngine.ts`):
+La app marca una imagen como "No reconocida" si se cumple cualquiera de estas cuatro condiciones (`src/ml/imageTensor.ts`, `src/ml/TFLiteInferenceEngine.ts`):
 
 1. La probabilidad de la clase más probable es menor que 0.6.
 2. La diferencia entre las probabilidades de las dos clases más probables es menor que 0.15.
 3. La distancia de Mahalanobis relativa (RMD) supera el umbral de `ood_stats.json`: 106.37 (percentil 95 de validación).
+4. El filtro de hoja de maíz de `leaf_gate.json` supera su umbral.
 
 Para la tercera, el modelo exporta una segunda salida con el vector de 1280 dimensiones de la capa previa a la clasificación. La app lo normaliza a norma L2, lo proyecta con PCA a 182 dimensiones (99.01 % de la varianza) y calcula
 
 $$\text{RMD}(x) = \min_{c} d_c(x) - d_0(x)$$
 
 donde $d_c$ es la distancia de Mahalanobis al cuadrado al centroide de la clase $c$ (covarianza compartida) y $d_0$ la distancia al cuadrado a una gaussiana de fondo ajustada sobre todo el conjunto de entrenamiento. El mismo cálculo y el mismo umbral se obtienen en `scripts/pipeline/compute_ood_stats.py`.
+
+Para la cuarta, el modelo exporta una tercera salida con las características del bloque 5 promediadas en 192 valores. La app las normaliza a norma L2 y aplica la regresión logística que ajusta `scripts/pipeline/train_leaf_gate.py`, que distingue hojas de maíz de objetos, personas, suelo y otras plantas.

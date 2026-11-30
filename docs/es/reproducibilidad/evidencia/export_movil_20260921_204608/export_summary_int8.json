@@ -11,7 +11,7 @@
     "phosphorus_deficiency": 7,
     "potassium_deficiency": 8
   },
-  "exported_at": "2026-11-01T00:02:30.822376",
+  "exported_at": "2026-11-29T21:48:46.197484",
   "formats": [
     {
       "error": null,
@@ -23,8 +23,8 @@
         "cross_runtime_max_abs_prob_diff": 0.05084937810897827,
         "cross_runtime_tolerance": 0.05,
         "exported_top1_accuracy": 1.0,
-        "max_abs_prob_diff": 0.19813409447669983,
-        "mean_abs_prob_diff": 0.006340075749903917,
+        "max_abs_prob_diff": 0.19813349843025208,
+        "mean_abs_prob_diff": 0.006340071093291044,
         "min_agreement_rate": 0.95,
         "n_samples": 30,
         "passed": false,
@@ -35,14 +35,14 @@
           "el artefacto da resultados distintos con y sin delegado (max|dprob|=0.0508 > 0.05, acuerdo=1.0000): las metricas del servidor no describen lo que calcula el telefono"
         ]
       },
-      "sha256": "bb31467a58c11cd474159bd5739a7a57b1f1edfda6b5dbfae8fa91337f3c56b1",
+      "sha256": "6ad8e44f24e7fee97739d78d9d9f14bc12b22f3e0c5857fa6b40c5ca78b584bc",
       "succeeded": true
     }
   ],
   "library_versions": {
     "ai_edge_litert": "2.2.0",
     "litert_torch": "0.9.4",
-    "torch": "2.12.1+cu126"
+    "torch": "2.12.1+cpu"
   },
   "model": "efficientnet_lite0",
   "preprocessing": {

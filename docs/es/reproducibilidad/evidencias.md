@@ -145,16 +145,17 @@ El respaldo físico se distribuyó como ocho archivos `.tar.gz` (uno por carpeta
 
 ## Exportación móvil del modelo oficial
 
-Run `20260921_204608`, checkpoint `860180f3…`. Los archivos pesados (`model.onnx`, `model.tflite`, `model_int8.tflite`, `ood_stats.json`) no se versionan; `ood_stats_metadata.json` conserva los campos escalares y el SHA-256 del archivo completo.
+Run `20260921_204608`, checkpoint `860180f3…`. Los archivos pesados (`model.onnx`, `model.tflite`, `model_int8.tflite`, `ood_stats.json`, `leaf_gate.json`) no se versionan; `ood_stats_metadata.json` conserva los campos escalares y el SHA-256 del archivo completo.
 
 | Afirmación | Artefacto | SHA-256 |
 |---|---|---|
 | ONNX y TFLite FP32 con paridad aprobada (max \|Δprob\| 3e-6 y 4e-7) | [export_summary.json](../reproducibilidad/evidencia/export_movil_20260921_204608/export_summary.json) | `8cf93465d6dd17188264e7491bf462ca6fd136f9dbe67005b18dd648ae81965f` |
-| TFLite int8 `bb31467a…3c56b`, 3 743 728 B; paridad de muestra de 30 imágenes no aprobada (max \|Δprob\| 0.198 > 0.15) | [export_summary_int8.json](../reproducibilidad/evidencia/export_movil_20260921_204608/export_summary_int8.json) | `850a0e6c2476b96a2f7c05aea4d0f2d8c6ef6bf83f3d1e28788c7a86e8d99b62` |
-| int8 sobre el test completo (5 015): Macro-F1 0.9489, accuracy 97.87 % | [eval_tflite_int8.json](../reproducibilidad/evidencia/export_movil_20260921_204608/eval_tflite_int8.json) | `f1430c9bbfff8a0ff9b2bb4c2133455269c1cfc9668c7f68441408222e2b86e2` |
+| TFLite int8 `6ad8e44f…84bc`, 3 734 640 B, tres salidas; paridad de muestra de 30 imágenes no aprobada (max \|Δprob\| 0.198 > 0.15) | [export_summary_int8.json](../reproducibilidad/evidencia/export_movil_20260921_204608/export_summary_int8.json) | `a04090cb8b70ab89f49fd2187ac349d087515a224ef4ae34fe84f00756d92629` |
+| int8 sobre el test completo (5 015): Macro-F1 0.9489, accuracy 97.87 % | [eval_tflite_int8.json](../reproducibilidad/evidencia/export_movil_20260921_204608/eval_tflite_int8.json) | `720fac5760374a875e17b74568ab45060547fa79d1271974085e2c4e75557d8f` |
 | Orden de las nueve clases | [labels.json](../reproducibilidad/evidencia/export_movil_20260921_204608/labels.json) | `01eedc9c93ff7cd4ee195062534e04ac1101378b43a7d0bff785ecfc180f9642` |
 | OOD: schema 4, PCA 182 (99.01 % de varianza), umbral 106.37 (percentil 95 de validación) | [ood_stats_metadata.json](../reproducibilidad/evidencia/export_movil_20260921_204608/ood_stats_metadata.json) | `f9b1c4a4c22e3c68fd4d005d656ddb1c5332beeaa5f25306fc2b2fdf083a47fd`; `ood_stats.json` completo: `5eb6cdd1ab2298b99f37fe563e62237685cb58870eaa7fd509b1839c3d91f6e1` |
 | OOD: 5/5 imágenes sintéticas detectadas y 19 de 500 de prueba rechazadas (3.8 %) | [ood_validation.json](../reproducibilidad/evidencia/export_movil_20260921_204608/ood_validation.json) | `5656bf5565717a06ed2dbe57d6eee992982ce2a63023a9cce223dcf18d4ed95e` |
+| Filtro de hoja: umbral 1.2134 (percentil 99 de validación), 0.9 % del test rechazado por el filtro solo y cifras por categoría | [leaf_gate_metadata.json](../reproducibilidad/evidencia/export_movil_20260921_204608/leaf_gate_metadata.json) | `5e91cd79f6183fdd5685a23cc5f83d0c0abe1f83fade2c691658f5be171cf388`; `leaf_gate.json` completo: `a793375d5c368427f44c5096af144284339715de86cf02121a5772c734fb4147` |
 
 ## Etapa 2 — Lite0 `20260812_221429`
 

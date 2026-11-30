@@ -80,6 +80,7 @@ const esDatasetSidebar = [
       { text: "Protocolos experimentales", link: "/es/metodologia/protocolos-experimentales" },
       { text: "Optimización de hiperparámetros", link: "/es/experimentos/hpo" },
       { text: "Comparación multi-semilla", link: "/es/experimentos/multiseed" },
+      { text: "Evaluación del detector OOD", link: "/es/experimentos/ood-evaluacion" },
     ],
   },
   {

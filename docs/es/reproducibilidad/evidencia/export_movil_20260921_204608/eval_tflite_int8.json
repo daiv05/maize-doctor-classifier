@@ -1,6 +1,6 @@
 {
   "format": "tflite",
-  "model_path": "/outputs/main/efficientnet_lite0/20260921_204608/export/model_int8.tflite",
+  "model_path": "outputs/gate_eval/efficientnet_lite0/20260921_204608/export/model_int8.tflite",
   "quantize": "int8",
   "n_samples": 5015,
   "accuracy": 0.9786640079760718,
@@ -44,6 +44,6 @@
   "agreement_rate": 0.99740777666999,
   "accuracy_delta": 0.0005982053838484713,
   "macro_f1_delta": 0.0009407250407951206,
-  "evaluated_at": "2026-11-01T00:20:36.896768",
+  "evaluated_at": "2026-11-29T23:21:41.984027",
   "warnings": []
 }

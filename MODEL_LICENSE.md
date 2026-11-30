@@ -1,7 +1,7 @@
 # Licencia de los modelos entrenados
 
 Aplica a los pesos entrenados (`*.pth`), a sus exportaciones (`*.onnx`, `*.tflite`) y a los
-archivos derivados que los acompañan (`labels.json`, `ood_stats.json`).
+archivos derivados que los acompañan (`labels.json`, `ood_stats.json`, `leaf_gate.json`).
 
 Titular: Universidad de El Salvador.
 

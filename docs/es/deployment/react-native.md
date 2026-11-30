@@ -14,10 +14,11 @@ El pipeline principal convierte los checkpoints (`best.pth`) a TensorFlow Lite (
 
 Tamaños de los TFLite FP32 e int8, en MB decimales.
 
-La app despliega `efficientnet_lite0` en int8 (3.74 MB), la corrida oficial `20260921_204608`. Junto al `.tflite` se exportan dos archivos:
+La app despliega `efficientnet_lite0` en int8 (3.74 MB), la corrida oficial `20260921_204608`. Junto al `.tflite` se generan tres archivos:
 
 1. `labels.json`: el orden de las 9 clases. La app lo lee al iniciar, de modo que el índice de salida siempre corresponde al nombre de la clase.
 2. `ood_stats.json`: PCA, centroides de clase, covarianzas, gaussiana de fondo y umbral del detector de imágenes fuera de dominio (OOD).
+3. `leaf_gate.json`: pesos, sesgo y umbral del filtro de hoja de maíz.
 
 ## Preprocesado
 
@@ -34,9 +35,10 @@ El modelo espera los píxeles preparados igual que en el entrenamiento; si la ap
 
 La app usa `react-native-fast-tflite`, que ejecuta el modelo en C++ sobre el procesador del teléfono. Al requerir código nativo, el desarrollo usa Expo Development Builds (EAS Build o prebuild local) y no Expo Go.
 
-La inferencia está detrás de la interfaz `InferenceEngine` (`src/ml/InferenceEngine.ts`), con una implementación TFLite y una simulada para desarrollo. El modelo devuelve dos salidas:
+La inferencia está detrás de la interfaz `InferenceEngine` (`src/ml/InferenceEngine.ts`), con una implementación TFLite y una simulada para desarrollo. El modelo devuelve tres salidas:
 
 - Los logits de las 9 clases, que con softmax dan el diagnóstico y su confianza.
 - El vector de características de la penúltima capa (1280 dimensiones), que el módulo OOD normaliza, proyecta con PCA y usa para calcular la distancia de Mahalanobis relativa.
+- Las características del bloque 5 (192 dimensiones), que el filtro de hoja puntúa con una regresión logística.
 
-Si esa distancia supera el umbral (106.37), si la confianza de la clase más probable es menor que 0.6 o si el margen con la segunda clase es menor que 0.15, la app marca el resultado como "No reconocida" y sugiere repetir la toma con un mejor encuadre. Las mediciones en el teléfono están en [Prototipo en dispositivo](./prototipo.md).
+Si esa distancia supera el umbral (106.37), si el filtro de hoja determina que la imagen no es maíz, si la confianza de la clase más probable es menor que 0.6 o si el margen con la segunda clase es menor que 0.15, la app marca el resultado como "No reconocida" y sugiere repetir la toma con un mejor encuadre. Las mediciones en el teléfono están en [Prototipo en dispositivo](./prototipo.md).
