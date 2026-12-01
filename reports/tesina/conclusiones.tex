@@ -209,10 +209,10 @@ TensorFlow. (2024). \textit{TensorFlow Lite guide}. Google. \url{https://www.ten
 
 % ==================== PÁGINA 1 DEL MANUAL ====================
 \subsection*{1. Instalaci\'on, acceso y perfil}
-\textbf{DoctorMa\'iz} requiere Android 8.0 o superior, c\'amara trasera con enfoque autom\'atico y GPS. Al abrir el paquete \texttt{.apk} por primera vez, otorgue permisos de \textbf{c\'amara} y \textbf{ubicaci\'on}; el modelo viene integrado y opera sin internet. En el acceso inicial (Figura~\ref{fig:manual_1}a) puede ingresar en \textbf{Modo Invitado} (diagn\'ostico e historial local sin cuenta) o iniciar sesi\'on para habilitar aportes y correcciones. Desde \textbf{Perfil} se consulta el progreso, el rango alcanzado (\textit{Nuevo} a \textit{Master Field}) y la sincronizaci\'on manual.
+\textbf{DoctorMa\'iz} requiere Android 8.0 o superior y c\'amara trasera con enfoque autom\'atico. Al abrir el paquete \texttt{.apk} por primera vez, otorgue el permiso de \textbf{c\'amara} y, si desea consultar el tiempo y el mapa, el de \textbf{ubicaci\'on}. El modelo viene integrado y opera sin internet. No se necesita cuenta para revisar hojas, y desde \textbf{Perfil} se puede iniciar sesi\'on (Figura~\ref{fig:manual_1}a) para enviar aportes y avisos. En esa misma pesta\~na se consultan el n\'umero de fotos analizadas, el nivel alcanzado (de \textit{Nuevo} a \textit{Maestro del campo}) y los env\'ios pendientes.
 
 \subsection*{2. Inicio, clima y mapa de cobertura}
-La pantalla de \textbf{Inicio} (Figura~\ref{fig:manual_1}b) muestra el tablero agroclim\'atico con cach\'e local, accesos r\'apidos a escaneo y aportes, los cuatro diagn\'osticos recientes y el \textbf{mapa de cobertura} (Figura~\ref{fig:manual_1}c), con pines geolocalizados por severidad sobre vista satelital o est\'andar.
+La pantalla de \textbf{Inicio} (Figura~\ref{fig:manual_1}b) ofrece el bot\'on \textbf{Revisar una hoja}, las fotos de ejemplo de lo que reconoce la aplicaci\'on, el tiempo del d\'ia con copia local, el acceso a \textbf{Ay\'udenos con sus fotos}, las cuatro revisiones m\'as recientes y el mapa \textbf{D\'onde tom\'o sus fotos} (Figura~\ref{fig:manual_1}c), con puntos geolocalizados seg\'un la urgencia sobre foto a\'erea o mapa de calles.
 
 \begin{figure}[H]
 \centering
@@ -225,13 +225,13 @@ La pantalla de \textbf{Inicio} (Figura~\ref{fig:manual_1}b) muestra el tablero a
 \begin{minipage}[b]{0.28\linewidth}
 \centering
 \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{images/app/home.png}
-\caption*{\footnotesize b) Inicio y agroclima.}
+\caption*{\footnotesize b) Inicio y el tiempo.}
 \end{minipage}
 \hfill
 \begin{minipage}[b]{0.28\linewidth}
 \centering
 \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{images/app/map_screen.png}
-\caption*{\footnotesize c) Mapa de cobertura.}
+\caption*{\footnotesize c) Mapa de las fotos.}
 \end{minipage}
 \caption{Pantallas de acceso, inicio y monitoreo de parcela en DoctorMa\'iz.}
 \label{fig:manual_1}
@@ -240,15 +240,15 @@ La pantalla de \textbf{Inicio} (Figura~\ref{fig:manual_1}b) muestra el tablero a
 \clearpage
 % ==================== PÁGINA 2 DEL MANUAL ====================
 \subsection*{3. Escaneo guiado de la hoja}
-Al pulsar \textbf{Escanear} en la barra inferior se abre la c\'amara con la silueta foliar de gu\'ia (Figura~\ref{fig:manual_2}a):
+Al pulsar \textbf{Revisar} en la barra inferior se abre la c\'amara con la silueta foliar de gu\'ia (Figura~\ref{fig:manual_2}a):
 \begin{enumerate}\setlength{\itemsep}{2pt}
 \item Seleccione una hoja con s\'intomas visibles y ac\'erquese a \textbf{20--30~cm} hasta que la l\'amina llene el marco gu\'ia, dejando fuera suelo, sombras marcadas o maleza.
-\item En baja iluminaci\'on active el flash en la esquina superior derecha, o importe una fotograf\'ia existente desde la galer\'ia.
-\item Presione el obturador; la aplicaci\'on recorta el marco y ejecuta el diagn\'ostico localmente sin conexi\'on.
+\item Con poca luz active el bot\'on \textbf{Luz} en la esquina superior derecha, o elija una fotograf\'ia guardada con \textbf{Mis fotos}.
+\item Presione el bot\'on redondo. La aplicaci\'on recorta el marco y ejecuta el diagn\'ostico en el tel\'efono sin conexi\'on.
 \end{enumerate}
 
-\subsection*{4. Diagn\'ostico y gu\'ia visual de severidad}
-Cuando la fotograf\'ia es v\'alida, la pantalla de resultado (Figura~\ref{fig:manual_2}b) muestra la condici\'on detectada, su agente causal, el porcentaje de confianza (a\~nadiendo una segunda hip\'otesis si la confianza es moderada) y las recomendaciones de manejo. Al desplegar la \textbf{gu\'ia de severidad} (Figura~\ref{fig:manual_2}c), el productor compara su hoja con tres niveles de da\~no (\textit{leve}, \textit{moderado} y \textit{cr\'itico}) para decidir la intervenci\'on oportuna.
+\subsection*{4. Resultado y gu\'ia de da\~no}
+Cuando la fotograf\'ia es v\'alida, la pantalla de resultado (Figura~\ref{fig:manual_2}b) muestra un aviso de color (\textit{Bien}, \textit{Vigile} o \textit{Act\'ue pronto}), el nombre de la condici\'on, c\'omo se ve y la respuesta a \textit{?`Qu\'e tan segura est\'a la app?} en tres niveles (\textit{Muy segura}, \textit{Algo segura} y \textit{Poco segura}). Cuando est\'a poco segura, presenta adem\'as las dos condiciones m\'as probables. En la tarjeta \textbf{?`Qu\'e hacer?} (Figura~\ref{fig:manual_2}c) el productor compara su hoja con las descripciones \textit{Apenas empieza}, \textit{Ya se est\'a extendiendo} y \textit{Da\~no grave} para decidir la intervenci\'on. Una hoja sana tiene dos descripciones propias.
 
 \begin{figure}[H]
 \centering
@@ -261,31 +261,31 @@ Cuando la fotograf\'ia es v\'alida, la pantalla de resultado (Figura~\ref{fig:ma
 \begin{minipage}[b]{0.30\linewidth}
 \centering
 \includegraphics[width=\linewidth,height=7.6cm,keepaspectratio]{images/app/resultado-mancha-gris.png}
-\caption*{\footnotesize b) Diagn\'ostico.}
+\caption*{\footnotesize b) Resultado.}
 \end{minipage}
 \hfill
 \begin{minipage}[b]{0.30\linewidth}
 \centering
 \includegraphics[width=\linewidth,height=7.6cm,keepaspectratio]{images/app/resultado-severidad.png}
-\caption*{\footnotesize c) Gu\'ia de severidad.}
+\caption*{\footnotesize c) Gu\'ia de da\~no.}
 \end{minipage}
-\caption{Flujo de escaneo guiado, resultado de diagn\'ostico y escala de severidad.}
+\caption{C\'amara guiada, resultado del diagn\'ostico y gu\'ia de da\~no.}
 \label{fig:manual_2}
 \end{figure}
 
 \clearpage
 % ==================== PÁGINA 3 DEL MANUAL ====================
-\subsection*{5. Abstenci\'on, historial y aportes voluntarios}
-Si la toma est\'a desenfocada, tiene demasiado fondo o no corresponde a una hoja de ma\'iz, la aplicaci\'on muestra \guillemotleft Imagen no reconocida\guillemotright{} (Figura~\ref{fig:manual_3}a), no la guarda en el historial y solicita repetir el encuadre.
+\subsection*{5. Fotos rechazadas, historial y aportes}
+Si la toma est\'a desenfocada, tiene demasiado fondo o no corresponde a una hoja de ma\'iz, la aplicaci\'on muestra \guillemotleft No se ve bien\guillemotright{} (Figura~\ref{fig:manual_3}a), no la guarda en el historial y pide tomar otra foto.
 
-En \textbf{Historial} (Figura~\ref{fig:manual_3}b) se consultan todos los diagn\'osticos guardados con b\'usqueda por texto y filtros por clase; dentro de cada registro es posible enviar una \textbf{correcci\'on}. Desde \textbf{Contribuir} (Figura~\ref{fig:manual_3}c), el usuario con cuenta puede etiquetar nuevas fotograf\'ias de su parcela. Tanto aportes como correcciones quedan encolados en el tel\'efono y se sincronizan autom\'aticamente al recuperar se\~nal, mientras que el historial personal y las coordenadas GPS permanecen siempre privados en el dispositivo.
+En \textbf{Historial} (Figura~\ref{fig:manual_3}b) se consultan las revisiones guardadas, agrupadas por fecha y con filtros por condici\'on. Dentro de cada una, el bot\'on \textbf{?`No es correcto?} permite enviar un aviso. Desde \textbf{Ay\'udenos con sus fotos} (Figura~\ref{fig:manual_3}c) el usuario toma o elige una fotograf\'ia, indica qu\'e tiene la hoja y la confirma antes de enviarla, comparando su foto con la de ejemplo. Los aportes y los avisos quedan en el tel\'efono y se env\'ian cuando hay cuenta y conexi\'on, mientras que el historial y las coordenadas GPS no salen del dispositivo.
 
 \begin{figure}[H]
 \centering
 \begin{minipage}[b]{0.30\linewidth}
 \centering
 \includegraphics[width=\linewidth,height=6.8cm,keepaspectratio]{images/app/resultado-no-reconocida.png}
-\caption*{\footnotesize a) No reconocida.}
+\caption*{\footnotesize a) Foto rechazada.}
 \end{minipage}
 \hfill
 \begin{minipage}[b]{0.30\linewidth}
@@ -299,7 +299,7 @@ En \textbf{Historial} (Figura~\ref{fig:manual_3}b) se consultan todos los diagn\
 \includegraphics[width=\linewidth,height=6.8cm,keepaspectratio]{images/app/contribuir.png}
 \caption*{\footnotesize c) Aporte voluntario.}
 \end{minipage}
-\caption{Abstenci\'on de seguridad, consulta de historial y m\'odulo de aportes.}
+\caption{Foto rechazada, historial y env\'io de aportes.}
 \label{fig:manual_3}
 \end{figure}
 
@@ -313,9 +313,9 @@ En \textbf{Historial} (Figura~\ref{fig:manual_3}b) se consultan todos los diagn\
 \toprule
 \textbf{Situaci\'on en campo} & \textbf{Acci\'on recomendada} \\
 \midrule
-Aparece \guillemotleft Imagen no reconocida\guillemotright & Ac\'erquese a 20--30~cm, enfoque una sola hoja llenando el marco y evite contraluces o suelo en el fondo. \\
+Aparece \guillemotleft No se ve bien\guillemotright & Ac\'erquese a 20--30~cm, enfoque una sola hoja llenando el marco y evite contraluces o suelo en el fondo. \\
 Datos clim\'aticos no se actualizan & La app muestra la \'ultima lectura guardada en cach\'e; se actualizar\'an autom\'aticamente al recuperar conexi\'on. \\
-Aportes figuran como pendientes & Verifique tener sesi\'on iniciada y conexi\'on activa; luego pulse \textit{Sincronizar ahora} desde la pesta\~na \textbf{Perfil}. \\
+Aportes figuran como pendientes & Verifique tener sesi\'on iniciada y conexi\'on activa; luego pulse \textit{Enviar ahora} desde la pesta\~na \textbf{Perfil}. \\
 \bottomrule
 \end{tabularx}
 \end{singlespace}

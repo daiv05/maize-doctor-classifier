@@ -75,7 +75,7 @@ La Figura~\ref{fig:flujo_diagnostico_movil} sintetiza el flujo de diagn\'ostico 
 \node[inf, right=of pre] (inf) {\textbf{3. TFLite Int8 (C++)}\\[2pt]Tensor $3\times224\times224$\\9 logits + 1,280 rasgos};
 \node[dec, right=0.52cm of inf] (ood) {\textbf{\textquestiondown V\'alida?}\\\tiny RMD, $p_{\max}$,\\[-1pt]\tiny margen};
 
-\node[outno, below=0.92cm of pre, xshift=-0.2cm] (rej) {\textbf{Abstenci\'on segura:} muestra \guillemotleft Imagen no reconocida\guillemotright,\\no almacena en historial y solicita reencuadre.};
+\node[outno, below=0.92cm of pre, xshift=-0.2cm] (rej) {\textbf{Abstenci\'on segura:} muestra \guillemotleft No se ve bien\guillemotright,\\no almacena en historial y solicita reencuadre.};
 \node[outok, below=0.92cm of ood, xshift=-1.1cm] (ok) {\textbf{Diagn\'ostico local:} clase, confianza, hip\'otesis secundaria\\($<70\%$), gu\'ia de severidad y guardado en SQLite.};
 
 \draw[arr] (cap) -- (pre);
@@ -121,9 +121,9 @@ Medios y b\'oveda & Almac\'en privado y Android KeyStore & Fotograf\'ias comprim
 \toprule
 \textbf{M\'odulo de la aplicaci\'on} & \textbf{Capacidad ofrecida al productor} & \textbf{Sin red} & \textbf{Con red} \\
 \midrule
-Escaneo guiado y diagn\'ostico & Marco foliar $260\times320$~dp, clasificaci\'on en 9 clases, gr\'afico de confianza, hip\'otesis secundaria ($<70\%$) y abstenci\'on OOD. & S\'i & --- \\
+Escaneo guiado y diagn\'ostico & Marco foliar $260\times320$~dp, clasificaci\'on en 9 clases, medidor de certeza de tres niveles, hip\'otesis secundaria ($<70\%$) y abstenci\'on OOD. & S\'i & --- \\
 Gu\'ia de severidad y manejo & Acorde\'on visual comparativo de tres niveles de da\~no y recomendaciones agron\'omicas. & S\'i & --- \\
-Historial de parcela & Registro cronol\'ogico con b\'usqueda por texto y filtros r\'apidos por condici\'on. & S\'i & --- \\
+Historial de parcela & Registro cronol\'ogico agrupado por fecha y filtros r\'apidos por condici\'on. & S\'i & --- \\
 Mapa de cobertura & Cartograf\'ia Leaflet de hasta 50 escaneos geolocalizados con pines codificados por severidad (capas satelital Esri y OSM). & Pines GPS & Mosaicos \\
 Monitoreo agroclim\'atico & Tablero Open-Meteo de 4 variables con alertas fitosanitarias (roya 20--28~$^\circ$C, humedad $>80\%$, viento $>15$~km/h y humedad de suelo). & Cach\'e local & En vivo \\
 Ciencia ciudadana y correcciones & Captura voluntaria de fotograf\'ias etiquetadas y correcciones sobre diagn\'osticos para reentrenamiento futuro. & Cola local & Sincronizaci\'on \\
@@ -594,9 +594,9 @@ Para verificar paridad num\'erica entre la aplicaci\'on y el servidor, se proces
 Por \'ultimo, la interfaz incorpora los elementos descritos en el Cap\'itulo~3 (cuyas pantallas y recorrido operativo se presentan en el Manual de Usuario del Anexo~A):
 \begin{enumerate}
 \item \textbf{Marco gu\'ia.} La aplicaci\'on recorta la captura al marco con un margen de 15\%. En el tel\'efono de prueba, la imagen pasa de 12.6 a 3.02 megap\'ixeles.
-\item \textbf{Detector OOD.} Cuando la puntuaci\'on supera el umbral de 106.37, la aplicaci\'on muestra \guillemotleft Imagen no reconocida\guillemotright. El detector de distancia rechaz\'o las cinco im\'agenes sint\'eticas de prueba (negro, blanco, gris, ruido y azul) y, por error, el 3.8\% de 500 im\'agenes de prueba v\'alidas.
+\item \textbf{Detector OOD.} Cuando la puntuaci\'on supera el umbral de 106.37, la aplicaci\'on muestra \guillemotleft No se ve bien\guillemotright. El detector de distancia rechaz\'o las cinco im\'agenes sint\'eticas de prueba (negro, blanco, gris, ruido y azul) y, por error, el 3.8\% de 500 im\'agenes de prueba v\'alidas.
 \item \textbf{Filtro de hoja de ma\'iz.} Junto con las dem\'as reglas, rechaz\'o en promedio el 98.2\% de las im\'agenes ajenas reservadas de las trece categor\'ias y el 94.1\% en categor\'ias que no vio al ajustarse, con el arroz como caso m\'as d\'ebil (69.2\%). En la partici\'on de prueba del corpus el rechazo fue de 5.1\%, y en el tel\'efono se rechazaron 129 de 130 im\'agenes ajenas y 1 de 60 hojas de ma\'iz.
-\item \textbf{Aportes.} El productor puede guardar fotograf\'ias de su milpa para enviarlas cuando haya conexi\'on.
+\item \textbf{Aportes.} El productor puede guardar fotograf\'ias de su milpa para enviarlas cuando haya conexi\'on, y confirma la etiqueta antes de guardarlas.
 \end{enumerate}
 
 \subsection{S\'intesis de los Resultados}
