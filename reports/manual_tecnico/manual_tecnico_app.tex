@@ -1,0 +1,258 @@
+\documentclass[12pt,letterpaper]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{url}
+\usepackage{xurl}
+\urlstyle{tt}
+\usepackage[hidelinks]{hyperref}
+\usepackage[document]{ragged2e}
+
+\sloppy
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\contentsname}{\'Indice General}
+\renewcommand{\listtablename}{\'Indice de Tablas}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename\ \thechapter}}
+  {1ex}
+  {\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{10pt}{20pt}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+% Portada (formato institucional UES)
+% ---------------------------------------------------------------
+\begin{titlepage}
+\centering
+{\normalsize\bfseries UNIVERSIDAD DE EL SALVADOR\par}
+\vspace{0.3cm}
+{\normalsize\bfseries FACULTAD DE INGENIER\'IA Y ARQUITECTURA\par}
+\vspace{0.3cm}
+{\normalsize\bfseries ESCUELA DE INGENIER\'IA DE SISTEMAS INFORM\'ATICOS\par}
+\vspace{0.6cm}
+\includegraphics[width=0.22\linewidth]{img/logo_ues.png}\par
+\vspace{0.6cm}
+{\normalsize\bfseries CURSO DE ESPECIALIZACI\'ON EN MACHINE LEARNING\par}
+\vspace{0.6cm}
+{\normalsize\bfseries MANUAL T\'ECNICO DE LA APLICACI\'ON M\'OVIL ANDROID PARA EL DIAGN\'OSTICO FITOSANITARIO OFFLINE EN CULTIVOS DE MA\'IZ (DOCTOR MA\'IZ APP)\par}
+\vspace{0.8cm}
+{\small PRESENTADO POR:\par}
+\vspace{0.3cm}
+{\normalsize\bfseries JOS\'IAS ABNER RIVAS FUENTES -- RF20010\par}
+\vspace{0.15cm}
+{\normalsize\bfseries DAVID ALEJANDRO DERAS CERROS -- DC19019\par}
+\vspace{0.15cm}
+{\normalsize\bfseries ELMER EDENILSON ROSALES MOLINA -- RM20001\par}
+\vspace{0.8cm}
+{\small REPOSITORIO:\par}
+\vspace{0.15cm}
+{\small\texttt{maize-doctor-app} (v1.0.0)\par}
+\vfill
+{\small SAN SALVADOR, EL SALVADOR\par}
+{\small NOVIEMBRE DE 2026\par}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+\listoftables
+\newpage
+
+% ---------------------------------------------------------------
+\chapter{Prop\'osito, Arquitectura y Stack Tecnol\'ogico}
+% ---------------------------------------------------------------
+
+\section{Prop\'osito, Objetivos y Principios de Dise\~no}
+\begin{itemize}
+\item Documentar la arquitectura interna, el motor de inferencia local en TensorFlow Lite y los contratos de datos entre el modelo y la aplicaci\'on \texttt{doctor-maiz-app} (v1.0.0).
+\item Explicar el preprocesado bit-exacto, la persistencia sin conexi\'on con WatermelonDB y el proceso de compilaci\'on de producci\'on para Android.
+\item Garantizar una operaci\'on \textit{offline-first} en dispositivos Android de gama media y baja, ejecutando captura, verificaci\'on fuera de dominio y clasificaci\'on \'integramente en el tel\'efono.
+\end{itemize}
+
+\section{Stack Tecnol\'ogico}
+La aplicaci\'on est\'a construida con React Native y Expo en flujo nativo (\textit{bare/prebuild}), con tipado estricto en TypeScript (Tabla~\ref{tab:stack_app}).
+
+\begin{table}[H]
+\caption{Dependencias principales declaradas en \texttt{package.json}}
+\label{tab:stack_app}
+\centering
+\small
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tecnolog\'ia / Paquete} & \textbf{Versi\'on} & \textbf{Rol en la arquitectura} \\
+\midrule
+\path{react-native} / \path{react} & 0.86.0 / 19.2.3 & Runtime m\'ovil nativo e interfaz declarativa. \\
+\path{expo} / \path{typescript} & $\sim$57.0.8 / $\sim$6.0.3 & Infraestructura de c\'amara, archivos y tipado est\'atico. \\
+\path{react-native-fast-tflite} & \^{}3.0.1 & Ejecuci\'on nativa de \path{model_int8.tflite} en el dispositivo. \\
+\path{@shopify/react-native-skia} & 2.6.2 & Decodificaci\'on EXIF y reducci\'on inicial de imagen. \\
+\path{@nozbe/watermelondb} & \^{}0.28.0 & Base de datos SQLite reactiva para historial y aportes locales. \\
+\path{nativewind} / \path{tailwindcss} & \^{}4.2.6 / \^{}3.4.19 & Sistema de estilos utilitarios y paleta de alto contraste. \\
+\path{react-native-maps} & 1.27.2 & Mapa local de escaneos geolocalizados reales. \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\section{Organizaci\'on Modular (\texttt{src/})}
+El c\'odigo fuente separa la l\'ogica de inferencia, el contenido agron\'omico est\'atico, la persistencia y las vistas (Tabla~\ref{tab:estructura_app}).
+
+\begin{table}[H]
+\caption{Estructura de m\'odulos bajo \texttt{src/}}
+\label{tab:estructura_app}
+\centering
+\small
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{M\'odulo} & \textbf{Responsabilidad} \\
+\midrule
+\texttt{src/ml/} & Motor \texttt{TFLiteInferenceEngine}, preprocesado (\texttt{preprocessImageSkia.ts}, \texttt{resample.ts}), detector OOD, filtro de hoja y validaci\'on de contrato (\texttt{assertContract()}). \\
+\texttt{src/content/} & Cat\'alogo de diagn\'osticos y gu\'ia de severidad est\'atica (\texttt{severity.ts}) traducida a lenguaje llano para agricultores. \\
+\texttt{src/data/} & Modelos y repositorios de WatermelonDB para historial y aportes pendientes. \\
+\texttt{src/screens/} & Vistas organizadas por flujo: \texttt{scan}, \texttt{history}, \texttt{home}, \texttt{map}, \texttt{contributions} y \texttt{account}. \\
+\texttt{src/services/} & Sincronizaci\'on opcional con \texttt{maize-doctor-api}, GPS y comprobaci\'on de conectividad. \\
+\texttt{src/api/} y \texttt{src/auth/} & Cliente HTTP y manejo seguro de credenciales en \texttt{expo-secure-store}. \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+% ---------------------------------------------------------------
+\chapter{Motor de Inferencia Local y Contratos ML}
+% ---------------------------------------------------------------
+
+\section{Empaquetado del Modelo como Asset Est\'atico}
+La aplicaci\'on no descarga modelos en tiempo de ejecuci\'on ni realiza actualizaciones OTA del modelo. Todos los artefactos ML se empaquetan dentro del APK en \texttt{assets/model/} y Metro resuelve el binario mediante un \texttt{require} est\'atico en \texttt{src/ml/TFLiteInferenceEngine.ts} (Tabla~\ref{tab:assets_modelo}).
+
+\begin{table}[H]
+\caption{Artefactos contractuales bajo \texttt{assets/model/} (run oficial \texttt{20260921\_204608})}
+\label{tab:assets_modelo}
+\centering
+\small
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Archivo} & \textbf{Tama\~no} & \textbf{Contenido y funci\'on} \\
+\midrule
+\path{model_int8.tflite} & 3\,734\,640~B & EfficientNet-Lite0 cuantizado a \texttt{int8} con tres salidas: \texttt{logits} $[1,9]$, \texttt{features pooled} $[1,1280]$ y \texttt{bloque 5} $[1,192]$. \\
+\path{labels.json} & 1\,369~B & Orden exacto de las 9 clases y par\'ametros de entrada (\texttt{image\_size=224}). \\
+\path{ood_stats.json} & 1\,612\,920~B & Estad\'isticas RMD (\texttt{schema\_version=4}), proyecci\'on PCA ($1280 \to 182$) y umbral \texttt{106.37}. \\
+\path{leaf_gate.json} & 3\,240~B & Regresi\'on log\'istica sobre \textit{features} L2 del bloque~5 para filtrar im\'agenes ajenas al ma\'iz. \\
+\path{manifest.json} & 351~B & Trazabilidad del run (\texttt{20260921\_204608}), SHA-256 del \texttt{.tflite} y bandera de sincronizaci\'on conjunta. \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\section{Preprocesado Bit-Exacto y Rendimiento en Dispositivo}
+Para garantizar que la inferencia en el tel\'efono coincida con la evaluaci\'on de laboratorio en Python, \texttt{preprocessImageWithSkia} (\texttt{src/ml/preprocessImageSkia.ts}) decodifica la fotograf\'ia aplicando la rotaci\'on EXIF, reduce a la mitad lados mayores a $4\times 224$ p\'ixeles y delega el ajuste final a $224\times 224$ a \texttt{resizeBilinearAntialias} (\texttt{src/ml/resample.ts}). Esta funci\'on replica byte a byte el filtro \texttt{Resize} bilineal de Pillow y se verifica en \texttt{resample.test.ts}.
+
+En pruebas sobre hardware real (\textbf{Motorola edge 40 neo}) con 143 im\'agenes (95 de campo y 48 del corpus), la aplicaci\'on obtuvo \textbf{143/143 predicciones id\'enticas} al modelo \texttt{int8} del servidor, con medianas de \textbf{98~ms} en preprocesado y \textbf{23~ms} en inferencia (121~ms totales, muy por debajo del l\'imite de 300~ms).
+
+\section{Reglas de Rechazo y Validaci\'on Contractual}
+Una fotograf\'ia se marca como \textbf{no reconocida} (\texttt{isUnrecognized=true}) si incumple cualquiera de tres comprobaciones independientes:
+\begin{enumerate}
+\item Confianza m\'axima o margen de probabilidad \textit{softmax} insuficiente.
+\item Distancia relativa de Mahalanobis (RMD) superior al umbral de \texttt{ood\_stats.json} (\texttt{106.37}).
+\item Clasificaci\'on negativa del filtro de hoja (\texttt{leaf\_gate.json}) sobre el bloque~5.
+\end{enumerate}
+Al inicializar el motor, \texttt{assertContract()} valida dimensiones de entrada ($1\times 3\times 224\times 224$, \texttt{float32}), cantidad de clases contra \texttt{labels.json} y compatibilidad de dimensiones contra \texttt{ood\_stats.json} y \texttt{leaf\_gate.json}, fallando ruidosamente ante cualquier empaquetado inconsistente.
+
+% ---------------------------------------------------------------
+\chapter{Persistencia Offline y Gu\'ia de Severidad}
+% ---------------------------------------------------------------
+
+\section{Almacenamiento Local con WatermelonDB}
+Los escaneos realizados en campo, sus diagn\'osticos y las contribuciones fotogr\'aficas se almacenan localmente en SQLite mediante WatermelonDB. Cuando el usuario recupera conectividad y decide sincronizar, el servicio correspondiente env\'ia los registros pendientes hacia la API (\texttt{EXPO\_PUBLIC\_API\_URL}); si no hay red, toda la operaci\'on de diagn\'ostico e historial contin\'ua disponible sin degradaci\'on.
+
+\section{Contrato Est\'atico de la Gu\'ia de Severidad}
+El modelo embarcado predice la \textbf{clase} de enfermedad, plaga o deficiencia, no el grado de avance foliar. Para orientar al agricultor sin inventar una medici\'on autom\'atica, \texttt{src/content/severity.ts} expone el registro est\'atico \texttt{SEVERITY\_GUIDE} (\texttt{Record<DiagnosisClass, SeverityGuide>}), traducido a lenguaje cotidiano desde el cat\'alogo cient\'ifico homologado (CIMMYT, Embrapa, IPNI, USDA-ARS). Un conjunto de pruebas parametrizadas (\texttt{severity.test.ts}) verifica que no existan clases faltantes ni jerga t\'ecnica patom\'etrica en los textos visibles.
+
+% ---------------------------------------------------------------
+\chapter{Compilaci\'on de Producci\'on y Despliegue}
+% ---------------------------------------------------------------
+
+\section{Variables de Entorno y Guard de Producci\'on}
+La aplicaci\'on no utiliza EAS Build; el APK se compila localmente con Gradle. Con \texttt{NODE\_ENV=production}, Expo prioriza \texttt{.env.production} sobre \texttt{.env}, fijando en tiempo de compilaci\'on:
+\begin{itemize}
+\item \texttt{EXPO\_PUBLIC\_API\_URL=https://api.maize-doctor.deras.dev}
+\item \texttt{EXPO\_PUBLIC\_USE\_MOCK\_MODEL=false}
+\end{itemize}
+El punto de entrada \texttt{getInferenceEngine()} (\texttt{src/ml/index.ts}) lanza un error fatal si un compilado no-\texttt{\_\_DEV\_\_} intenta activar el modelo simulado, impidiendo publicar un APK con predicciones ficticias.
+
+\section{Requisitos y Flujo de Compilaci\'on Android}
+El entorno de compilaci\'on requiere \textbf{JDK~17} (JDK~25 provoca fallos de CMake en Android Studio) y \textbf{Android SDK} configurado en \texttt{ANDROID\_HOME}. Dado que \texttt{android/} est\'a excluido del control de versiones y \texttt{expo prebuild --platform android} lo regenera por completo, tras cada \textit{prebuild} deben existir dos archivos locales:
+\begin{itemize}
+\item \texttt{android/local.properties}: ruta escapada \texttt{sdk.dir=...} hacia el Android SDK.
+\item \texttt{android/keystore.properties}: credenciales de firma basadas en \texttt{android-keystore.properties.example}.
+\end{itemize}
+El comando \texttt{npm run build:apk} (\texttt{scripts/build-apk.js}) fuerza \texttt{NODE\_ENV=production} y aborta si falta \texttt{.env.production}. Si un daemon previo de Gradle bloquea el borrado de \texttt{android/} (\texttt{EBUSY}), deben detenerse los procesos Java antes de repetir el \textit{prebuild}.
+
+% ---------------------------------------------------------------
+\chapter{Calidad, Integraci\'on Continua y Actualizaci\'on del Modelo}
+% ---------------------------------------------------------------
+
+\section{Verificaci\'on Automatizada y Secrets de CI}
+Antes de integrar cambios o liberar una versi\'on, deben aprobarse las comprobaciones locales definidas en \texttt{package.json} (Tabla~\ref{tab:checks_app}).
+
+\begin{table}[H]
+\caption{Comandos de verificaci\'on de calidad en \texttt{maize-doctor-app}}
+\label{tab:checks_app}
+\centering
+\small
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Comando} & \textbf{Cobertura} \\
+\midrule
+\texttt{npm test} & Suite Jest (\texttt{jest-expo}): motor ML, preprocesado Pillow-equivalente, gu\'ia de severidad y pantallas. \\
+\texttt{npm run typecheck} & Verificaci\'on est\'atica estricta con \texttt{tsc --noEmit}. \\
+\texttt{npm run lint} & Reglas ESLint sobre archivos \texttt{.ts} y \texttt{.tsx}. \\
+\texttt{npm run build:apk} & Compilaci\'on reproducible de APK de producci\'on. \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+En GitHub Actions, la firma de releases y su registro autom\'atico en la API requieren los secrets \texttt{ANDROID\_KEYSTORE\_BASE64}, \texttt{ANDROID\_KEYSTORE\_PASSWORD}, \texttt{ANDROID\_KEY\_ALIAS}, \texttt{ANDROID\_KEY\_PASSWORD} y \texttt{RELEASE\_ADMIN\_TOKEN}.
+
+\section{Procedimiento de Actualizaci\'on del Modelo ML}
+Para reemplazar el modelo embarcado por una nueva versi\'on entrenada en \texttt{maize-doctor-classifier}:
+\begin{enumerate}
+\item Exportar en Linux el checkpoint a TFLite \texttt{int8} de tres salidas (\texttt{--formats tflite --quantize int8 --gate-block 5}).
+\item Evaluar el \texttt{.tflite} sobre el split de prueba completo (\texttt{make modal-eval-export-main}) y regenerar \texttt{ood\_stats.json} (\texttt{make compute-ood-stats}) y \texttt{leaf\_gate.json}.
+\item Sincronizar los cinco archivos en bloque hacia \texttt{assets/model/} mediante \texttt{sync\_mobile\_model}.
+\item Ejecutar \texttt{npm test} y \texttt{npm run typecheck} para verificar que \texttt{assertContract()} y \texttt{severity.test.ts} aprueban antes de compilar el nuevo APK.
+\end{enumerate}
+
+\end{document}
