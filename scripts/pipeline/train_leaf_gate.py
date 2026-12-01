@@ -88,7 +88,14 @@ def unseen_category_rejection(
     return rates
 
 
-def _init_worker(model_path: str, run_dir: str, config_path: str) -> None:
+def init_worker(model_path: str, run_dir: str, config_path: str) -> None:
+    """
+    Prepara el interprete y el preprocesado de un proceso de extraccion.
+
+    @param {str} model_path Modelo TFLite de tres salidas.
+    @param {str} run_dir Run cuyo contrato fija el preprocesado.
+    @param {str} config_path Ruta de `dataset.yaml`.
+    """
     from ai_edge_litert.interpreter import Interpreter
 
     from src.data.transforms import CornTransformFactory
@@ -114,7 +121,15 @@ def _extract_one(path: str) -> list[np.ndarray]:
     return [interpreter.get_tensor(o["index"])[0].copy() for o in interpreter.get_output_details()]
 
 
-def _extract(pool: Pool, paths: list[Path], cache: Path) -> list[np.ndarray]:
+def extract_outputs(pool: Pool, paths: list[Path], cache: Path) -> list[np.ndarray]:
+    """
+    Devuelve las tres salidas del modelo para cada imagen y reutiliza la cache si coincide.
+
+    @param {Pool} pool Procesos iniciados con `init_worker`.
+    @param {list[Path]} paths Imagenes.
+    @param {Path} cache Archivo `.npz` de cache.
+    @returns {list[np.ndarray]} Logits, features y bloque, en ese orden.
+    """
     listing = hashlib.sha256("\n".join(map(str, paths)).encode()).hexdigest()
     if cache.exists():
         stored = np.load(cache)
@@ -126,7 +141,15 @@ def _extract(pool: Pool, paths: list[Path], cache: Path) -> list[np.ndarray]:
     return outputs
 
 
-def _split_paths(splits_dir: Path, name: str, data_root: Path) -> list[Path]:
+def split_paths(splits_dir: Path, name: str, data_root: Path) -> list[Path]:
+    """
+    Rutas de las imagenes de una particion.
+
+    @param {Path} splits_dir Directorio con los CSV.
+    @param {str} name `train`, `val` o `test`.
+    @param {Path} data_root Raiz del dataset.
+    @returns {list[Path]} Rutas en el orden del CSV.
+    """
     with open(splits_dir / f"{name}.csv", encoding="utf-8") as handle:
         return [data_root / row["image_path"] for row in csv.DictReader(handle)]
 
@@ -161,22 +184,24 @@ def main() -> None:
     cache_dir.mkdir(parents=True, exist_ok=True)
     categories = list_negative_categories(args.negatives_dir)
     maize = {
-        name: _split_paths(args.splits_dir, name, args.data_root)
+        name: split_paths(args.splits_dir, name, args.data_root)
         for name in ("train", "val", "test")
     }
     rng = np.random.default_rng(args.seed)
     chosen = rng.choice(len(maize["train"]), min(args.maize_train, len(maize["train"])), False)
     maize["train"] = [maize["train"][i] for i in sorted(chosen)]
 
-    with Pool(
-        args.workers, _init_worker, (str(model_path), str(args.run_dir), args.config)
-    ) as pool:
-        outputs = {n: _extract(pool, p, cache_dir / f"maize_{n}.npz") for n, p in maize.items()}
+    with Pool(args.workers, init_worker, (str(model_path), str(args.run_dir), args.config)) as pool:
+        outputs = {
+            n: extract_outputs(pool, p, cache_dir / f"maize_{n}.npz") for n, p in maize.items()
+        }
         splits = {n: split_reserved(p, args.reserved, args.seed) for n, p in categories.items()}
         fit_outputs, reserved_outputs = {}, {}
         for name, (fit, reserved) in splits.items():
-            fit_outputs[name] = _extract(pool, fit, cache_dir / f"{name}_fit.npz")
-            reserved_outputs[name] = _extract(pool, reserved, cache_dir / f"{name}_reserved.npz")
+            fit_outputs[name] = extract_outputs(pool, fit, cache_dir / f"{name}_fit.npz")
+            reserved_outputs[name] = extract_outputs(
+                pool, reserved, cache_dir / f"{name}_reserved.npz"
+            )
             print(f"extraido {name}", flush=True)
 
     block = {n: v[2] for n, v in outputs.items()}
