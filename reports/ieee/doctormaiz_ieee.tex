@@ -548,7 +548,7 @@ Medios y bóveda & Sandbox local y Android KeyStore & Fotos a 1,024\,px JPEG (0.
 \includegraphics[width=0.148\textwidth]{app/resultado-severidad.png} &
 \includegraphics[width=0.148\textwidth]{app/resultado-no-reconocida.png} &
 \includegraphics[width=0.148\textwidth]{app/contribuir.png} \\
-\footnotesize (a) Inicio & \footnotesize (b) Marco guía & \footnotesize (c) Diagnóstico & \footnotesize (d) Guía de severidad & \footnotesize (e) Imagen no reconocida & \footnotesize (f) Aportes
+\footnotesize (a) Inicio & \footnotesize (b) Marco guía & \footnotesize (c) Diagnóstico & \footnotesize (d) Guía de severidad & \footnotesize (e) Foto rechazada & \footnotesize (f) Aportes
 \end{tabular}
 \caption{Pantallas principales de la aplicación móvil DoctorMaíz.}
 \label{fig:app}
@@ -580,9 +580,9 @@ La Fig.~\ref{fig:app} muestra las pantallas principales y la Tabla~\ref{tab:capa
 \toprule
 \textbf{Módulo} & \textbf{Funcionalidad para el productor} & \textbf{Offline} & \textbf{Online} \\
 \midrule
-Escaneo y diagnóstico & Marco guía, 9 clases, gráfico de confianza, hipótesis secundaria ($p_{(1)}<70\%$) y abstención OOD. & Sí & --- \\
+Escaneo y diagnóstico & Marco guía, 9 clases, medidor de certeza, hipótesis secundaria ($p_{(1)}<70\%$) y abstención OOD. & Sí & --- \\
 Guía de severidad & Comparación visual guiada por niveles de daño y manejo recomendado. & Sí & --- \\
-Historial local & Búsqueda por texto, agrupación por fecha y filtros por condición. & Sí & --- \\
+Historial local & Agrupación por fecha y filtros por condición. & Sí & --- \\
 Mapa de cobertura & Hasta 50 escaneos geolocalizados en Leaflet con pines por severidad (Esri/OSM). & Pines & Mosaicos \\
 Agroclima & Open-Meteo en 4 variables con alertas (roya 20--28\,$^\circ$C, humedad $>80\%$, viento $>15$\,km/h, suelo). & Caché & En vivo \\
 Ciencia ciudadana & Envío voluntario de correcciones y fotografías etiquetadas para reentrenar. & Cola & Sync \\
