@@ -2,7 +2,8 @@
 
 `config/gate_negatives_manifest.csv` fija que archivos componen cada categoria y su
 SHA-256. Los archivos descargados se guardan en `--cache-dir` y las imagenes en
-`--output-dir`, una carpeta por categoria.
+`--output-dir`, una carpeta por categoria. Las hojas de maiz de PlantDoc listadas en
+`config/ood_assets_manifest.csv` se guardan en `--external-dir` y no entran al ajuste.
 
 Uso:
     pip install -e ".[gate]"
@@ -30,6 +31,8 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = PROJECT_ROOT / "config" / "gate_negatives_manifest.csv"
+ASSETS_MANIFEST = PROJECT_ROOT / "config" / "ood_assets_manifest.csv"
+EXTERNAL_PREFIX = "data/ood_external/"
 HEADERS = {"User-Agent": "dataset-fetch/1.0"}
 HF = "https://huggingface.co"
 ARCHIVES = {
@@ -182,13 +185,7 @@ def beans(cache: Path, writer: _Writer) -> None:
                     index += 1
 
 
-def leaves_people_animals_rooms(cache: Path, writer: _Writer) -> None:
-    """
-    Genera `otras_hojas` (PlantDoc sin maiz), `personas`, `animales` e `interiores` (COCO).
-
-    @param {Path} cache Carpeta de archivos descargados.
-    @param {_Writer} writer Destino de las imagenes.
-    """
+def _plantdoc_groups(cache: Path) -> tuple[dict[str, list[str]], list[str]]:
     repo = cache / "plantdoc.git"
     if not repo.is_dir():
         subprocess.run(["git", "clone", "--bare", "-q", PLANTDOC_REPO, str(repo)], check=True)
@@ -202,7 +199,17 @@ def leaves_people_animals_rooms(cache: Path, writer: _Writer) -> None:
         parts = path.decode("utf-8", "replace").split("/")
         if len(parts) == 3 and parts[0] in ("train", "test"):
             groups[parts[1]].append(meta.split()[2].decode())
+    return groups, git
 
+
+def leaves_people_animals_rooms(cache: Path, writer: _Writer) -> None:
+    """
+    Genera `otras_hojas` (PlantDoc sin maiz), `personas`, `animales` e `interiores` (COCO).
+
+    @param {Path} cache Carpeta de archivos descargados.
+    @param {_Writer} writer Destino de las imagenes.
+    """
+    groups, git = _plantdoc_groups(cache)
     rng = random.Random(0)
     index = 0
     for group, blobs in sorted(groups.items()):
@@ -250,6 +257,43 @@ def leaves_people_animals_rooms(cache: Path, writer: _Writer) -> None:
         used.update(picked)
         jobs += [(category, f"{int(i):012d}.jpg", "val2017") for i in picked]
     _coco_download(jobs, writer)
+
+
+def read_external_manifest(path: Path) -> dict[str, dict[str, str]]:
+    """
+    Extrae del manifiesto de activos las imagenes de maiz de otro origen.
+
+    @param {Path} path CSV con columnas `path` y `sha256`.
+    @returns {dict[str, dict[str, str]]} Por categoria, SHA-256 de cada archivo.
+    """
+    manifest: dict[str, dict[str, str]] = defaultdict(dict)
+    with open(path, encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row["path"].startswith(EXTERNAL_PREFIX):
+                category, name = row["path"][len(EXTERNAL_PREFIX) :].split("/", 1)
+                manifest[category][name] = row["sha256"]
+    return dict(manifest)
+
+
+def plantdoc_maize(cache: Path, writer: _Writer) -> None:
+    """
+    Genera `maiz_plantdoc` desde el mismo repositorio de PlantDoc.
+
+    @param {Path} cache Carpeta de archivos descargados.
+    @param {_Writer} writer Destino de las imagenes.
+    """
+    groups, git = _plantdoc_groups(cache)
+    for group, blobs in sorted(groups.items()):
+        if not group.lower().startswith("corn"):
+            continue
+        tag = "".join(c if c.isalnum() else "_" for c in group)
+        for index, blob in enumerate(blobs):
+            name = f"{tag}__{index}.jpg"
+            if writer.wants("maiz_plantdoc", name):
+                content = subprocess.run(
+                    [*git, "cat-file", "blob", blob], capture_output=True, check=True
+                ).stdout
+                writer.save("maiz_plantdoc", name, content)
 
 
 def sugarcane_and_rice(cache: Path, writer: _Writer) -> None:
@@ -366,6 +410,7 @@ def main() -> None:
     """Descarga lo que falte y verifica el resultado contra el manifiesto."""
     parser = argparse.ArgumentParser(description="Descarga las imagenes ajenas al maiz.")
     parser.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "data" / "gate_negatives")
+    parser.add_argument("--external-dir", type=Path, default=PROJECT_ROOT / "data" / "ood_external")
     parser.add_argument(
         "--cache-dir", type=Path, default=PROJECT_ROOT / "data" / "gate_negatives_cache"
     )
@@ -388,8 +433,14 @@ def main() -> None:
             print(f"listo {step.__name__}", flush=True)
         except Exception as error:
             print(f"fallo {step.__name__}: {type(error).__name__}: {error}", flush=True)
-    problems = verify(args.output_dir, manifest)
-    total = sum(len(files) for files in manifest.values())
+    external = read_external_manifest(ASSETS_MANIFEST)
+    try:
+        plantdoc_maize(args.cache_dir, _Writer(args.external_dir, external))
+        print("listo plantdoc_maize", flush=True)
+    except Exception as error:
+        print(f"fallo plantdoc_maize: {type(error).__name__}: {error}", flush=True)
+    problems = verify(args.output_dir, manifest) + verify(args.external_dir, external)
+    total = sum(len(files) for files in [*manifest.values(), *external.values()])
     print(f"{total - len(problems)} de {total} imagenes coinciden con el manifiesto")
     if problems:
         raise SystemExit("\n".join(problems[:20]))
