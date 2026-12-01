@@ -1,0 +1,195 @@
+{
+  "model_sha256": "6ad8e44f24e7fee97739d78d9d9f14bc12b22f3e0c5857fa6b40c5ca78b584bc",
+  "categories": {
+    "animales": {
+      "reserved_images": 22,
+      "reserved_without_filter": 54.5455,
+      "reserved_with_filter": 95.4545,
+      "unseen_without_filter": 55.5556,
+      "unseen_with_filter": 100.0
+    },
+    "arroz": {
+      "reserved_images": 60,
+      "reserved_without_filter": 65.0,
+      "reserved_with_filter": 96.6667,
+      "unseen_without_filter": 65.8333,
+      "unseen_with_filter": 69.1667
+    },
+    "cana": {
+      "reserved_images": 60,
+      "reserved_without_filter": 83.3333,
+      "reserved_with_filter": 98.3333,
+      "unseen_without_filter": 87.0833,
+      "unseen_with_filter": 91.6667
+    },
+    "flores": {
+      "reserved_images": 100,
+      "reserved_without_filter": 61.0,
+      "reserved_with_filter": 99.0,
+      "unseen_without_filter": 53.0,
+      "unseen_with_filter": 97.0
+    },
+    "frijol": {
+      "reserved_images": 52,
+      "reserved_without_filter": 69.2308,
+      "reserved_with_filter": 98.0769,
+      "unseen_without_filter": 57.4163,
+      "unseen_with_filter": 89.4737
+    },
+    "interiores": {
+      "reserved_images": 60,
+      "reserved_without_filter": 56.6667,
+      "reserved_with_filter": 100.0,
+      "unseen_without_filter": 50.4167,
+      "unseen_with_filter": 99.1667
+    },
+    "macetas": {
+      "reserved_images": 78,
+      "reserved_without_filter": 57.6923,
+      "reserved_with_filter": 98.7179,
+      "unseen_without_filter": 56.5916,
+      "unseen_with_filter": 98.7138
+    },
+    "manos": {
+      "reserved_images": 18,
+      "reserved_without_filter": 77.7778,
+      "reserved_with_filter": 100.0,
+      "unseen_without_filter": 57.5342,
+      "unseen_with_filter": 100.0
+    },
+    "objetos": {
+      "reserved_images": 100,
+      "reserved_without_filter": 34.0,
+      "reserved_with_filter": 96.0,
+      "unseen_without_filter": 49.0,
+      "unseen_with_filter": 96.0
+    },
+    "otras_hojas": {
+      "reserved_images": 144,
+      "reserved_without_filter": 68.0556,
+      "reserved_with_filter": 97.2222,
+      "unseen_without_filter": 66.782,
+      "unseen_with_filter": 91.6955
+    },
+    "personas": {
+      "reserved_images": 60,
+      "reserved_without_filter": 73.3333,
+      "reserved_with_filter": 100.0,
+      "unseen_without_filter": 74.1667,
+      "unseen_with_filter": 99.5833
+    },
+    "sorgo_maleza": {
+      "reserved_images": 60,
+      "reserved_without_filter": 35.0,
+      "reserved_with_filter": 96.6667,
+      "unseen_without_filter": 49.5833,
+      "unseen_with_filter": 91.6667
+    },
+    "suelo": {
+      "reserved_images": 60,
+      "reserved_without_filter": 23.3333,
+      "reserved_with_filter": 100.0,
+      "unseen_without_filter": 28.75,
+      "unseen_with_filter": 98.75
+    }
+  },
+  "average": {
+    "reserved_without_filter": 58.3822,
+    "reserved_with_filter": 98.1645,
+    "unseen_without_filter": 57.8241,
+    "unseen_with_filter": 94.0679
+  },
+  "corpus_test": {
+    "images": 5015,
+    "without_filter": 4.5264,
+    "with_filter": 5.1246,
+    "per_class": {
+      "common_rust": {
+        "without_filter": 2.0649,
+        "with_filter": 2.0649
+      },
+      "fall_armyworm": {
+        "without_filter": 4.533,
+        "with_filter": 7.0055
+      },
+      "gray_leaf_spot": {
+        "without_filter": 8.3045,
+        "with_filter": 8.6505
+      },
+      "healthy": {
+        "without_filter": 1.9832,
+        "with_filter": 2.2883
+      },
+      "lethal_necrosis": {
+        "without_filter": 2.3884,
+        "with_filter": 2.3884
+      },
+      "nitrogen_deficiency": {
+        "without_filter": 14.9606,
+        "with_filter": 17.3228
+      },
+      "northern_corn_leaf_blight": {
+        "without_filter": 4.5854,
+        "with_filter": 4.5854
+      },
+      "phosphorus_deficiency": {
+        "without_filter": 17.1429,
+        "with_filter": 18.5714
+      },
+      "potassium_deficiency": {
+        "without_filter": 25.8065,
+        "with_filter": 27.957
+      }
+    }
+  },
+  "field": {
+    "int8": {
+      "without_filter": {
+        "photos": 97,
+        "correct": 40,
+        "rejected": 50,
+        "errors": 57,
+        "errors_rejected": 38,
+        "correct_rejected": 12,
+        "accepted": 47,
+        "accepted_correct": 28,
+        "accepted_errors": 19
+      },
+      "with_filter": {
+        "photos": 97,
+        "correct": 40,
+        "rejected": 57,
+        "errors": 57,
+        "errors_rejected": 43,
+        "correct_rejected": 14,
+        "accepted": 40,
+        "accepted_correct": 26,
+        "accepted_errors": 14
+      }
+    },
+    "fp32": {
+      "without_filter": {
+        "photos": 97,
+        "correct": 41,
+        "rejected": 49,
+        "errors": 56,
+        "errors_rejected": 37,
+        "correct_rejected": 12,
+        "accepted": 48,
+        "accepted_correct": 29,
+        "accepted_errors": 19
+      },
+      "with_filter": {
+        "photos": 97,
+        "correct": 41,
+        "rejected": 56,
+        "errors": 56,
+        "errors_rejected": 42,
+        "correct_rejected": 14,
+        "accepted": 41,
+        "accepted_correct": 27,
+        "accepted_errors": 14
+      }
+    }
+  }
+}
