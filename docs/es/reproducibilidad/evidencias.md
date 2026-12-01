@@ -157,6 +157,15 @@ Run `20260921_204608`, checkpoint `860180f3…`. Los archivos pesados (`model.on
 | OOD: 5/5 imágenes sintéticas detectadas y 19 de 500 de prueba rechazadas (3.8 %) | [ood_validation.json](../reproducibilidad/evidencia/export_movil_20260921_204608/ood_validation.json) | `5656bf5565717a06ed2dbe57d6eee992982ce2a63023a9cce223dcf18d4ed95e` |
 | Filtro de hoja: umbral 1.2134 (percentil 99 de validación), 0.9 % del test rechazado por el filtro solo y cifras por categoría | [leaf_gate_metadata.json](../reproducibilidad/evidencia/export_movil_20260921_204608/leaf_gate_metadata.json) | `5e91cd79f6183fdd5685a23cc5f83d0c0abe1f83fade2c691658f5be171cf388`; `leaf_gate.json` completo: `a793375d5c368427f44c5096af144284339715de86cf02121a5772c734fb4147` |
 
+## Detector OOD del modelo oficial
+
+| Afirmación | Artefacto | SHA-256 |
+|---|---|---|
+| 11 fotos de cámara de objetos | [camara_objetos.csv](evidencia/ood_20260921_204608/camara_objetos.csv) | `13cc189cf0b9a3535958fbcfd9cc76051a9ed61989ec51170570d62f7cc226f2` |
+| Comparaciones de diseño del detector sobre el split oficial | [ood_design_comparison.json](evidencia/ood_20260921_204608/ood_design_comparison.json) | `d131fa5a7dab6962db2cfd7f0b149f7b80036257ddcb3e400106528edd9a2f0f` |
+| Detector completo: rechazo por categoría ajena, prueba del corpus por clase y fotos externas | [ood_evaluation.json](evidencia/ood_20260921_204608/ood_evaluation.json) | `06487d65c25c93c5626c6c52ecf0bfa70af1aafb296f4c944c12451b2be1c030` |
+| 287 imágenes procesadas en el teléfono | [telefono_287.csv](evidencia/ood_20260921_204608/telefono_287.csv) | `22b85a3991deabdcfffd44b80cfcfc3bd9cdcd68ee305869e4769d4f6b385e66` |
+
 ## Etapa 2 — Lite0 `20260812_221429`
 
 Evidencia en [`resultados/evidencia/etapa2_lite0_20260812_221429/`](../resultados/evidencia/etapa2_lite0_20260812_221429/summary.json): resumen del run, reporte de clasificación, matriz de confusión y calibración de test, evaluación int8 (Macro-F1 0.9474), equidad por fuente y las cuatro celdas del k-fold 2x2 (`kfold_summary.json` y `kfold_metrics.csv`). El corpus de esa etapa tiene 33 433 muestras (23 403 / 5 015 / 5 015) y comparte 2 539 imágenes de test con el split vigente; sobre ellas, McNemar da 23 frente a 22 discordancias (p = 1.00). Hashes de referencia:

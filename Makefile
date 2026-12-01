@@ -280,6 +280,19 @@ train-leaf-gate:
 		--splits-dir $(SPLITS_DIR) \
 		--negatives-dir data/gate_negatives
 
+.PHONY: evaluate-ood-detector compare-ood-designs
+
+evaluate-ood-detector:
+	$(PYTHON) scripts/pipeline/evaluate_ood_detector.py \
+		--run-dir $(RUN_DIR) \
+		--splits-dir $(SPLITS_DIR) \
+		--field-dir Imagenes
+
+compare-ood-designs:
+	$(PYTHON) scripts/experiments/ood_design_comparison.py \
+		--run-dir $(RUN_DIR) \
+		--splits-dir $(SPLITS_DIR)
+
 .PHONY: compute-ood-stats
 compute-ood-stats:
 	$(PYTHON) scripts/pipeline/compute_ood_stats.py \

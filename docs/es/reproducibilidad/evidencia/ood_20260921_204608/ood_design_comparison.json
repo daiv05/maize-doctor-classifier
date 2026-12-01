@@ -1,0 +1,257 @@
+{
+  "causes": {
+    "accepted_non_maize": 1304,
+    "accepted_as_fall_armyworm": 90.2,
+    "nearest_neighbour_fall_armyworm": 85.3,
+    "val_nearest_distance_p50": 105.2,
+    "val_nearest_distance_p95": 848.8,
+    "val_relative_distance_p95": 76.75,
+    "non_maize_median_range": [
+      952,
+      1787
+    ]
+  },
+  "scores": {
+    "distancia_relativa": {
+      "test": 4.9,
+      "macetas": 61.7,
+      "flores": 61.0,
+      "frijol": 64.4,
+      "objetos": 50.8,
+      "auroc": 0.942
+    },
+    "mahalanobis_sin_fondo": {
+      "test": 4.9,
+      "macetas": 65.0,
+      "flores": 64.0,
+      "frijol": 64.4,
+      "objetos": 54.8,
+      "auroc": 0.941
+    },
+    "diez_vecinos": {
+      "test": 4.9,
+      "macetas": 65.6,
+      "flores": 65.6,
+      "frijol": 65.9,
+      "objetos": 56.2,
+      "auroc": 0.944
+    },
+    "residual_pca": {
+      "test": 4.9,
+      "macetas": 58.9,
+      "flores": 58.6,
+      "frijol": 59.4,
+      "objetos": 46.2,
+      "auroc": 0.933
+    },
+    "energia": {
+      "test": 5.2,
+      "macetas": 48.8,
+      "flores": 56.0,
+      "frijol": 60.5,
+      "objetos": 39.0,
+      "auroc": 0.757
+    },
+    "probabilidad_maxima": {
+      "test": 5.1,
+      "macetas": 57.3,
+      "flores": 56.2,
+      "frijol": 68.6,
+      "objetos": 47.8,
+      "auroc": 0.745
+    }
+  },
+  "distance_variants": {
+    "validation_budget": 4.3,
+    "distancia_relativa": {
+      "non_maize": 57.4,
+      "cana": 86.7,
+      "arroz": 68.0,
+      "test": 4.2
+    },
+    "umbral_por_clase": {
+      "non_maize": 52.0,
+      "cana": 73.3,
+      "arroz": 46.0,
+      "test": 4.4
+    },
+    "pca_999": {
+      "non_maize": 65.4,
+      "cana": 90.3,
+      "arroz": 70.7,
+      "test": 4.3
+    },
+    "covarianza_regularizada": {
+      "non_maize": 59.2,
+      "cana": 87.7,
+      "arroz": 63.7,
+      "test": 3.8
+    },
+    "pca_95": {
+      "non_maize": 44.8,
+      "cana": 81.0,
+      "arroz": 59.7,
+      "test": 3.9
+    },
+    "sin_l2": {
+      "non_maize": 47.8,
+      "cana": 81.7,
+      "arroz": 61.7,
+      "test": 4.1
+    },
+    "bloque_5": {
+      "non_maize": 82.4,
+      "cana": 89.3,
+      "arroz": 62.3,
+      "test": 4.0
+    },
+    "media_con_bloques": {
+      "non_maize": 78.4,
+      "cana": 93.0,
+      "arroz": 75.3,
+      "test": 4.3
+    }
+  },
+  "filter_placement": {
+    "sin_filtro": {
+      "non_maize": 57.4,
+      "cana": 86.7,
+      "arroz": 68.0,
+      "test": 4.2
+    },
+    "penultima": {
+      "non_maize": 90.2,
+      "cana": 94.7,
+      "arroz": 80.3,
+      "test": 4.7
+    },
+    "bloque_5": {
+      "non_maize": 97.2,
+      "cana": 98.7,
+      "arroz": 93.7,
+      "test": 4.9
+    },
+    "mobilenet": {
+      "non_maize": 99.4,
+      "cana": 100.0,
+      "arroz": 97.3,
+      "test": 5.0
+    },
+    "lite0": {
+      "non_maize": 99.9,
+      "cana": 100.0,
+      "arroz": 98.7,
+      "test": 5.3
+    },
+    "dinov2": {
+      "non_maize": 100.0,
+      "cana": 100.0,
+      "arroz": 100.0,
+      "test": 5.2
+    }
+  },
+  "error_detection": {
+    "prueba": {
+      "images": 1500,
+      "coverage": 0.96,
+      "distancia_relativa": {
+        "accuracy": 97.5,
+        "auroc": 0.835,
+        "accepted_errors": 20
+      },
+      "mahalanobis_sin_fondo": {
+        "accuracy": 97.5,
+        "auroc": 0.932,
+        "accepted_errors": 20
+      },
+      "probabilidad_maxima": {
+        "accuracy": 97.5,
+        "auroc": 0.671,
+        "accepted_errors": 17
+      },
+      "ocho_vistas": {
+        "accuracy": 97.9,
+        "auroc": 0.826,
+        "accepted_errors": 15
+      },
+      "tres_semillas": {
+        "accuracy": 97.7,
+        "auroc": 0.831,
+        "accepted_errors": 17
+      },
+      "semillas_y_vistas": {
+        "accuracy": 97.4,
+        "auroc": 0.881,
+        "accepted_errors": 15
+      }
+    },
+    "plantdoc": {
+      "images": 345,
+      "coverage": 0.45,
+      "distancia_relativa": {
+        "accuracy": 46.7,
+        "auroc": 0.593,
+        "accepted_errors": 67
+      },
+      "mahalanobis_sin_fondo": {
+        "accuracy": 46.7,
+        "auroc": 0.646,
+        "accepted_errors": 63
+      },
+      "probabilidad_maxima": {
+        "accuracy": 46.7,
+        "auroc": 0.58,
+        "accepted_errors": 68
+      },
+      "ocho_vistas": {
+        "accuracy": 48.4,
+        "auroc": 0.548,
+        "accepted_errors": 71
+      },
+      "tres_semillas": {
+        "accuracy": 49.3,
+        "auroc": 0.606,
+        "accepted_errors": 64
+      },
+      "semillas_y_vistas": {
+        "accuracy": 49.3,
+        "auroc": 0.605,
+        "accepted_errors": 67
+      }
+    },
+    "externas": {
+      "images": 80,
+      "coverage": 0.45,
+      "distancia_relativa": {
+        "accuracy": 42.5,
+        "auroc": 0.797,
+        "accepted_errors": 11
+      },
+      "mahalanobis_sin_fondo": {
+        "accuracy": 42.5,
+        "auroc": 0.854,
+        "accepted_errors": 10
+      },
+      "probabilidad_maxima": {
+        "accuracy": 42.5,
+        "auroc": 0.718,
+        "accepted_errors": 13
+      },
+      "ocho_vistas": {
+        "accuracy": 47.5,
+        "auroc": 0.75,
+        "accepted_errors": 11
+      },
+      "tres_semillas": {
+        "accuracy": 46.2,
+        "auroc": 0.805,
+        "accepted_errors": 8
+      },
+      "semillas_y_vistas": {
+        "accuracy": 46.2,
+        "auroc": 0.85,
+        "accepted_errors": 8
+      }
+    }
+  }
+}
