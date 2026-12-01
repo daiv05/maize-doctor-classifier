@@ -1,4 +1,4 @@
-# Maize 2 - Roboflow (maize-2-qag1o-76kth)
+# Maize 2 - Roboflow (maize-2-qag1o)
 
 ## Identificador
 
@@ -6,7 +6,7 @@
 
 ## Descripción
 
-Dataset de detección de deficiencias nutricionales en hojas de maíz, publicado en Roboflow Universe por el workspace `david-deras`. Las imágenes están anotadas en formato YOLOv8 (bounding boxes) y fueron capturadas en condiciones de campo real.
+Dataset de detección de deficiencias nutricionales en hojas de maíz, publicado en Roboflow Universe por Trunojoyo. Las imágenes están anotadas en formato YOLOv8 (bounding boxes) y fueron capturadas en condiciones de campo real.
 
 Es la fuente más productiva de las cuatro incorporadas en agosto 2026 para las tres clases de deficiencia nutricional, que eran las de menor representación del corpus.
 
@@ -68,11 +68,12 @@ Distribución por clase (instancias en etiquetas e imágenes que contienen la cl
 
 ## Origen
 
-1. [Dataset en Roboflow Universe](https://universe.roboflow.com/david-deras/maize-2-qag1o-76kth/dataset/1)
+1. [Dataset original en Roboflow Universe](https://universe.roboflow.com/trunojoyo-q8vus/maize-2-qag1o), de Trunojoyo
+2. [Copia descargada para este proyecto](https://universe.roboflow.com/david-deras/maize-2-qag1o-76kth/dataset/1)
 
 ## Citación
 
-@misc{ maize-2-qag1o-76kth_dataset, title = { Maize 2 Dataset }, type = { Open Source Dataset }, author = { David Deras }, howpublished = { \url{ https://universe.roboflow.com/david-deras/maize-2-qag1o-76kth } }, url = { https://universe.roboflow.com/david-deras/maize-2-qag1o-76kth }, journal = { Roboflow Universe }, publisher = { Roboflow }, year = { 2026 }, month = { aug }, note = { visited on 2026-08-11 }, }
+@misc{ maize-2-qag1o_dataset, title = { Maize 2 Dataset }, type = { Open Source Dataset }, author = { Trunojoyo }, howpublished = { \url{ https://universe.roboflow.com/trunojoyo-q8vus/maize-2-qag1o } }, url = { https://universe.roboflow.com/trunojoyo-q8vus/maize-2-qag1o }, journal = { Roboflow Universe }, publisher = { Roboflow }, year = { 2026 }, month = { jun }, note = { visited on 2026-11-30 }, }
 
 ## Licencia
 

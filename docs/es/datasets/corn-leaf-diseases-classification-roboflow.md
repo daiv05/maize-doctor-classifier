@@ -1,4 +1,4 @@
-# Corn Leaf Diseases Classification - Roboflow (corn-leaf-diseases-classifcation-nwmtk)
+# Corn Leaf Diseases Classification - Roboflow (corn-leaf-diseases-classifcation)
 
 ## Identificador
 
@@ -8,7 +8,7 @@
 
 ## Descripción
 
-Dataset de segmentación de enfermedades foliares en maíz, publicado en Roboflow Universe por el workspace `david-deras`. Anotado en formato YOLOv8 de **polígono**, sobre imágenes de campo real.
+Dataset de segmentación de enfermedades foliares en maíz, publicado en Roboflow Universe por Clent Anthony Barba. Anotado en formato YOLOv8 de **polígono**, sobre imágenes de campo real.
 
 De este dataset solo interesa la clase `gray_leaf_spot`; es la fuente individual que más aporta a esa clase entre los cuatro datasets nuevos.
 
@@ -66,11 +66,12 @@ Todas las anotaciones son polígonos de segmentación (14 416 líneas, 0 bbox).
 
 ## Origen
 
-1. [Dataset en Roboflow Universe](https://universe.roboflow.com/david-deras/corn-leaf-diseases-classifcation-nwmtk/dataset/1)
+1. [Dataset original en Roboflow Universe](https://universe.roboflow.com/clent-anthony-barba/corn-leaf-diseases-classifcation), de Clent Anthony Barba
+2. [Copia descargada para este proyecto](https://universe.roboflow.com/david-deras/corn-leaf-diseases-classifcation-nwmtk/dataset/1)
 
 ## Citación
 
-@misc{ corn-leaf-diseases-classifcation-nwmtk_dataset, title = { corn leaf diseases classifcation Dataset }, type = { Open Source Dataset }, author = { David Deras }, howpublished = { \url{ https://universe.roboflow.com/david-deras/corn-leaf-diseases-classifcation-nwmtk } }, url = { https://universe.roboflow.com/david-deras/corn-leaf-diseases-classifcation-nwmtk }, journal = { Roboflow Universe }, publisher = { Roboflow }, year = { 2026 }, month = { aug }, note = { visited on 2026-08-11 }, }
+@misc{ corn-leaf-diseases-classifcation_dataset, title = { corn leaf diseases classifcation Dataset }, type = { Open Source Dataset }, author = { Clent Anthony Barba }, howpublished = { \url{ https://universe.roboflow.com/clent-anthony-barba/corn-leaf-diseases-classifcation } }, url = { https://universe.roboflow.com/clent-anthony-barba/corn-leaf-diseases-classifcation }, journal = { Roboflow Universe }, publisher = { Roboflow }, year = { 2026 }, month = { sep }, note = { visited on 2026-11-30 }, }
 
 ## Licencia
 

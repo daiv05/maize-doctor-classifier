@@ -1,4 +1,4 @@
-# Maize Deficiency Scanner - Roboflow (maize-deficiency-scanner-z2whz)
+# Maize Deficiency Scanner - Roboflow (maize-deficiency-scanner)
 
 ## Identificador
 
@@ -6,7 +6,7 @@
 
 ## Descripción
 
-Dataset de segmentación de deficiencias nutricionales en hojas de maíz, publicado en Roboflow Universe por el workspace `david-deras`. Anotado en formato YOLOv8 de **polígono** (segmentación), sobre fotografías de campo real tomadas a corta distancia, con la hoja sostenida a mano en muchos casos.
+Dataset de segmentación de deficiencias nutricionales en hojas de maíz, publicado en Roboflow Universe por Maize Scanner. Anotado en formato YOLOv8 de **polígono** (segmentación), sobre fotografías de campo real tomadas a corta distancia, con la hoja sostenida a mano en muchos casos.
 
 Es el más pequeño de los cuatro datasets nuevos, pero aporta las tres clases de deficiencia nutricional.
 
@@ -69,11 +69,12 @@ Todas las anotaciones son polígonos de segmentación (312 líneas, 0 bbox), con
 
 ## Origen
 
-1. [Dataset en Roboflow Universe](https://universe.roboflow.com/david-deras/maize-deficiency-scanner-z2whz/dataset/1)
+1. [Dataset original en Roboflow Universe](https://universe.roboflow.com/maize-scanner/maize-deficiency-scanner), de Maize Scanner
+2. [Copia descargada para este proyecto](https://universe.roboflow.com/david-deras/maize-deficiency-scanner-z2whz/dataset/1)
 
 ## Citación
 
-@misc{ maize-deficiency-scanner-z2whz_dataset, title = { Maize Deficiency Scanner Dataset }, type = { Open Source Dataset }, author = { David Deras }, howpublished = { \url{ https://universe.roboflow.com/david-deras/maize-deficiency-scanner-z2whz } }, url = { https://universe.roboflow.com/david-deras/maize-deficiency-scanner-z2whz }, journal = { Roboflow Universe }, publisher = { Roboflow }, year = { 2026 }, month = { aug }, note = { visited on 2026-08-11 }, }
+@misc{ maize-deficiency-scanner_dataset, title = { Maize Deficiency Scanner Dataset }, type = { Open Source Dataset }, author = { Maize Scanner }, howpublished = { \url{ https://universe.roboflow.com/maize-scanner/maize-deficiency-scanner } }, url = { https://universe.roboflow.com/maize-scanner/maize-deficiency-scanner }, journal = { Roboflow Universe }, publisher = { Roboflow }, year = { 2024 }, month = { jun }, note = { visited on 2026-11-30 }, }
 
 ## Licencia
 

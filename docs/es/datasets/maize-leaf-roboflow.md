@@ -1,4 +1,4 @@
-# Maize Leaf - Roboflow (maize-leaf-7zwoi-he5vd)
+# Maize Leaf - Roboflow (maize-leaf-7zwoi)
 
 ## Identificador
 
@@ -6,7 +6,7 @@
 
 ## Descripción
 
-Dataset de detección de enfermedades foliares en maíz, publicado en Roboflow Universe por el workspace `david-deras`. Anotado en formato YOLOv8 (bounding boxes) sobre imágenes de campo real de muy alta resolución.
+Dataset de detección de enfermedades foliares en maíz, publicado en Roboflow Universe por Dung Pham. Anotado en formato YOLOv8 (bounding boxes) sobre imágenes de campo real de muy alta resolución.
 
 De este dataset solo interesa la clase `gls` (mancha gris de la hoja); `nlb` y `nls` quedan fuera del alcance de la incorporación.
 
@@ -63,11 +63,12 @@ Todas las anotaciones son bbox YOLO de 5 campos (9 336 líneas, 0 polígonos).
 
 ## Origen
 
-1. [Dataset en Roboflow Universe](https://universe.roboflow.com/david-deras/maize-leaf-7zwoi-he5vd/dataset/1)
+1. [Dataset original en Roboflow Universe](https://universe.roboflow.com/dung-pham-wxktq/maize-leaf-7zwoi), de Dung Pham
+2. [Copia descargada para este proyecto](https://universe.roboflow.com/david-deras/maize-leaf-7zwoi-he5vd/dataset/1)
 
 ## Citación
 
-@misc{ maize-leaf-7zwoi-he5vd_dataset, title = { maize-leaf Dataset }, type = { Open Source Dataset }, author = { David Deras }, howpublished = { \url{ https://universe.roboflow.com/david-deras/maize-leaf-7zwoi-he5vd } }, url = { https://universe.roboflow.com/david-deras/maize-leaf-7zwoi-he5vd }, journal = { Roboflow Universe }, publisher = { Roboflow }, year = { 2026 }, month = { aug }, note = { visited on 2026-08-11 }, }
+@misc{ maize-leaf-7zwoi_dataset, title = { maize-leaf Dataset }, type = { Open Source Dataset }, author = { Dung Pham }, howpublished = { \url{ https://universe.roboflow.com/dung-pham-wxktq/maize-leaf-7zwoi } }, url = { https://universe.roboflow.com/dung-pham-wxktq/maize-leaf-7zwoi }, journal = { Roboflow Universe }, publisher = { Roboflow }, year = { 2024 }, month = { may }, note = { visited on 2026-11-30 }, }
 
 ## Licencia
 
