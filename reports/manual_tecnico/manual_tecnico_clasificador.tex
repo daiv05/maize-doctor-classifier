@@ -4,7 +4,7 @@
 \usepackage{times}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-tabla]{babel}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -225,7 +225,7 @@ Para evitar diagn\'osticos seguros sobre im\'agenes ajenas al cultivo o fuera de
 \item \textbf{Filtro de hoja (\texttt{leaf\_gate.json}):} regresi\'on log\'istica entrenada sobre las \textit{features} L2-normalizadas del bloque~5 de EfficientNet-Lite0 para separar hojas de ma\'iz de objetos, suelo, personas y otras especies, con umbral fijado al percentil 99 de validaci\'on (rechaza en promedio el 98\,\% de las im\'agenes ajenas reservadas).
 \end{enumerate}
 
-Las im\'agenes ajenas al ma\'iz quedan fijadas por \path{config/gate_negatives_manifest.csv} y los modelos del detector por \path{config/ood_assets_manifest.csv}. El equipo conserva una copia de seguridad privada que se restaura y verifica con \texttt{\mbox{scripts/pipeline/backup\_ood\_assets.py} \mbox{restore} \mbox{{-}{-}dir} \mbox{\textless{}carpeta\textgreater{}}}.
+Las im\'agenes ajenas al ma\'iz quedan fijadas por \path{config/gate_negatives_manifest.csv} y los modelos del detector, por \path{config/ood_assets_manifest.csv}. El equipo conserva una copia de seguridad privada que se restaura y verifica con \texttt{\mbox{scripts/pipeline/backup\_ood\_assets.py} \mbox{restore} \mbox{{-}{-}dir} \mbox{\textless{}carpeta\textgreater{}}}.
 
 \section{Explicabilidad Post-Hoc}
 La explicabilidad est\'a desacoplada del entrenamiento y se ejecuta mediante \path{scripts/pipeline/explain.py} sobre runs validados con cinco subcomandos:
@@ -283,7 +283,7 @@ Para promover un modelo entrenado hacia \texttt{doctorapp/assets/model/}, los ar
 \midrule
 \texttt{\mbox{make} \mbox{install}} & Instala dependencias de desarrollo, XAI, nube y ajuste. \\
 \texttt{\mbox{make} \mbox{splits}} & Genera \path{outputs/splits/seed_42/} con auditor\'ia SHA-256. \\
-\texttt{\mbox{make} \mbox{modal-seed} \mbox{\&\&} \mbox{make} \mbox{modal-splits}} & Pobla el volumen \texttt{corn-clean} en Modal y crea particiones remotas. \\
+\texttt{\mbox{make} \mbox{modal-seed} \mbox{\&\&} \mbox{make} \mbox{modal-splits}} & Puebla el volumen \texttt{corn-clean} en Modal y crea particiones remotas. \\
 \texttt{\mbox{make} \mbox{modal-train-main}} & Entrena los modelos principales (\texttt{MAIN\_MODELS}) en GPU A10G. \\
 \texttt{\mbox{make} \mbox{export-main} \mbox{EXPORT\_FORMATS=onnx,tflite} \mbox{QUANTIZE=int8}} & Exporta a ONNX y TFLite \texttt{int8} con validaci\'on de paridad. \\
 \texttt{\mbox{make} \mbox{export-main} \mbox{EXPORT\_FORMATS=tflite} \mbox{QUANTIZE=int8} \mbox{GATE\_BLOCK=5}} & Exporta el TFLite de tres salidas que usa la aplicaci\'on. \\

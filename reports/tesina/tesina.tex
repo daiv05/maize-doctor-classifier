@@ -122,7 +122,7 @@
 \vspace{1.0cm}
 
 \begin{center}
-{\normalsize\bfseries ESCUELA DE INGENIERIA DE SISTEMAS INFORM\'ATICOS\par}
+{\normalsize\bfseries ESCUELA DE INGENIER\'IA DE SISTEMAS INFORM\'ATICOS\par}
 \end{center}
 \vspace{0.6cm}
 
@@ -136,9 +136,9 @@
 \begin{center}
 {\normalsize\bfseries UNIVERSIDAD DE EL SALVADOR\par}
 \vspace{0.25cm}
-{\normalsize\bfseries FACULTAD DE INGENIERIA Y ARQUITECTURA\par}
+{\normalsize\bfseries FACULTAD DE INGENIER\'IA Y ARQUITECTURA\par}
 \vspace{0.25cm}
-{\normalsize\bfseries ESCUELA DE INGENIERIA DE SISTEMAS INFORM\'ATICOS\par}
+{\normalsize\bfseries ESCUELA DE INGENIER\'IA DE SISTEMAS INFORM\'ATICOS\par}
 \vspace{0.6cm}
 {\small Trabajo de Graduaci\'on previo a la opci\'on al Grado de:\par}
 \vspace{0.2cm}
@@ -213,7 +213,7 @@
 \noindent A la Universidad de El Salvador y a cada docente de la Escuela de Ingenier\'ia de Sistemas Inform\'aticos, porque cada materia contribuy\'o a formar en m\'i el enfoque de sistemas que hoy me capacita para desempe\~narme profesionalmente.
 
 \begin{flushright}
-\textit{Josias Abner Rivas Fuentes}
+\textit{Jos\'ias Abner Rivas Fuentes}
 \end{flushright}
 
 \newpage
@@ -226,7 +226,7 @@
 
 \noindent A mis padres y hermanos, por su apoyo, paciencia y confianza durante todo este proceso. Gracias por acompa\~narme y motivarme a seguir adelante, incluso en los momentos dif\'iciles.
 
-\noindent A mis compa\~neros de equipo, Josias y Elmer, por el esfuerzo, la dedicaci\'on y el compromiso que compartimos durante el desarrollo de este proyecto. Gracias por el trabajo en equipo, las experiencias y todo lo aprendido en el camino.
+\noindent A mis compa\~neros de equipo, Jos\'ias y Elmer, por el esfuerzo, la dedicaci\'on y el compromiso que compartimos durante el desarrollo de este proyecto. Gracias por el trabajo en equipo, las experiencias y todo lo aprendido en el camino.
 
 \noindent A nuestros profesores y asesores, por compartir sus conocimientos, orientarnos y brindarnos su apoyo durante nuestra formaci\'on acad\'emica y el desarrollo de este trabajo.
 
@@ -244,7 +244,7 @@
 
 \noindent Adem\'as, expreso mi sincero agradecimiento a mis padres, por el apoyo incondicional que me han demostrado en peque\~nos y grandes detalles. Su motivaci\'on constante y su confianza en mis capacidades fueron actos de amor que me ayudaron a vencer el cansancio y me hicieron recordar mis objetivos.
 
-\noindent A mis compa\~neros de graduaci\'on, Josias y David, por su amistad. El trabajo en equipo se volvi\'o una experiencia enriquecedora, y el entusiasmo inagotable con el que enfrentamos este reto nos dej\'o un gran aprendizaje. Reconozco el talento y dedicaci\'on que mostraron, que hicieron de cada desaf\'io una oportunidad de crecimiento. 
+\noindent A mis compa\~neros de graduaci\'on, Jos\'ias y David, por su amistad. El trabajo en equipo se volvi\'o una experiencia enriquecedora, y el entusiasmo inagotable con el que enfrentamos este reto nos dej\'o un gran aprendizaje. Reconozco el talento y dedicaci\'on que mostraron, que hicieron de cada desaf\'io una oportunidad de crecimiento. 
 
 \noindent A la gloriosa Universidad de El Salvador, alma mater de generaciones, por abrirme sus puertas y formarme con sentido cr\'itico y compromiso social. A todo el cuerpo docente, por su dedicaci\'on y entrega en la formaci\'on de profesionales competentes y comprometidos con la sociedad.
 
@@ -265,9 +265,9 @@ Esta investigaci\'on presenta DoctorMa\'iz, una aplicaci\'on m\'ovil que clasifi
 
 Se reuni\'o un corpus de 33,429 im\'agenes de 11 repositorios internacionales, con control de integridad, revisi\'on de duplicados y registro de la procedencia. El modelo oficial es un modelo EfficientNet-Lite0, que obtuvo un \textit{Macro} $F_1$ de 0.9480 y una exactitud de 97.81\% en 5,015 im\'agenes de prueba ($0.9435 \pm 0.0052$ con tres semillas). La b\'usqueda de hiperpar\'ametros con \textit{Optuna} qued\'o como experimento complementario al no superar ese resultado en prueba, y se realizó también un ensamble de tres redes, dando como resultado un Macro $F_1$ de 0.9567.
 
-La principal limitaci\'on es la generalizaci\'on, en fotograf\'ias de campo ajenas al corpus el modelo acert\'o 41 (42\%) y las reglas de rechazo detuvieron 56. La validaci\'on agrupada por fuente dio un Macro $F_1$ de $0.6026 \pm 0.1240$, frente a $0.9311 \pm 0.0099$ en la partici\'on estratificada. La ablaci\'on espacial indica que el modelo se apoya en la periferia de la imagen: la exactitud fue de 79.46\% al ocluir el centro y de 42.25\% al ocluir la periferia.
+La principal limitaci\'on es la generalizaci\'on: en fotograf\'ias de campo ajenas al corpus, el modelo acert\'o 41 (42\%) y las reglas de rechazo detuvieron 56. La validaci\'on agrupada por fuente dio un Macro $F_1$ de $0.6026 \pm 0.1240$, frente a $0.9311 \pm 0.0099$ en la partici\'on estratificada. La ablaci\'on espacial indica que el modelo se apoya en la periferia de la imagen: la exactitud fue de 79.46\% al ocluir el centro y de 42.25\% al ocluir la periferia.
 
-El modelo se cuantiz\'o a enteros de 8 bits (Int8) y pesa 3.73~MB, 72.9\% menos que en coma flotante, con un Macro $F_1$ de 0.9489 en la prueba completa. En un teléfono de gama media, las medianas fueron de 98~ms de preprocesado y 23~ms de inferencia. Con esto resultados se proponen cinco recomendaciones al Ministerio de Agricultura y Ganader\'ia (MAG) y al CENTA: validaci\'on en campo, un banco nacional de datos, una red de alerta fitosanitaria, capacitaci\'on comunitaria y condiciones de uso claras.
+El modelo se cuantiz\'o a enteros de 8 bits (Int8) y pesa 3.73~MB, 72.9\% menos que en coma flotante, con un Macro $F_1$ de 0.9489 en la prueba completa. En un teléfono de gama media, las medianas fueron de 98~ms de preprocesado y 23~ms de inferencia. Con estos resultados, se proponen cinco recomendaciones al Ministerio de Agricultura y Ganader\'ia (MAG) y al CENTA: validaci\'on en campo, un banco nacional de datos, una red de alerta fitosanitaria, capacitaci\'on comunitaria y condiciones de uso claras.
 
 \newpage
 \tableofcontents
